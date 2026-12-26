@@ -15,6 +15,7 @@
       --green: #16a34a;
       --green-2: #22c55e;
       --amber: #f59e0b;
+      --blue: #2563eb;
       --radius: 14px;
     }
 
@@ -88,7 +89,7 @@
       flex-wrap: wrap;
     }
 
-    /* 2. Logo phát sáng kiểu mẫu: REDZONE đỏ glow, GAMES trắng glow */
+    /* 2. Logo phát sáng: REDZONE đỏ glow, GAMES trắng glow */
     header a.brand,
     .brand {
       display: inline-flex;
@@ -115,17 +116,8 @@
         0 0 20px rgba(226, 232, 240, 0.42);
     }
     @keyframes redGlowPulse {
-      from {
-        text-shadow:
-          0 0 6px rgba(255, 59, 59, 0.75),
-          0 0 14px rgba(239, 68, 68, 0.55);
-      }
-      to {
-        text-shadow:
-          0 0 11px rgba(255, 77, 77, 1),
-          0 0 24px rgba(239, 68, 68, 0.85),
-          0 0 38px rgba(220, 38, 38, 0.62);
-      }
+      from { text-shadow: 0 0 6px rgba(255, 59, 59, 0.75), 0 0 14px rgba(239, 68, 68, 0.55); }
+      to { text-shadow: 0 0 11px rgba(255, 77, 77, 1), 0 0 24px rgba(239, 68, 68, 0.85), 0 0 38px rgba(220, 38, 38, 0.62); }
     }
 
     main, section, footer, .float-controls, .floating-fb, .modal-bg, .toast {
@@ -218,42 +210,23 @@
     .breadcrumb { color: var(--muted); font-size: 13px; }
     .count-pill { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #e0f2fe; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 
-    /* 3. Badge FREE & VIỆT HÓA đậm rõ, không bị nhạt */
+    /* 3. Badge FREE & VIỆT HÓA đậm rõ */
     .tag, .badge, .vh-badge, .steam-tag, .owned-pill, .free-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.35px;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.95);
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px;
+      font-size: 11px; font-weight: 900; letter-spacing: 0.35px; text-shadow: 0 1px 2px rgba(0,0,0,0.95);
     }
     .tag { background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.25); }
     .tag.hot { background: #991b1b; color: #ffffff; border: 1px solid #fca5a5; }
     .badge { background: #1e293b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.25); }
-    .badge.free, .free-pill {
-      background: #15803d;
-      color: #ffffff;
-      border: 1px solid #86efac;
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.55);
-    }
-    .vh-badge {
-      background: #0369a1;
-      color: #ffffff;
-      border: 1px solid #7dd3fc;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
-    }
+    .badge.free, .free-pill { background: #15803d; color: #ffffff; border: 1px solid #86efac; box-shadow: 0 0 10px rgba(34, 197, 94, 0.55); }
+    .vh-badge { background: #0369a1; color: #ffffff; border: 1px solid #7dd3fc; box-shadow: 0 0 10px rgba(56, 189, 248, 0.55); }
     .owned-pill { background: #166534; color: #dcfce7; border: 1px solid #4ade80; }
     .steam-tag { background: rgba(15, 23, 42, 0.9); color: #e2e8f0; border: 1px solid var(--line); }
 
     .game-page-grid { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; margin-bottom: 24px; }
     @media (max-width: 900px) { .game-page-grid { grid-template-columns: 1fr; } }
     .game-media-card, .edition-panel, .detail-tabs-card, .specs-card, .spotlight-card, .contact-box, .bill-table-wrap, .modal, .admin-panel {
-      background: rgba(14, 22, 36, 0.9);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      background: rgba(14, 22, 36, 0.9); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: var(--radius);
     }
     .game-media-card { padding: 16px; }
     .game-cover-box img { width: 100%; border-radius: 10px; display: block; aspect-ratio: 16/9; object-fit: cover; }
@@ -327,24 +300,16 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
     .game {
-      position: relative;
-      background: rgba(14, 22, 36, 0.94);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      position: relative; background: rgba(14, 22, 36, 0.94); border: 1px solid var(--line);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
     }
     .game.featured-top { border-color: rgba(250, 204, 21, 0.75); }
     .cover-wrap { position: relative; cursor: pointer; }
     .cover-wrap img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
     .cover-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(2, 6, 23, 0.55) 0%, rgba(2, 6, 23, 0.08) 55%, rgba(2, 6, 23, 0.65) 100%);
-      pointer-events: none;
-      z-index: 1;
+      pointer-events: none; z-index: 1;
     }
     .media-badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 6px; z-index: 6; flex-wrap: wrap; }
     .game-body { padding: 13px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -353,15 +318,9 @@
     .game-body p { margin: 0; font-size: 12px; color: var(--muted); }
 
     .off-price-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: rgba(2, 6, 23, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 9px; background: rgba(2, 6, 23, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.3); font-size: 12px;
     }
     .off-price-label { color: #cbd5e1; font-weight: 700; }
     .off-price-value { font-weight: 900; color: #fbbf24; text-align: right; }
@@ -993,10 +952,14 @@ const openModal = id => document.getElementById(id).classList.add("open");
 const closeModal = id => document.getElementById(id).classList.remove("open");
 const fmtDate = iso => iso ? new Date(iso).toLocaleString("vi-VN") : "-";
 
+const getBillCoin = b => Number(b?.coin_spent ?? b?.coin ?? b?.price_coin ?? b?.amount ?? 0);
+const getBillAcc = b => b?.steam_acc || b?.steam_account || "Chờ cấp TK (nhắn Shop)";
+const getTopupCoin = t => Number(t?.coin ?? t?.amount ?? t?.coin_amount ?? 0);
+
 document.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", () => closeModal(el.dataset.close)));
 function toast(msg) {
   const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toast._timer); toast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+  clearTimeout(toast._timer); toast._timer = setTimeout(() => t.classList.remove("show"), 2800);
 }
 
 function ownedBill(gameName) {
@@ -1010,9 +973,9 @@ function getEditions(g) {
   const steamCoin = Math.max(1, Math.round((g.steamPrice || 0) / BANK_INFO.vndPerCoin));
   const onlineCoin = Math.max(1, Math.floor(steamCoin * 0.9));
   return [
-    { key: "normal", badge: "THƯỜNG", badgeClass: "normal", title: "Game thường (TK không bảo hành)", desc: "Giá tiết kiệm nhất.", coin: normalCoin, sub: normalCoin === 0 ? "Miễn phí" : moneyVND(normalCoin * 1000) },
-    { key: "warranty", badge: "CÓ BẢO HÀNH", badgeClass: "warranty", title: "Tài khoản game có bảo hành", desc: "Bảo hành đổi acc / hỗ trợ đăng nhập.", coin: warrantyCoin, sub: moneyVND(warrantyCoin * 1000) },
-    { key: "online", badge: "RẺ HƠN STEAM -10%", badgeClass: "online", title: "Tài khoản Online", desc: "Rẻ hơn Steam ít nhất 10%.", coin: onlineCoin, sub: moneyVND(onlineCoin * 1000) }
+    { key: "normal", badge: "NORMAL", badgeClass: "normal", title: "Game thường (TK không bảo hành)", desc: "Giá tiết kiệm nhất.", coin: normalCoin, sub: normalCoin === 0 ? "Miễn phí" : moneyVND(normalCoin * 1000) },
+    { key: "warranty", badge: "WARRANTY", badgeClass: "warranty", title: "Tài khoản game có bảo hành", desc: "Bảo hành đổi acc / hỗ trợ đăng nhập.", coin: warrantyCoin, sub: moneyVND(warrantyCoin * 1000) },
+    { key: "online", badge: "ONLINE -10%", badgeClass: "online", title: "Tài khoản Online", desc: "Rẻ hơn Steam ít nhất 10%.", coin: onlineCoin, sub: moneyVND(onlineCoin * 1000) }
   ];
 }
 
@@ -1021,7 +984,7 @@ function showView(route, { scrollId = "" } = {}) {
   document.getElementById("gamePage").classList.toggle("active", route === "game");
   document.getElementById("topupPage").classList.toggle("active", route === "topups");
   document.getElementById("billsPage").classList.toggle("active", route === "bills");
-  document.querySelectorAll("nav a[data-route]").forEach(a => a.classList.toggle("nav-active", a.dataset.route === route || (route === "store" && a.dataset.route === "store")));
+  document.querySelectorAll("nav a[data-route]").forEach(a => a.classList.toggle("nav-active", a.dataset.route === route));
   if (scrollId && route === "store") setTimeout(() => document.getElementById(scrollId)?.scrollIntoView({ behavior: "smooth" }), 30);
   else window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1074,6 +1037,15 @@ function openGamePage(name) {
   document.getElementById("gpBio").textContent = g.bio;
   document.getElementById("gpTags").innerHTML = g.steamTags.map(t => `<span class="steam-tag">${t}</span>`).join("");
 
+  const owned = ownedBill(g.name);
+  const viewBillBtn = document.getElementById("gpViewBillBtn");
+  if (owned) {
+    viewBillBtn.style.display = "";
+    viewBillBtn.onclick = () => showBillModal(owned);
+  } else {
+    viewBillBtn.style.display = "none";
+  }
+
   const eds = getEditions(g);
   const edWrap = document.getElementById("gpEditions");
   const drawEds = () => {
@@ -1106,13 +1078,32 @@ function openGamePage(name) {
   document.getElementById("gpSpecTbody").innerHTML = `<tr><td>HĐH</td><td>Windows 10/11 x64</td><td>Windows 11 x64</td></tr><tr><td>RAM</td><td>16 GB</td><td>32 GB</td></tr><tr><td>Lưu trữ</td><td>100 GB SSD</td><td>100 GB NVMe</td></tr>`;
 }
 
+async function assignSteamAccount(gameName, editionBadge, billCode) {
+  const { data: accRow } = await sb
+    .from("steam_accounts")
+    .select("id, steam_acc")
+    .eq("is_assigned", false)
+    .ilike("game_name", `%${gameName.slice(0, 18)}%`)
+    .limit(1)
+    .maybeSingle();
+
+  if (accRow) {
+    await sb.from("steam_accounts")
+      .update({ is_assigned: true, assigned_bill_code: billCode })
+      .eq("id", accRow.id);
+    return accRow.steam_acc;
+  }
+  return `RZ_OFF_${editionBadge}_${Math.floor(100 + Math.random() * 899)} / Pass@2026`;
+}
+
 function openConfirmBuy(gameName, ed) {
   if (!sessionUser) { toast("Vui lòng đăng nhập trước."); return openModal("authModal"); }
   pendingBuy = { gameName, ed };
+  const currentCoin = Number(profile?.coin ?? 0);
   document.getElementById("confirmBuyTitle").textContent = "Xác nhận mua game";
   document.getElementById("confirmBuySub").textContent = `${gameName} • ${ed.title}`;
   document.getElementById("confirmBuyBody").innerHTML = `
-    <div class="row"><span>Coin hiện có:</span><strong>${profile?.coin ?? 0} Coin</strong></div>
+    <div class="row"><span>Coin hiện có:</span><strong>${currentCoin.toLocaleString("vi-VN")} Coin</strong></div>
     <div class="row total"><span>Cần thanh toán:</span><span>${ed.coin === 0 ? "FREE (0 Coin)" : `${ed.coin} Coin`}</span></div>
   `;
   document.getElementById("confirmBuyActions").innerHTML = `
@@ -1123,11 +1114,38 @@ function openConfirmBuy(gameName, ed) {
   document.getElementById("doBuyBtn").onclick = async () => {
     const coin = Number(profile?.coin ?? 0);
     if (coin < ed.coin) { closeModal("confirmBuyModal"); toast("Không đủ Coin."); return openTopupModal(gameName); }
-    const code = "BILL" + Math.floor(100000 + Math.random() * 900000);
-    const acc = `steam_off_${Math.floor(100 + Math.random() * 899)} / Pass@2026`;
-    if (ed.coin > 0) await sb.from("profiles").update({ coin: coin - ed.coin }).eq("id", sessionUser.id);
-    await sb.from("bills").insert({ code, user_id: sessionUser.id, username: profile?.username || sessionUser.email, game_name: `${gameName} [${ed.badge}]`, steam_acc: acc, coin_spent: ed.coin });
-    closeModal("confirmBuyModal"); toast("Đã tạo bill " + code); refreshCloudData();
+    const code = "RZ" + Math.floor(100000 + Math.random() * 900000);
+    const username = profile?.username || sessionUser.email;
+    const fullGameName = `${gameName} [${ed.badge}]`;
+
+    // Ưu tiên RPC giao dịch nguyên tử nếu đã tạo trên Supabase
+    const rpcRes = await sb.rpc("buy_game_with_coin", {
+      p_code: code,
+      p_game_name: fullGameName,
+      p_coin_spent: ed.coin
+    });
+
+    if (rpcRes.error) {
+      const steamAcc = await assignSteamAccount(gameName, ed.badge, code);
+      if (ed.coin > 0) {
+        const up = await sb.from("profiles").update({ coin: coin - ed.coin }).eq("id", sessionUser.id);
+        if (up.error) return toast("Lỗi trừ Coin: " + up.error.message);
+      }
+      const ins = await sb.from("bills").insert({
+        code,
+        user_id: sessionUser.id,
+        username,
+        game_name: fullGameName,
+        steam_acc: steamAcc,
+        coin_spent: ed.coin
+      });
+      if (ins.error) return toast("Lỗi tạo bill: " + ins.error.message);
+    }
+
+    closeModal("confirmBuyModal");
+    toast("Đã mua thành công • Bill " + code);
+    await refreshCloudData();
+    showView("bills");
   };
   openModal("confirmBuyModal");
 }
@@ -1192,32 +1210,77 @@ function renderGames() {
 
 function renderTopups() {
   const tb = document.getElementById("topupTbody");
-  if (!sessionUser) { tb.innerHTML = `<tr><td colspan="6">Đăng nhập để xem lịch sử nạp.</td></tr>`; return; }
-  tb.innerHTML = topups.length ? topups.map(t => `
-    <tr>
-      <td class="bill-code">${t.code}</td><td>${t.username || "-"}</td><td><span class="note-chip">${t.note || "-"}</span></td>
-      <td><b>${t.coin} Coin</b></td><td class="${t.status === "approved" ? "status-ok" : "status-wait"}">${t.status === "approved" ? "✓ Đã duyệt" : "⏳ Chờ duyệt"}</td><td>${fmtDate(t.created_at)}</td>
-    </tr>
-  `).join("") : `<tr><td colspan="6">Chưa có yêu cầu nạp.</td></tr>`;
+  if (!sessionUser) { tb.innerHTML = `<tr><td colspan="7">Đăng nhập để xem lịch sử nạp.</td></tr>`; return; }
+  const q = (document.getElementById("adminSearchInput")?.value || "").trim().toLowerCase();
+  const rows = topups.filter(t => !q || String(t.code || "").toLowerCase().includes(q) || String(t.username || "").toLowerCase().includes(q) || String(t.note || "").toLowerCase().includes(q));
+  tb.innerHTML = rows.length ? rows.map(t => {
+    const coinVal = getTopupCoin(t);
+    const isOk = t.status === "approved";
+    return `
+      <tr>
+        <td class="bill-code">${t.code}</td>
+        <td>${t.username || "-"}</td>
+        <td><span class="note-chip">${t.note || "-"}</span></td>
+        <td><b>${coinVal.toLocaleString("vi-VN")} Coin</b></td>
+        <td class="${isOk ? "status-ok" : "status-wait"}">${isOk ? "✓ Đã duyệt" : "⏳ Chờ duyệt"}</td>
+        <td>${fmtDate(t.created_at)}</td>
+        ${isAdmin() ? `<td>${isOk ? "-" : `<button class="btn btn-green btn-sm" type="button" data-approve="${t.code}">Duyệt</button>`}</td>` : ""}
+      </tr>
+    `;
+  }).join("") : `<tr><td colspan="7">Chưa có yêu cầu nạp.</td></tr>`;
+
+  tb.querySelectorAll("[data-approve]").forEach(btn => btn.onclick = () => approveTopupCode(btn.dataset.approve));
+}
+
+async function approveTopupCode(code) {
+  const clean = String(code || "").trim().toUpperCase();
+  if (!clean) return toast("Nhập Mã CK cần duyệt.");
+  const rpcRes = await sb.rpc("approve_topup", { p_code: clean });
+  if (rpcRes.error) {
+    const row = topups.find(t => String(t.code).toUpperCase() === clean);
+    if (!row) return toast("Không tìm thấy Mã CK " + clean);
+    if (row.status === "approved") return toast("Mã CK này đã duyệt.");
+    await sb.from("topups").update({ status: "approved" }).eq("id", row.id);
+    const { data: targetProfile } = await sb.from("profiles").select("id, coin").eq("id", row.user_id).maybeSingle();
+    if (targetProfile) {
+      await sb.from("profiles").update({ coin: Number(targetProfile.coin || 0) + getTopupCoin(row) }).eq("id", targetProfile.id);
+    }
+  }
+  toast("Đã duyệt " + clean);
+  await refreshCloudData();
+}
+
+function showBillModal(b) {
+  lastBillText = `${b.code} - ${b.game_name} - ${getBillCoin(b)} Coin`;
+  lastAccText = getBillAcc(b);
+  document.getElementById("billDetail").innerHTML = `
+    <div class="row"><span>Mã Bill:</span><strong class="bill-code">${b.code}</strong></div>
+    <div class="row"><span>Game:</span><strong>${b.game_name || "-"}</strong></div>
+    <div class="row"><span>TK / MK:</span><strong>${lastAccText}</strong></div>
+    <div class="row total"><span>Thanh toán:</span><span>${getBillCoin(b).toLocaleString("vi-VN")} Coin</span></div>
+  `;
+  openModal("billModal");
 }
 
 function renderBills() {
   const tb = document.getElementById("billTbody");
   if (!sessionUser) { tb.innerHTML = `<tr><td colspan="7">Đăng nhập để xem game đã mua.</td></tr>`; return; }
-  tb.innerHTML = bills.length ? bills.map(b => `
+  const q = (document.getElementById("adminSearchInput")?.value || "").trim().toLowerCase();
+  const rows = bills.filter(b => !q || String(b.code || "").toLowerCase().includes(q) || String(b.username || "").toLowerCase().includes(q) || String(b.game_name || "").toLowerCase().includes(q));
+  tb.innerHTML = rows.length ? rows.map(b => `
     <tr>
-      <td class="bill-code">${b.code}</td><td>${b.username || "-"}</td><td>${b.game_name}</td>
-      <td><span class="acc-chip">${b.steam_acc || "-"}</span></td><td><b>${b.coin_spent} Coin</b></td><td>${fmtDate(b.created_at)}</td>
+      <td class="bill-code">${b.code}</td>
+      <td>${b.username || "-"}</td>
+      <td>${b.game_name || "-"}</td>
+      <td><span class="acc-chip">${getBillAcc(b)}</span></td>
+      <td><b>${getBillCoin(b).toLocaleString("vi-VN")} Coin</b></td>
+      <td>${fmtDate(b.created_at)}</td>
       <td><button class="btn btn-sm btn-outline" type="button" data-bill="${b.code}">Xem</button></td>
     </tr>
   `).join("") : `<tr><td colspan="7">Chưa mua game nào.</td></tr>`;
   tb.querySelectorAll("[data-bill]").forEach(btn => btn.onclick = () => {
     const b = bills.find(x => x.code === btn.dataset.bill);
-    if (!b) return;
-    lastBillText = `${b.code} - ${b.game_name} - ${b.coin_spent} Coin`;
-    lastAccText = b.steam_acc || "";
-    document.getElementById("billDetail").innerHTML = `<div class="row"><span>Mã Bill:</span><strong class="bill-code">${b.code}</strong></div><div class="row"><span>Game:</span><strong>${b.game_name}</strong></div><div class="row"><span>TK / MK:</span><strong>${b.steam_acc || "-"}</strong></div>`;
-    openModal("billModal");
+    if (b) showBillModal(b);
   });
 }
 
@@ -1228,8 +1291,16 @@ function openTopupModal(prefill = "") {
   if (!sessionUser) { toast("Vui lòng đăng nhập."); return openModal("authModal"); }
   currentTransferCode = "NAP" + Math.floor(100000 + Math.random() * 900000);
   if (prefill) document.getElementById("topupGameNote").value = prefill;
-  const coin = Number(document.getElementById("topupAmount").value || 50);
-  document.getElementById("topupInfo").innerHTML = `<div class="row"><span>Mã CK:</span><strong class="bill-code">${currentTransferCode}</strong></div><div class="row total"><span>Thanh toán:</span><span>${moneyVND(coin * 1000)} (${coin} Coin)</span></div>`;
+  const syncInfo = () => {
+    const coin = Number(document.getElementById("topupAmount").value || 50);
+    document.getElementById("topupInfo").innerHTML = `
+      <div class="row"><span>Ngân hàng:</span><strong>${BANK_INFO.bankName} • ${BANK_INFO.accountNo}</strong></div>
+      <div class="row"><span>Mã CK:</span><strong class="bill-code">${currentTransferCode}</strong></div>
+      <div class="row total"><span>Thanh toán:</span><span>${moneyVND(coin * 1000)} (${coin} Coin)</span></div>
+    `;
+  };
+  document.getElementById("topupAmount").onchange = syncInfo;
+  syncInfo();
   openModal("topupModal");
 }
 document.getElementById("openTopupBtn").onclick = () => openTopupModal();
@@ -1238,42 +1309,90 @@ document.getElementById("copyTransferBtn").onclick = async () => { await navigat
 document.getElementById("createTopupReqBtn").onclick = async () => {
   const coin = Number(document.getElementById("topupAmount").value || 50);
   const note = document.getElementById("topupGameNote").value.trim() || "Nạp Coin REDZONE";
-  await sb.from("topups").insert({ code: currentTransferCode, user_id: sessionUser.id, username: profile?.username || sessionUser.email, coin, note, status: "pending" });
-  closeModal("topupModal"); toast("Đã tạo yêu cầu nạp."); refreshCloudData();
+  const ins = await sb.from("topups").insert({
+    code: currentTransferCode,
+    user_id: sessionUser.id,
+    username: profile?.username || sessionUser.email,
+    coin,
+    note,
+    status: "pending"
+  });
+  if (ins.error) return toast("Lỗi tạo yêu cầu nạp: " + ins.error.message);
+  closeModal("topupModal");
+  toast("Đã tạo yêu cầu nạp " + currentTransferCode);
+  await refreshCloudData();
+  showView("topups");
 };
+
+document.getElementById("approveByCodeBtn").onclick = () => approveTopupCode(document.getElementById("approveCodeInput").value);
+document.getElementById("directAddCoinBtn").onclick = async () => {
+  const u = document.getElementById("directUserInput").value.trim();
+  const addCoin = Number(document.getElementById("directCoinInput").value || 0);
+  if (!u || addCoin <= 0) return toast("Nhập username và số Coin hợp lệ.");
+  const { data: target } = await sb.from("profiles").select("id, coin, username").ilike("username", u).maybeSingle();
+  if (!target) return toast("Không tìm thấy user " + u);
+  const up = await sb.from("profiles").update({ coin: Number(target.coin || 0) + addCoin }).eq("id", target.id);
+  if (up.error) return toast("Lỗi cộng Coin: " + up.error.message);
+  toast(`Đã cộng ${addCoin} Coin cho ${target.username}`);
+  await refreshCloudData();
+};
+document.getElementById("adminSearchInput").oninput = () => { renderTopups(); renderBills(); };
 
 document.getElementById("tabLogin").onclick = () => { authMode = "login"; document.getElementById("usernameField").style.display = "none"; document.getElementById("authSubmitBtn").textContent = "Đăng nhập"; };
 document.getElementById("tabRegister").onclick = () => { authMode = "register"; document.getElementById("usernameField").style.display = "block"; document.getElementById("authSubmitBtn").textContent = "Tạo tài khoản"; };
 document.getElementById("authSubmitBtn").onclick = async () => {
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPass").value.trim();
-  const username = document.getElementById("authUsername").value.trim();
-  const res = authMode === "register" ? await sb.auth.signUp({ email, password, options: { data: { username } } }) : await sb.auth.signInWithPassword({ email, password });
+  const username = document.getElementById("authUsername").value.trim() || email.split("@")[0];
+  const res = authMode === "register"
+    ? await sb.auth.signUp({ email, password, options: { data: { username } } })
+    : await sb.auth.signInWithPassword({ email, password });
   if (res.error) return toast(res.error.message);
-  closeModal("authModal"); toast("Thành công.");
+  closeModal("authModal");
+  toast("Thành công.");
 };
 document.getElementById("googleLoginBtn").onclick = async () => { await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + window.location.pathname } }); };
 
+async function ensureProfile() {
+  if (!sessionUser) return null;
+  const fallbackUsername = sessionUser.user_metadata?.username || sessionUser.email?.split("@")[0] || "user";
+  const { data } = await sb.from("profiles").select("*").eq("id", sessionUser.id).maybeSingle();
+  if (data) return data;
+  const { data: inserted } = await sb.from("profiles").upsert({ id: sessionUser.id, username: fallbackUsername, coin: 0, role: "user" }).select().maybeSingle();
+  return inserted || { id: sessionUser.id, username: fallbackUsername, coin: 0, role: "user" };
+}
+
 async function refreshCloudData() {
-  document.getElementById("userCoin").textContent = (profile?.coin ?? 0).toLocaleString("vi-VN");
+  document.getElementById("userCoin").textContent = Number(profile?.coin ?? 0).toLocaleString("vi-VN");
   const authBtn = document.getElementById("authBtn");
   if (sessionUser) {
+    profile = await ensureProfile();
     authBtn.textContent = `${profile?.username || sessionUser.email} (Đăng xuất)`;
     authBtn.onclick = async () => { await sb.auth.signOut(); toast("Đã đăng xuất."); };
-    const [{ data: p }, { data: t }, { data: b }] = await Promise.all([
-      sb.from("profiles").select("*").eq("id", sessionUser.id).single(),
-      sb.from("topups").select("*").order("created_at", { ascending: false }),
-      sb.from("bills").select("*").order("created_at", { ascending: false })
-    ]);
-    profile = p || profile; topups = t || []; bills = b || [];
-    document.getElementById("userCoin").textContent = (profile?.coin ?? 0).toLocaleString("vi-VN");
-    document.getElementById("adminBadge").style.display = isAdmin() ? "inline-block" : "none";
-    document.getElementById("adminPanel").classList.toggle("show", isAdmin());
-    document.getElementById("topupActionCol").style.display = isAdmin() ? "" : "none";
+
+    const admin = isAdmin();
+    const topupQuery = admin
+      ? sb.from("topups").select("*").order("created_at", { ascending: false })
+      : sb.from("topups").select("*").eq("user_id", sessionUser.id).order("created_at", { ascending: false });
+    const billQuery = admin
+      ? sb.from("bills").select("*").order("created_at", { ascending: false })
+      : sb.from("bills").select("*").eq("user_id", sessionUser.id).order("created_at", { ascending: false });
+
+    const [{ data: t }, { data: b }] = await Promise.all([topupQuery, billQuery]);
+    topups = t || [];
+    bills = b || [];
+
+    document.getElementById("userCoin").textContent = Number(profile?.coin ?? 0).toLocaleString("vi-VN");
+    document.getElementById("adminBadge").style.display = admin ? "inline-block" : "none";
+    document.getElementById("adminPanel").classList.toggle("show", admin);
+    document.getElementById("topupActionCol").style.display = admin ? "" : "none";
   } else {
     profile = null; topups = []; bills = [];
     authBtn.textContent = "Đăng nhập / Đăng ký";
     authBtn.onclick = () => openModal("authModal");
+    document.getElementById("adminBadge").style.display = "none";
+    document.getElementById("adminPanel").classList.remove("show");
+    document.getElementById("topupActionCol").style.display = "none";
   }
   renderGames(); renderTopups(); renderBills();
 }
