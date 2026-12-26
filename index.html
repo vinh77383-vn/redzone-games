@@ -3,302 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="REDZONE GAMES - Kho game Steam OFF giá rẻ, hệ thống Coin & Bill">
 <title>REDZONE GAMES | Kho Game OFF • Coin & Bill</title>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root {
-  --bg: #09090d;
-  --panel: #14141b;
-  --panel2: #1c1c26;
-  --red: #f04444;
-  --red2: #bd202b;
-  --green: #22c55e;
-  --amber: #f59e0b;
-  --fb: #1877f2;
-  --muted: #a6a6b3;
-  --line: #292934;
-  --white: #f7f7fb;
+  --bg: #09090d; --panel: #14141b; --panel2: #1c1c26; --red: #f04444; --red2: #bd202b;
+  --green: #22c55e; --amber: #f59e0b; --fb: #1877f2; --muted: #a6a6b3; --line: #292934; --white: #f7f7fb;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'Segoe UI', Inter, Arial, sans-serif;
-}
+body { margin: 0; background: var(--bg); color: var(--white); font-family: 'Segoe UI', Inter, Arial, sans-serif; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font-family: inherit; }
 .wrap { width: min(1240px, 92%); margin: auto; }
-
-/* Header */
-header {
-  position: sticky; top: 0; z-index: 60;
-  background: #0b0b10ed;
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-}
-.nav {
-  min-height: 70px; padding: 8px 0;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-}
+header { position: sticky; top: 0; z-index: 60; background: #0b0b10ed; border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+.nav { min-height: 70px; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .brand { font-weight: 900; letter-spacing: 1px; font-size: 21px; }
 .brand b { color: var(--red); }
 nav { display: flex; gap: 20px; color: #d1d1d9; font-size: 14px; font-weight: 500; }
-nav a:hover { color: var(--red); transition: .2s; }
 .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-.coin-pill {
-  background: #231e10; border: 1px solid #6b5315; color: #fcd34d;
-  padding: 7px 12px; border-radius: 999px; font-weight: 800; font-size: 13px;
-  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-}
-.admin-badge {
-  background: #3b1218; border: 1px solid #f04444; color: #ff9292;
-  padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
-}
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border: 0; border-radius: 8px; padding: 10px 16px;
-  background: linear-gradient(135deg, var(--red), var(--red2));
-  color: white; font-weight: 700; cursor: pointer; font-size: 13px; transition: .2s;
-}
-.btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.coin-pill { background: #231e10; border: 1px solid #6b5315; color: #fcd34d; padding: 7px 12px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; }
+.admin-badge { background: #3b1218; border: 1px solid #f04444; color: #ff9292; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 8px; padding: 10px 16px; background: linear-gradient(135deg, var(--red), var(--red2)); color: white; font-weight: 700; cursor: pointer; font-size: 13px; }
 .btn-fb { background: var(--fb); }
 .btn-amber { background: var(--amber); color: #1a1202; }
 .btn-green { background: #16a34a; color: #fff; }
 .btn-owned { background: #1f2937; color: #86efac; border: 1px solid #22c55e66; }
-.btn-google {
-  background: #ffffff; color: #1f1f1f; border: 1px solid #dadce0; font-weight: 600;
-}
-.btn-google:hover { background: #f3f4f6; }
+.btn-google { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-weight: 600; }
 .btn-outline { background: transparent; border: 1px solid var(--line); color: var(--white); }
-.btn-outline:hover { border-color: var(--red); color: var(--red); }
 .btn-sm { padding: 8px 12px; font-size: 12px; }
-
-/* Hero */
-.hero {
-  padding: 52px 0 42px;
-  background: radial-gradient(ellipse at 80% 20%, #5d171d55, transparent 45%),
-              linear-gradient(120deg, #151018, #09090d 65%);
-}
+.hero { padding: 48px 0 36px; background: radial-gradient(ellipse at 80% 20%, #5d171d55, transparent 45%), linear-gradient(120deg, #151018, #09090d 65%); }
 .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 32px; }
 .eyebrow { color: #ff7777; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
-h1 { font-size: clamp(34px, 4.8vw, 54px); line-height: 1.08; margin: 12px 0 14px; letter-spacing: -1.5px; }
-.hero p { color: var(--muted); font-size: 15px; line-height: 1.65; max-width: 560px; }
+h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; margin: 12px 0 14px; }
+.hero p { color: var(--muted); font-size: 15px; line-height: 1.65; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
-
-.info-card {
-  background: var(--panel); border: 1px solid #442328;
-  border-radius: 16px; padding: 22px; box-shadow: 0 20px 40px #00000066;
-}
-.info-card h3 { margin: 0 0 8px; font-size: 17px; }
+.info-card { background: var(--panel); border: 1px solid #442328; border-radius: 16px; padding: 22px; }
 .info-card ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.8; }
-.info-card b { color: var(--white); }
-
-/* Sections */
-section { padding: 44px 0; }
-.section-head {
-  display: flex; justify-content: space-between; align-items: end;
-  gap: 16px; margin-bottom: 18px; flex-wrap: wrap;
-}
-.section-head h2 { font-size: 26px; margin: 5px 0; }
-.section-head p { color: var(--muted); margin: 0; font-size: 14px; }
-.count-pill {
-  background: var(--panel2); border: 1px solid var(--line);
-  padding: 6px 12px; border-radius: 999px; font-size: 13px; color: #e4e4ef;
-}
-
-/* Tools */
-.tools {
-  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
-  background: var(--panel); padding: 14px; border-radius: 12px; border: 1px solid var(--line);
-}
-.tools input, .tools select {
-  background: var(--bg); border: 1px solid var(--line);
-  border-radius: 8px; color: white; padding: 10px 14px; outline: none; font-size: 14px;
-}
+section { padding: 40px 0; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.count-pill { background: var(--panel2); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; background: var(--panel); padding: 14px; border-radius: 12px; border: 1px solid var(--line); }
+.tools input, .tools select { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: white; padding: 10px 14px; outline: none; font-size: 14px; }
 .tools input { flex: 1; min-width: 220px; }
-
-/* Game Grid */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.game {
-  background: var(--panel); border: 1px solid var(--line);
-  border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: .22s;
-}
-.game:hover { transform: translateY(-4px); border-color: #87353d; box-shadow: 0 12px 28px #00000055; }
+.game { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
 .cover-wrap { position: relative; aspect-ratio: 460 / 215; overflow: hidden; background: #1c1c26; cursor: pointer; }
-.cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: .3s; }
-.game:hover .cover-wrap img { transform: scale(1.04); }
-.badge {
-  position: absolute; top: 10px; right: 10px;
-  background: var(--green); color: #041b0c; font-weight: 900;
-  font-size: 11px; padding: 4px 9px; border-radius: 6px;
-}
+.cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.badge { position: absolute; top: 10px; right: 10px; background: var(--green); color: #041b0c; font-weight: 900; font-size: 11px; padding: 4px 9px; border-radius: 6px; }
 .badge.free { background: var(--amber); color: #1c1202; }
-.vh-badge {
-  position: absolute; bottom: 10px; left: 10px;
-  background: #000000c8; border: 1px solid #22c55e88; color: #86efac;
-  font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 6px;
-}
+.vh-badge { position: absolute; bottom: 10px; left: 10px; background: #000000c8; border: 1px solid #22c55e88; color: #86efac; font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 6px; }
 .game-body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
 .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tag {
-  color: #ff9292; background: #421b22;
-  padding: 4px 8px; border-radius: 5px; font-size: 10px; font-weight: 800; letter-spacing: .5px;
-}
+.tag { color: #ff9292; background: #421b22; padding: 4px 8px; border-radius: 5px; font-size: 10px; font-weight: 800; }
 .mode { color: var(--muted); font-size: 11px; }
 .game h3 { margin: 10px 0 6px; font-size: 17px; cursor: pointer; }
-.game h3:hover { color: #ff8080; }
 .game p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.48; flex: 1; }
 .steam-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.steam-tag {
-  font-size: 11px; color: #cbd5e1; background: var(--panel2);
-  border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px;
-}
-.price-row {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); gap: 8px;
-}
+.steam-tag { font-size: 11px; color: #cbd5e1; background: var(--panel2); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; }
+.price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); gap: 8px; }
 .old-price { font-size: 12px; color: #8c8c9e; text-decoration: line-through; display: block; }
 .new-price { font-weight: 900; font-size: 18px; color: #fcd34d; }
 .new-price.free { color: var(--green); }
 .vnd-sub { font-size: 11px; color: var(--muted); display: block; }
 .card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
-/* Tables */
-.bill-table-wrap {
-  background: var(--panel); border: 1px solid var(--line);
-  border-radius: 14px; overflow-x: auto;
-}
+.bill-table-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; min-width: 820px; }
 th, td { padding: 13px 15px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13px; }
-th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; background: var(--panel2); }
-tr:last-child td { border-bottom: 0; }
-.bill-code { font-family: monospace; font-weight: 800; color: #fcd34d; font-size: 14px; }
-.note-chip {
-  display: inline-block; background: #1e293b; border: 1px solid #334155;
-  color: #e2e8f0; padding: 3px 8px; border-radius: 6px; font-size: 12px;
-}
-.acc-chip {
-  display: inline-block; background: #102a1d; border: 1px solid #22c55e66;
-  color: #86efac; padding: 4px 9px; border-radius: 6px; font-family: monospace; font-size: 12px;
-}
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; background: var(--panel2); }
+.bill-code { font-family: monospace; font-weight: 800; color: #fcd34d; }
+.note-chip { display: inline-block; background: #1e293b; border: 1px solid #334155; color: #e2e8f0; padding: 3px 8px; border-radius: 6px; font-size: 12px; }
+.acc-chip { display: inline-block; background: #102a1d; border: 1px solid #22c55e66; color: #86efac; padding: 4px 9px; border-radius: 6px; font-family: monospace; font-size: 12px; }
 .status-ok { color: var(--green); font-weight: 700; }
 .status-wait { color: var(--amber); font-weight: 700; }
-
-/* Admin Box */
-.admin-panel {
-  display: none;
-  background: #141016; border: 1px solid #59262e; border-radius: 14px;
-  padding: 18px; margin-bottom: 18px;
-}
+.admin-panel { display: none; background: #141016; border: 1px solid #59262e; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
 .admin-panel.show { display: block; }
 .admin-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-.admin-bar input {
-  flex: 1; min-width: 180px; background: var(--bg); border: 1px solid var(--line);
-  border-radius: 8px; color: white; padding: 10px 12px; font-size: 14px; outline: none;
-}
-
-/* Contact */
-.contact-box {
-  background: linear-gradient(135deg, #1b1117, #0f172a);
-  border: 1px solid #3c2a3a; border-radius: 16px; padding: 26px;
-  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
-}
-.contact-box h3 { margin: 0 0 8px; font-size: 22px; }
-.contact-box p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
-
-/* Floating FB */
-.floating-fb {
-  position: fixed; right: 20px; bottom: 20px; z-index: 80;
-  background: var(--fb); color: white; font-weight: 800; font-size: 14px;
-  padding: 13px 18px; border-radius: 999px;
-  box-shadow: 0 10px 25px #1877f266; display: flex; align-items: center; gap: 8px;
-}
-
-/* Modal */
-.modal-bg {
-  display: none; position: fixed; inset: 0; background: #000000cc;
-  z-index: 100; place-items: center; padding: 16px;
-}
+.admin-bar input { flex: 1; min-width: 180px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: white; padding: 10px 12px; font-size: 14px; outline: none; }
+.contact-box { background: linear-gradient(135deg, #1b1117, #0f172a); border: 1px solid #3c2a3a; border-radius: 16px; padding: 26px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.floating-fb { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--fb); color: white; font-weight: 800; font-size: 14px; padding: 13px 18px; border-radius: 999px; }
+.modal-bg { display: none; position: fixed; inset: 0; background: #000000cc; z-index: 100; place-items: center; padding: 16px; }
 .modal-bg.open { display: grid; }
-.modal {
-  background: var(--panel); border: 1px solid var(--line);
-  border-radius: 16px; width: min(540px, 100%); padding: 24px;
-  max-height: 92vh; overflow-y: auto;
-}
-.modal h3 { margin: 0 0 6px; font-size: 20px; }
-.modal .sub { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+.modal { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; width: min(540px, 100%); padding: 24px; max-height: 92vh; overflow-y: auto; }
 .field { margin-bottom: 12px; }
 .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-.field input, .field select {
-  width: 100%; background: var(--bg); border: 1px solid var(--line);
-  border-radius: 8px; color: white; padding: 10px 12px; font-size: 14px; outline: none;
-}
-.field input:focus { border-color: var(--red); }
+.field input, .field select { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: white; padding: 10px 12px; font-size: 14px; outline: none; }
 .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-.tab-btn {
-  flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--line);
-  background: var(--bg); color: var(--muted); font-weight: 700; cursor: pointer;
-}
+.tab-btn { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-weight: 700; cursor: pointer; }
 .tab-btn.active { background: var(--panel2); color: white; border-color: var(--red); }
-
-/* Detail Modal */
 .detail-cover { width: 100%; aspect-ratio: 460/215; object-fit: cover; border-radius: 12px; margin-bottom: 14px; background: #1c1c26; }
 .detail-bio { color: #d8d8e6; font-size: 14px; line-height: 1.68; margin: 10px 0 14px; }
-.detail-specs {
-  background: #0d0d13; border: 1px solid var(--line); border-radius: 10px;
-  padding: 12px 14px; font-size: 13px; line-height: 1.8; margin-bottom: 14px;
-}
-.detail-specs .row { display: flex; justify-content: space-between; gap: 12px; }
-
-/* QR Box */
-.qr-wrap {
-  background: #ffffff; border-radius: 12px; padding: 12px;
-  text-align: center; margin: 12px auto; width: fit-content;
-}
-.qr-wrap img { width: 220px; height: 220px; object-fit: contain; display: block; border-radius: 8px; background: #fff; }
+.detail-specs { background: #0d0d13; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.8; margin-bottom: 14px; }
+.detail-specs .row, .bill-receipt .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.qr-wrap { background: #fff; border-radius: 12px; padding: 12px; text-align: center; margin: 12px auto; width: fit-content; }
+.qr-wrap img { width: 220px; height: 220px; object-fit: contain; display: block; border-radius: 8px; }
 .qr-caption { color: #111827; font-size: 12px; font-weight: 800; margin-top: 8px; }
-
-.bill-receipt {
-  background: #0d0d13; border: 1px dashed #6b2a32;
-  border-radius: 12px; padding: 14px 16px; margin: 12px 0; font-size: 13px; line-height: 1.85;
-}
-.bill-receipt .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.bill-receipt .acc-box {
-  margin-top: 10px; padding: 12px; border-radius: 10px;
-  background: #0f2419; border: 1px solid #22c55e66; color: #dcfce7;
-}
-.bill-receipt .total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; font-size: 15px; font-weight: 900; color: #fcd34d; }
+.bill-receipt { background: #0d0d13; border: 1px dashed #6b2a32; border-radius: 12px; padding: 14px 16px; margin: 12px 0; font-size: 13px; line-height: 1.85; }
+.acc-box { margin-top: 10px; padding: 12px; border-radius: 10px; background: #0f2419; border: 1px solid #22c55e66; color: #dcfce7; }
+.total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; font-size: 15px; font-weight: 900; color: #fcd34d; }
 .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
-.empty { display: none; color: var(--muted); padding: 28px; text-align: center; background: var(--panel); border-radius: 12px; }
-
-.toast {
-  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
-  background: #14261c; border: 1px solid #22c55e; color: #bbf7d0;
-  padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
-  opacity: 0; pointer-events: none; transition: .25s; z-index: 120;
-  box-shadow: 0 10px 30px #00000088;
-}
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px); background: #14261c; border: 1px solid #22c55e; color: #bbf7d0; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: .25s; z-index: 120; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
 footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; margin-top: 20px; }
 .foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-
-@media (max-width: 960px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 600px) {
-  nav { display: none; }
-  .grid { grid-template-columns: 1fr; }
-}
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { nav { display: none; } .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap nav">
     <a class="brand" href="#"><b>REDZONE</b> GAMES</a>
@@ -317,25 +128,24 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 </header>
 
 <main>
-  <section class="hero" id="home">
+  <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">STEAM OFF • TỰ ĐỘNG CẤP ACC SAU KHI MUA</div>
+        <div class="eyebrow">STEAM OFF • ĐỒNG BỘ SUPABASE REALTIME</div>
         <h1>MUA GAME BẰNG <span style="color:#fcd34d">COIN</span>.<br>NHẬN <span style="color:#f04444">ACC & BILL</span> NGAY.</h1>
-        <p>Nạp Coin xong được duyệt sẽ mua game bằng Coin. Hệ thống tự xuất <strong>Bill</strong> kèm <strong>tài khoản & mật khẩu Steam OFF</strong> ngay trong lịch sử mua của bạn.</p>
+        <p>Đồng bộ tài khoản, số dư Coin, mã nạp và lịch sử mua giữa điện thoại và PC. Tài khoản Steam OFF chỉ được cấp qua RPC sau khi mua.</p>
         <div class="hero-actions">
           <a class="btn" href="#games">Xem kho game →</a>
-          <button class="btn btn-amber" type="button" onclick="openTopup()">🪙 Nạp Coin</button>
+          <button class="btn btn-amber" type="button" id="heroTopupBtn">🪙 Nạp Coin</button>
           <a class="btn btn-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">Facebook Shop</a>
         </div>
       </div>
-
       <div class="info-card">
-        <h3>⚡ Luồng mua & kiểm tra</h3>
+        <h3>⚡ Luồng bảo mật</h3>
         <ul>
-          <li><b>Không có Coin:</b> Bấm Mua sẽ báo không có Coin và mở nút Nạp Coin.</li>
-          <li><b>Có Coin:</b> Bấm Mua sẽ mở bảng xác nhận <b>Hủy / Mua</b>.</li>
-          <li><b>Chống mua trùng:</b> Mỗi game chỉ mua 1 lần; đã mua sẽ hiện <b>Đã mua</b> để mở lại Bill.</li>
+          <li><b>Auth:</b> Email/Mật khẩu hoặc Google OAuth qua Supabase.</li>
+          <li><b>Duyệt Coin:</b> Chỉ Admin mới gọi được <code>approve_topup</code>.</li>
+          <li><b>Chống trùng:</b> <code>buy_game_secure</code> chặn mua 2 lần &amp; trả acc.</li>
         </ul>
       </div>
     </div>
@@ -347,13 +157,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
         <div>
           <div class="eyebrow">GAME CATALOG</div>
           <h2>Kho game OFF giá mềm</h2>
-          <p>Tất cả 18 game đều tự cấp tài khoản Steam OFF sau khi mua • GTA V đang <strong>FREE</strong></p>
+          <p>GTA V đang <strong>FREE</strong> • Mỗi game chỉ mua 1 lần trên mỗi tài khoản</p>
         </div>
         <span class="count-pill" id="gameCount">18 game</span>
       </div>
-
       <div class="tools">
-        <input id="search" type="search" placeholder="Tìm tên game (GTA, Wukong, Elden Ring, RE4...)">
+        <input id="search" type="search" placeholder="Tìm tên game (GTA, Wukong, Elden Ring...)">
         <select id="category">
           <option value="all">Tất cả thể loại</option>
           <option value="hanh-dong">Hành động / Phiêu lưu</option>
@@ -374,9 +183,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
           <option value="desc">Coin cao → thấp</option>
         </select>
       </div>
-
       <div class="grid" id="gameGrid"></div>
-      <div class="empty" id="empty">Không tìm thấy game phù hợp.</div>
     </div>
   </section>
 
@@ -386,42 +193,33 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
         <div>
           <div class="eyebrow">TOP-UP HISTORY</div>
           <h2 id="topupSectionTitle">Lịch sử nạp Coin của bạn</h2>
-          <p id="topupSectionDesc">Theo dõi mã chuyển khoản nạp Coin của tài khoản bạn đang đăng nhập.</p>
+          <p id="topupSectionDesc">Đăng nhập để xem lịch sử nạp Coin.</p>
         </div>
       </div>
-
       <div class="admin-panel" id="adminPanel">
-        <strong style="color:#ff9292;font-size:15px;">👑 Bảng điều khiển Admin — Cộng Coin & Duyệt Mã CK</strong>
+        <strong style="color:#ff9292;">👑 Bảng điều khiển Admin</strong>
         <div class="admin-bar">
-          <input id="adminSearchInput" type="text" placeholder="Tìm theo tên game (vd: GTA), tài khoản khách hoặc Mã CK...">
+          <input id="adminSearchInput" type="text" placeholder="Tìm theo tên game, tài khoản hoặc Mã CK...">
         </div>
         <div class="admin-bar">
-          <input id="approveCodeInput" type="text" placeholder="Nhập Mã CK khách gửi (vd: NAP123456) để duyệt nhanh">
-          <button class="btn btn-green" type="button" id="approveByCodeBtn">✓ Duyệt & Cộng Coin</button>
+          <input id="approveCodeInput" type="text" placeholder="Nhập Mã CK (vd: NAP123456)">
+          <button class="btn btn-green" type="button" id="approveByCodeBtn">✓ Duyệt &amp; Cộng Coin</button>
         </div>
         <div class="admin-bar">
-          <input id="directUserInput" type="text" placeholder="Tài khoản khách (vd: minh123)">
-          <input id="directCoinInput" type="number" min="1" placeholder="Số Coin cần cộng (vd: 50)">
+          <input id="directUserInput" type="text" placeholder="Username khách">
+          <input id="directCoinInput" type="number" min="1" placeholder="Số Coin">
           <button class="btn btn-amber" type="button" id="directAddCoinBtn">+ Cộng Coin trực tiếp</button>
         </div>
       </div>
-
       <div class="bill-table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Mã CK</th>
-              <th>Tài khoản</th>
-              <th>Ghi chú (Game • TK • Coin)</th>
-              <th>Số Coin</th>
-              <th>Trạng thái</th>
-              <th>Thời gian</th>
-              <th id="topupActionCol" style="display:none;">Xử lý (Admin)</th>
+              <th>Mã CK</th><th>Tài khoản</th><th>Ghi chú</th><th>Số Coin</th><th>Trạng thái</th><th>Thời gian</th>
+              <th id="topupActionCol" style="display:none;">Xử lý</th>
             </tr>
           </thead>
-          <tbody id="topupTbody">
-            <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Vui lòng đăng nhập để xem lịch sử nạp Coin.</td></tr>
-          </tbody>
+          <tbody id="topupTbody"></tbody>
         </table>
       </div>
     </div>
@@ -432,26 +230,18 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
       <div class="section-head">
         <div>
           <div class="eyebrow">PURCHASE HISTORY</div>
-          <h2 id="billSectionTitle">Game bạn đã mua & Tài khoản Steam</h2>
-          <p id="billSectionDesc">Chỉ tài khoản của bạn mới xem được các game bạn đã mua.</p>
+          <h2 id="billSectionTitle">Game bạn đã mua &amp; Tài khoản Steam</h2>
+          <p id="billSectionDesc">Chỉ tài khoản của bạn mới thấy game đã mua.</p>
         </div>
       </div>
       <div class="bill-table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Mã Bill</th>
-              <th>Tài khoản</th>
-              <th>Ghi chú</th>
-              <th>TK / MK Steam</th>
-              <th>Thanh toán</th>
-              <th>Thời gian</th>
-              <th>Hành động</th>
+              <th>Mã Bill</th><th>Tài khoản</th><th>Ghi chú</th><th>TK / MK Steam</th><th>Thanh toán</th><th>Thời gian</th><th>Hành động</th>
             </tr>
           </thead>
-          <tbody id="billTbody">
-            <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Vui lòng đăng nhập để xem game đã mua.</td></tr>
-          </tbody>
+          <tbody id="billTbody"></tbody>
         </table>
       </div>
     </div>
@@ -461,8 +251,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
     <div class="wrap">
       <div class="contact-box">
         <div>
-          <h3>Cần hỗ trợ thêm? Nhắn Facebook shop!</h3>
-          <p>Nhắn tin trực tiếp <strong>Facebook shop</strong> nếu cần đổi tài khoản hoặc hỗ trợ cài game.</p>
+          <h3>Cần hỗ trợ? Nhắn Facebook shop!</h3>
+          <p>Gửi Mã CK hoặc Mã Bill nếu cần hỗ trợ nhanh.</p>
         </div>
         <a class="btn btn-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 Nhắn Facebook Shop</a>
       </div>
@@ -471,75 +261,64 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 </main>
 
 <a class="floating-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 Nhắn Facebook Shop</a>
-
 <div class="toast" id="toast"></div>
 
-<!-- Modal Chi tiết / Tiểu sử game -->
 <div class="modal-bg" id="detailModal">
   <div class="modal">
     <img id="detailImg" class="detail-cover" src="" alt="">
-    <div class="meta-row" id="detailBadges"></div>
-    <h3 id="detailTitle" style="margin-top:10px;font-size:22px;"></h3>
+    <div id="detailBadges"></div>
+    <h3 id="detailTitle" style="margin:10px 0 6px;"></h3>
     <p class="detail-bio" id="detailBio"></p>
     <div class="detail-specs" id="detailSpecs"></div>
     <div class="modal-actions">
-      <button class="btn btn-outline btn-sm" type="button" onclick="closeModal('detailModal')">Đóng</button>
+      <button class="btn btn-outline btn-sm" type="button" data-close="detailModal">Đóng</button>
       <button class="btn btn-sm" type="button" id="detailBuyBtn">Mua ngay</button>
     </div>
   </div>
 </div>
 
-<!-- Modal Xác nhận Mua / Báo không có Coin -->
 <div class="modal-bg" id="confirmBuyModal">
   <div class="modal">
     <h3 id="confirmBuyTitle">Xác nhận mua game</h3>
-    <p class="sub" id="confirmBuySub">Kiểm tra số dư Coin trước khi thanh toán.</p>
+    <p id="confirmBuySub" style="color:var(--muted);font-size:13px;"></p>
     <div class="bill-receipt" id="confirmBuyBody"></div>
     <div class="modal-actions" id="confirmBuyActions"></div>
   </div>
 </div>
 
-<!-- Modal Đăng nhập / Đăng ký -->
 <div class="modal-bg" id="authModal">
   <div class="modal">
     <h3>Đăng nhập / Tạo tài khoản</h3>
-    <p class="sub">Dùng để lưu số dư Coin, Bill và tài khoản Steam đã mua.</p>
     <div class="tabs">
       <button class="tab-btn active" type="button" id="tabLogin">Đăng nhập</button>
       <button class="tab-btn" type="button" id="tabRegister">Tạo tài khoản</button>
     </div>
     <div class="field">
-      <label for="authUser">Tên tài khoản hoặc Email</label>
-      <input id="authUser" type="text" placeholder="Ví dụ: minh123@gmail.com">
+      <label for="authEmail">Email</label>
+      <input id="authEmail" type="email" placeholder="you@example.com">
+    </div>
+    <div class="field" id="usernameField" style="display:none;">
+      <label for="authUsername">Username hiển thị</label>
+      <input id="authUsername" type="text" placeholder="minh123">
     </div>
     <div class="field">
       <label for="authPass">Mật khẩu</label>
-      <input id="authPass" type="password" placeholder="Nhập mật khẩu">
+      <input id="authPass" type="password" placeholder="Tối thiểu 6 ký tự">
     </div>
     <button class="btn" style="width:100%;" type="button" id="authSubmitBtn">Đăng nhập</button>
-    <div style="text-align:center;margin:14px 0;color:var(--muted);font-size:12px;">— HOẶC —</div>
-    <button class="btn btn-google" style="width:100%;padding:11px 16px;" type="button" id="googleLoginBtn">
-      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.654 32.657 29.223 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
-        <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
-        <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
-        <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
-      </svg>
-      Tiếp tục với Google
-    </button>
+    <div style="text-align:center;margin:12px 0;color:var(--muted);font-size:12px;">— HOẶC —</div>
+    <button class="btn btn-google" style="width:100%;" type="button" id="googleLoginBtn">Tiếp tục với Google</button>
     <div class="modal-actions">
-      <button class="btn btn-outline btn-sm" type="button" onclick="closeModal('authModal')">Đóng</button>
+      <button class="btn btn-outline btn-sm" type="button" data-close="authModal">Đóng</button>
     </div>
   </div>
 </div>
 
-<!-- Modal Nạp Coin -->
 <div class="modal-bg" id="topupModal">
   <div class="modal">
     <h3>🪙 Nạp Coin</h3>
-    <p class="sub">Tỷ lệ: <strong>1.000đ = 1 Coin</strong> • Quét mã QR bên dưới, sau đó bấm <strong>Tạo yêu cầu nạp</strong>.</p>
     <div class="field">
-      <label for="topupAmount">Chọn gói Coin muốn nạp</label>
+      <label for="topupAmount">Chọn gói Coin (1.000đ = 1 Coin)</label>
       <select id="topupAmount">
         <option value="20">20 Coin — 20.000đ</option>
         <option value="30">30 Coin — 30.000đ</option>
@@ -550,646 +329,419 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
       </select>
     </div>
     <div class="field">
-      <label for="topupGameNote">Game dự định mua (ghi chú để shop dễ tìm)</label>
-      <input id="topupGameNote" type="text" placeholder="Ví dụ: GTA V, Elden Ring, Wukong...">
+      <label for="topupGameNote">Game dự định mua</label>
+      <input id="topupGameNote" type="text" placeholder="Ví dụ: Grand Theft Auto V">
     </div>
-
     <div class="qr-wrap">
-      <img id="qrImg" src="./qr-vpbank.png" alt="Mã QR nạp Coin">
-      <div class="qr-caption" id="qrCaption">Quét mã để nạp Coin</div>
+      <img id="qrImg" src="./qr-vpbank.png" alt="Mã QR">
+      <div class="qr-caption" id="qrCaption">Quét mã nạp Coin</div>
     </div>
-
     <div class="bill-receipt" id="topupInfo"></div>
     <div class="modal-actions">
-      <button class="btn btn-outline btn-sm" type="button" onclick="closeModal('topupModal')">Đóng</button>
+      <button class="btn btn-outline btn-sm" type="button" data-close="topupModal">Đóng</button>
       <button class="btn btn-sm" type="button" id="copyTransferBtn">Copy Mã CK</button>
       <button class="btn btn-amber btn-sm" type="button" id="createTopupReqBtn">Tạo yêu cầu nạp</button>
-      <a class="btn btn-fb btn-sm" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">Gửi Facebook</a>
     </div>
   </div>
 </div>
 
-<!-- Modal Bill & Tài khoản Steam -->
 <div class="modal-bg" id="billModal">
   <div class="modal">
-    <h3>🧾 Bill & Tài khoản Steam OFF</h3>
-    <p class="sub">Tài khoản Steam đã được cấp tự động cho đơn hàng của bạn.</p>
+    <h3>🧾 Bill &amp; Tài khoản Steam OFF</h3>
     <div class="bill-receipt" id="billDetail"></div>
     <div class="modal-actions">
-      <button class="btn btn-outline btn-sm" type="button" onclick="closeModal('billModal')">Đóng</button>
-      <button class="btn btn-green btn-sm" type="button" id="copyAccBtn">Copy TK / MK Steam</button>
+      <button class="btn btn-outline btn-sm" type="button" data-close="billModal">Đóng</button>
+      <button class="btn btn-green btn-sm" type="button" id="copyAccBtn">Copy TK / MK</button>
       <button class="btn btn-sm" type="button" id="copyBillBtn">Copy Bill</button>
-      <a class="btn btn-fb btn-sm" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">Gửi Facebook</a>
     </div>
   </div>
 </div>
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 REDZONE GAMES. All rights reserved.</span>
+    <span>© 2026 REDZONE GAMES</span>
     <span>Facebook: fb.com/phamhongson2k8</span>
   </div>
 </footer>
 
-<script>
-const QR_IMAGE_URL = "./qr-vpbank.png";
-const GOOGLE_CLIENT_ID = "";
-const ADMIN_USER = "adminnoalone2008";
-const ADMIN_PASS = "adminnoalone2008";
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const steamAccounts = {
-  "Grand Theft Auto V": { user: "noalone", pass: "novip" },
-  "Cyberpunk 2077": { user: "rz_cyber2077", pass: "off2026" },
-  "Red Dead Redemption 2": { user: "rz_rdr2_off", pass: "cowboy26" },
-  "Elden Ring": { user: "rz_elden_off", pass: "tarnished" },
-  "Black Myth: Wukong": { user: "rz_wukong_off", pass: "monkey26" },
-  "Forza Horizon 5": { user: "rz_forza5_off", pass: "mexico26" },
-  "God of War Ragnarök": { user: "rz_gow_off", pass: "kratos26" },
-  "Ghost of Tsushima": { user: "rz_ghost_off", pass: "jin2026" },
-  "Resident Evil 4": { user: "rz_re4_off", pass: "leon2026" },
-  "The Witcher 3: Wild Hunt": { user: "rz_witcher3", pass: "geralt26" },
-  "Hogwarts Legacy": { user: "rz_hogwarts", pass: "magic2026" },
-  "Baldur's Gate 3": { user: "rz_bg3_off", pass: "dice2026" },
-  "Sekiro: Shadows Die Twice": { user: "rz_sekiro", pass: "wolf2026" },
-  "Lies of P": { user: "rz_liesofp", pass: "krat2026" },
-  "EA SPORTS FC 25": { user: "rz_fc25_off", pass: "goal2026" },
-  "Palworld": { user: "rz_palworld", pass: "pals2026" },
-  "Helldivers 2": { user: "rz_helldivers", pass: "super26" },
-  "Lethal Company": { user: "rz_lethal", pass: "scrap2026" }
-};
+// Đã điền sẵn URL và Publishable key của dự án (không dùng secret key)
+const SUPABASE_URL = "https://jnrlroqneudgzotrwdip.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_L-8fotmIhuKDNdPHcOmzqw_Bxwrx2FJ";
+const QR_IMAGE_URL = "./qr-vpbank.png";
+
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const games = [
-  { name: "Grand Theft Auto V", appId: "271590", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phiêu lưu", "Thế giới mở", "Hành động"], desc: "Khám phá Los Santos rộng lớn trong cốt truyện 3 nhân vật kinh điển.", bio: "GTA V đưa bạn vào thành phố giả tưởng Los Santos và vùng ngoại ô Blaine County với chế độ cốt truyện chơi offline cực mượt.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 0 },
-  { name: "Cyberpunk 2077", appId: "1091500", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Tương lai", "Cốt truyện hay"], desc: "Siêu phẩm nhập vai thế giới mở tại thành phố tương lai Night City.", bio: "Hóa thân thành lính đánh thuê V tại siêu đô thị Night City với nhiều lối chơi và cái kết.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 990000, coin: 45 },
-  { name: "Red Dead Redemption 2", appId: "1174180", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Phiêu lưu", "Viễn Tây", "Thế giới mở"], desc: "Cuộc phiêu lưu miền viễn Tây đỉnh cao của Arthur Morgan.", bio: "Hành trình sinh tồn qua miền Tây nước Mỹ cuối thế kỷ 19 cùng băng đảng Van der Linde.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 1000000, coin: 40 },
-  { name: "Elden Ring", appId: "1245620", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Soulslike", "Phiêu lưu", "Giả tưởng"], desc: "Hành trình Soulslike đỉnh cao tại vùng đất Lands Between.", bio: "Khám phá thế giới giả tưởng rộng lớn và chinh phục các trùm khổng lồ.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 990000, coin: 50 },
-  { name: "Black Myth: Wukong", appId: "2358720", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Hành động", "Thần thoại", "Phiêu lưu"], desc: "Hóa thân thành Thiên Mệnh Nhân đại chiến yêu ma Tây Du.", bio: "Đồ họa mãn nhãn, chiến đấu Thiết Bổng cực đã tay đậm chất Tây Du Ký.", dev: "Game Science", mode: "Chơi Offline", steamPrice: 1299000, coin: 75 },
-  { name: "Forza Horizon 5", appId: "1551360", category: "the-thao", tag: "ĐUA XE", hasVH: false, steamTags: ["Đua xe", "Thế giới mở", "Đồ họa đẹp"], desc: "Đua xe thế giới mở tại Mexico với hàng trăm siêu xe.", bio: "Khám phá bản đồ Mexico rực rỡ sắc màu cùng hơn 500 mẫu xe thực tế.", dev: "Playground Games", mode: "Chơi Offline", steamPrice: 990000, coin: 40 },
-  { name: "God of War Ragnarök", appId: "2322010", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Phiêu lưu", "Thần thoại", "Hành động"], desc: "Hành trình của Kratos và Atreus trong thần thoại Bắc Âu.", bio: "Hai cha con Kratos và Atreus bước vào Cửu Giới đối mặt với cơn bão Ragnarök.", dev: "Santa Monica Studio", mode: "Chơi Offline", steamPrice: 1499000, coin: 65 },
-  { name: "Ghost of Tsushima", appId: "2215430", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Thế giới mở", "Phiêu lưu"], desc: "Hóa thân samurai bảo vệ đảo Tsushima tuyệt đẹp.", bio: "Vào vai Jin Sakai giải phóng đảo Tsushima trước quân xâm lược.", dev: "Sucker Punch", mode: "Chơi Offline", steamPrice: 1499000, coin: 60 },
-  { name: "Resident Evil 4", appId: "2050650", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Sinh tồn", "Hành động"], desc: "Bản làm lại xuất sắc của huyền thoại kinh dị sinh tồn.", bio: "Cùng đặc vụ Leon S. Kennedy giải cứu con gái Tổng thống.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 40 },
-  { name: "The Witcher 3: Wild Hunt", appId: "292030", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Phiêu lưu", "Thế giới mở"], desc: "Hành trình săn quái vật của Geralt of Rivia.", bio: "Tựa game RPG có chiều sâu với hàng trăm giờ chơi và cốt truyện xuất sắc.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 390000, coin: 25 },
-  { name: "Hogwarts Legacy", appId: "990080", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phép thuật", "Phiêu lưu", "Thế giới mở"], desc: "Trở thành phù thủy tại trường Hogwarts thế kỷ 19.", bio: "Học thần chú, cưỡi chổi bay và khám phá thế giới phù thủy rộng lớn.", dev: "Avalanche Software", mode: "Chơi Offline", steamPrice: 1290000, coin: 45 },
-  { name: "Baldur's Gate 3", appId: "1086940", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Chiến thuật", "Nhập vai", "Cốt truyện hay"], desc: "Game nhập vai chiến thuật xuất sắc nhất năm.", bio: "Lối chơi theo lượt chuẩn D&D cực kỳ tự do, mọi quyết định đều có trọng lượng.", dev: "Larian Studios", mode: "Chơi Offline", steamPrice: 990000, coin: 55 },
-  { name: "Sekiro: Shadows Die Twice", appId: "814380", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Khó", "Hành động"], desc: "Kiếm sĩ shinobi thời Chiến Quốc Nhật Bản.", bio: "Phản đòn chuẩn xác từng nhịp kiếm với nhịp độ chiến đấu cực nhanh.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 1290000, coin: 35 },
-  { name: "Lies of P", appId: "1627720", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Soulslike", "U ám", "Hành động"], desc: "Soulslike u ám lấy cảm hứng từ Pinocchio.", bio: "Khám phá thành phố Krat với hệ thống ghép vũ khí độc đáo.", dev: "NEOWIZ", mode: "Chơi Offline", steamPrice: 1090000, coin: 40 },
-  { name: "EA SPORTS FC 25", appId: "2669320", category: "the-thao", tag: "THỂ THAO", hasVH: false, steamTags: ["Bóng đá", "Thể thao", "Offline"], desc: "Bóng đá thế hệ mới với chế độ Career & Kick-Off.", bio: "Trải nghiệm giải đấu bóng đá đỉnh cao với cập nhật cầu thủ mới.", dev: "EA Sports", mode: "Chơi Offline", steamPrice: 1090000, coin: 50 },
-  { name: "Palworld", appId: "1623730", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Sinh tồn", "Xây dựng", "Thế giới mở"], desc: "Sinh tồn, xây dựng và bắt thú thế giới mở.", bio: "Thu phục Pal để cùng chiến đấu, xây căn cứ và khám phá đảo rộng lớn.", dev: "Pocketpair", mode: "Chơi Offline / Co-op", steamPrice: 365000, coin: 25 },
-  { name: "Helldivers 2", appId: "553850", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Bắn súng", "Hành động", "Chiến thuật"], desc: "Bắn súng chiến thuật bảo vệ Siêu Trái Đất.", bio: "Những trận chiến quy mô lớn với vũ khí hạng nặng và hiệu ứng mãn nhãn.", dev: "Arrowhead", mode: "Online / Co-op", steamPrice: 990000, coin: 45 },
-  { name: "Lethal Company", appId: "1966720", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Kinh dị", "Hài hước", "Sinh tồn"], desc: "Kinh dị hài hước đi nhặt phế liệu cùng hội bạn.", bio: "Thu thập phế liệu tại các hành tinh bỏ hoang cực vui khi chơi nhóm.", dev: "Zeekerss", mode: "Co-op", steamPrice: 142000, coin: 20 }
+  { name: "Grand Theft Auto V", appId: "271590", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phiêu lưu", "Thế giới mở"], desc: "Cốt truyện 3 nhân vật kinh điển.", bio: "Khám phá Los Santos với chế độ cốt truyện chơi offline.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 0 },
+  { name: "Cyberpunk 2077", appId: "1091500", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Tương lai"], desc: "Nhập vai thế giới mở Night City.", bio: "Hóa thân thành lính đánh thuê V tại Night City.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 990000, coin: 45 },
+  { name: "Red Dead Redemption 2", appId: "1174180", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Phiêu lưu", "Viễn Tây"], desc: "Phiêu lưu miền viễn Tây.", bio: "Đồng hành cùng băng đảng Van der Linde.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 1000000, coin: 40 },
+  { name: "Elden Ring", appId: "1245620", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Soulslike", "Giả tưởng"], desc: "Soulslike tại Lands Between.", bio: "Khám phá thế giới giả tưởng rộng lớn.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 990000, coin: 50 },
+  { name: "Black Myth: Wukong", appId: "2358720", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Phiêu lưu"], desc: "Thiên Mệnh Nhân đại chiến yêu ma.", bio: "Đồ họa mãn nhãn, chiến đấu Thiết Bổng.", dev: "Game Science", mode: "Chơi Offline", steamPrice: 1299000, coin: 75 },
+  { name: "Forza Horizon 5", appId: "1551360", category: "the-thao", tag: "ĐUA XE", hasVH: false, steamTags: ["Đua xe", "Thế giới mở"], desc: "Đua xe thế giới mở tại Mexico.", bio: "Hơn 500 mẫu xe thực tế.", dev: "Playground Games", mode: "Chơi Offline", steamPrice: 990000, coin: 40 },
+  { name: "God of War Ragnarök", appId: "2322010", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Hành động"], desc: "Kratos và Atreus.", bio: "Hành trình Bắc Âu kịch tính.", dev: "Santa Monica Studio", mode: "Chơi Offline", steamPrice: 1499000, coin: 65 },
+  { name: "Ghost of Tsushima", appId: "2215430", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Thế giới mở"], desc: "Samurai đảo Tsushima.", bio: "Bảo vệ đảo Tsushima trước quân xâm lược.", dev: "Sucker Punch", mode: "Chơi Offline", steamPrice: 1499000, coin: 60 },
+  { name: "Resident Evil 4", appId: "2050650", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Sinh tồn"], desc: "Bản làm lại kinh dị sinh tồn.", bio: "Đặc vụ Leon S. Kennedy.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 40 },
+  { name: "The Witcher 3: Wild Hunt", appId: "292030", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Phiêu lưu"], desc: "Săn quái vật cùng Geralt.", bio: "RPG cốt truyện sâu sắc.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 390000, coin: 25 },
+  { name: "Hogwarts Legacy", appId: "990080", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phép thuật", "Phiêu lưu"], desc: "Phù thủy Hogwarts.", bio: "Học thần chú và khám phá lâu đài.", dev: "Avalanche Software", mode: "Chơi Offline", steamPrice: 1290000, coin: 45 },
+  { name: "Baldur's Gate 3", appId: "1086940", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Chiến thuật", "Nhập vai"], desc: "Nhập vai chiến thuật D&D.", bio: "Mọi quyết định đều ảnh hưởng cốt truyện.", dev: "Larian Studios", mode: "Chơi Offline", steamPrice: 990000, coin: 55 },
+  { name: "Sekiro: Shadows Die Twice", appId: "814380", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Khó"], desc: "Shinobi thời Chiến Quốc.", bio: "Phản đòn chuẩn xác từng nhịp kiếm.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 1290000, coin: 35 },
+  { name: "Lies of P", appId: "1627720", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Soulslike", "U ám"], desc: "Soulslike thành phố Krat.", bio: "Ghép vũ khí độc đáo.", dev: "NEOWIZ", mode: "Chơi Offline", steamPrice: 1090000, coin: 40 },
+  { name: "EA SPORTS FC 25", appId: "2669320", category: "the-thao", tag: "THỂ THAO", hasVH: false, steamTags: ["Bóng đá", "Offline"], desc: "Bóng đá Career & Kick-Off.", bio: "Cập nhật cầu thủ mới.", dev: "EA Sports", mode: "Chơi Offline", steamPrice: 1090000, coin: 50 },
+  { name: "Palworld", appId: "1623730", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Sinh tồn", "Xây dựng"], desc: "Sinh tồn & bắt thú.", bio: "Xây căn cứ và thu phục Pal.", dev: "Pocketpair", mode: "Offline / Co-op", steamPrice: 365000, coin: 25 },
+  { name: "Helldivers 2", appId: "553850", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Bắn súng", "Chiến thuật"], desc: "Bắn súng chiến thuật.", bio: "Chiến đấu quy mô lớn.", dev: "Arrowhead", mode: "Online / Co-op", steamPrice: 990000, coin: 45 },
+  { name: "Lethal Company", appId: "1966720", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Kinh dị", "Hài hước"], desc: "Nhặt phế liệu co-op.", bio: "Vui nhộn khi chơi nhóm.", dev: "Zeekerss", mode: "Co-op", steamPrice: 142000, coin: 20 }
 ];
 
-const KEY_USER = 'rz_user_v7';
-const KEY_USERS = 'rz_users_v7';
-const KEY_BILLS = 'rz_bills_v7';
-const KEY_TOPUPS = 'rz_topups_v7';
+let sessionUser = null;
+let profile = null;
+let topups = [];
+let bills = [];
+let authMode = "login";
+let currentTransferCode = "";
+let lastBillText = "";
+let lastAccText = "";
+let realtimeChannel = null;
 
-const getUsers = () => {
-  const u = JSON.parse(localStorage.getItem(KEY_USERS) || '{}');
-  if (!u[ADMIN_USER]) {
-    u[ADMIN_USER] = { pass: ADMIN_PASS, coin: 0, role: 'admin' };
-    localStorage.setItem(KEY_USERS, JSON.stringify(u));
-  }
-  return u;
-};
-const saveUsers = u => localStorage.setItem(KEY_USERS, JSON.stringify(u));
-const getCurrentUser = () => localStorage.getItem(KEY_USER);
-const isAdmin = () => getCurrentUser() === ADMIN_USER;
-const getBills = () => JSON.parse(localStorage.getItem(KEY_BILLS) || '[]');
-const saveBills = b => localStorage.setItem(KEY_BILLS, JSON.stringify(b));
-const getTopups = () => JSON.parse(localStorage.getItem(KEY_TOPUPS) || '[]');
-const saveTopups = t => localStorage.setItem(KEY_TOPUPS, JSON.stringify(t));
+const moneyVND = n => Number(n || 0).toLocaleString("vi-VN") + "đ";
+const isAdmin = () => profile?.role === "admin";
+const openModal = id => document.getElementById(id).classList.add("open");
+const closeModal = id => document.getElementById(id).classList.remove("open");
 
-const moneyVND = n => n.toLocaleString('vi-VN') + 'đ';
-let authMode = 'login';
-let lastBillText = '';
-let lastAccText = '';
-let currentTransferCode = '';
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2800);
-}
-
-function getOwnedBill(user, gameName) {
-  if (!user) return null;
-  return getBills().find(b => b.user === user && b.game === gameName) || null;
-}
-
-function updateUIByRole() {
-  const user = getCurrentUser();
-  const users = getUsers();
-  const admin = isAdmin();
-  const coin = user && users[user] ? users[user].coin : 0;
-
-  document.getElementById('userCoin').textContent = coin.toLocaleString('vi-VN');
-  document.getElementById('adminBadge').style.display = admin ? 'inline-block' : 'none';
-  document.getElementById('adminPanel').classList.toggle('show', admin);
-  document.getElementById('topupActionCol').style.display = admin ? '' : 'none';
-
-  document.getElementById('topupSectionTitle').textContent = admin ? 'Tất cả yêu cầu nạp Coin (Admin)' : 'Lịch sử nạp Coin của bạn';
-  document.getElementById('topupSectionDesc').textContent = admin ? 'Đang xem toàn bộ lịch sử nạp Coin của tất cả khách hàng.' : 'Chỉ hiển thị các yêu cầu nạp Coin của riêng tài khoản bạn.';
-
-  document.getElementById('billSectionTitle').textContent = admin ? 'Tất cả lịch sử mua & TK Steam (Admin)' : 'Game bạn đã mua & Tài khoản Steam';
-  document.getElementById('billSectionDesc').textContent = admin ? 'Đang xem toàn bộ lịch sử mua game và tài khoản đã cấp.' : 'Chỉ tài khoản của bạn mới xem được các game bạn đã mua.';
-
-  const authBtn = document.getElementById('authBtn');
-  if (user) {
-    authBtn.textContent = `${user} (Đăng xuất)`;
-    authBtn.onclick = () => {
-      if (confirm('Bạn muốn đăng xuất tài khoản ' + user + '?')) {
-        localStorage.removeItem(KEY_USER);
-        updateUIByRole();
-        renderTopups();
-        renderBills();
-        renderGames();
-        showToast('Đã đăng xuất tài khoản.');
-      }
-    };
-  } else {
-    authBtn.textContent = 'Đăng nhập / Đăng ký';
-    authBtn.onclick = () => openModal('authModal');
-  }
-}
-
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-// Auth
-const tabLogin = document.getElementById('tabLogin');
-const tabRegister = document.getElementById('tabRegister');
-const authSubmitBtn = document.getElementById('authSubmitBtn');
-tabLogin.onclick = () => {
-  authMode = 'login';
-  tabLogin.classList.add('active'); tabRegister.classList.remove('active');
-  authSubmitBtn.textContent = 'Đăng nhập';
-};
-tabRegister.onclick = () => {
-  authMode = 'register';
-  tabRegister.classList.add('active'); tabLogin.classList.remove('active');
-  authSubmitBtn.textContent = 'Tạo tài khoản mới';
-};
-authSubmitBtn.onclick = () => {
-  const u = document.getElementById('authUser').value.trim();
-  const p = document.getElementById('authPass').value.trim();
-  if (!u || !p) return showToast('Vui lòng nhập đủ tài khoản và mật khẩu!');
-  const users = getUsers();
-  if (authMode === 'register') {
-    if (u === ADMIN_USER) return showToast('Không thể đăng ký trùng tên Admin!');
-    if (users[u]) return showToast('Tài khoản này đã tồn tại!');
-    users[u] = { pass: p, coin: 0, role: 'user' };
-    saveUsers(users);
-    localStorage.setItem(KEY_USER, u);
-    showToast('Tạo tài khoản thành công!');
-  } else {
-    if (!users[u] || users[u].pass !== p) return showToast('Sai tài khoản hoặc mật khẩu!');
-    localStorage.setItem(KEY_USER, u);
-    showToast(u === ADMIN_USER ? 'Đăng nhập quyền Admin thành công!' : 'Đăng nhập thành công!');
-  }
-  updateUIByRole();
-  renderTopups();
-  renderBills();
-  renderGames();
-  closeModal('authModal');
-};
-
-function handleGoogleCredential(response) {
-  const payload = JSON.parse(atob(response.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-  const email = payload.email;
-  const users = getUsers();
-  if (!users[email]) { users[email] = { pass: 'google_oauth', coin: 0, role: 'user' }; saveUsers(users); }
-  localStorage.setItem(KEY_USER, email);
-  updateUIByRole();
-  renderTopups();
-  renderBills();
-  renderGames();
-  closeModal('authModal');
-  showToast('Đã đăng nhập bằng ' + email);
-}
-document.getElementById('googleLoginBtn').onclick = () => {
-  if (GOOGLE_CLIENT_ID && window.google && google.accounts) {
-    google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential });
-    google.accounts.id.prompt();
-  } else {
-    showToast('Chưa gắn GOOGLE_CLIENT_ID. Vui lòng tạo tài khoản ở trên.');
-  }
-};
-
-// QR + Top-up
-function setQrWithFallback(noteText, amountVND) {
-  const img = document.getElementById('qrImg');
-  const fallbackUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(`REDZONE|${currentTransferCode}|${amountVND}|${noteText}`)}`;
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = fallbackUrl;
-  };
-  img.src = QR_IMAGE_URL;
-}
-
-function updateTopupInfo() {
-  const user = getCurrentUser() || 'khach';
-  const coin = Number(document.getElementById('topupAmount').value);
-  const gameNote = document.getElementById('topupGameNote').value.trim() || 'Nap Coin';
-  const amountVND = coin * 1000;
-  currentTransferCode = 'NAP' + Math.floor(100000 + Math.random() * 899999);
-  const fullNote = `${gameNote} | TK: ${user} | ${coin} Coin`;
-  setQrWithFallback(fullNote, amountVND);
-  document.getElementById('qrCaption').textContent = `Quét mã nạp ${moneyVND(amountVND)} (${currentTransferCode})`;
-  document.getElementById('topupInfo').innerHTML = `
-    <div class="row"><span>Tài khoản nhận:</span><b>${user}</b></div>
-    <div class="row"><span>Số tiền:</span><b style="color:var(--green)">${moneyVND(amountVND)} (${coin} Coin)</b></div>
-    <div class="row"><span>Mã CK:</span><b class="bill-code">${currentTransferCode}</b></div>
-    <div class="row"><span>Ghi chú:</span><span class="note-chip">${fullNote}</span></div>
-  `;
-}
-
-window.openTopup = function(prefillGame = '', prefillCoin = null) {
-  if (!getCurrentUser()) return openModal('authModal');
-  if (prefillGame) document.getElementById('topupGameNote').value = prefillGame;
-  if (prefillCoin && prefillCoin > 0) {
-    const sel = document.getElementById('topupAmount');
-    const match = [...sel.options].find(o => Number(o.value) >= prefillCoin);
-    if (match) sel.value = match.value;
-  }
-  updateTopupInfo();
-  openModal('topupModal');
-};
-document.getElementById('openTopupBtn').onclick = () => openTopup();
-document.getElementById('topupAmount').onchange = updateTopupInfo;
-document.getElementById('topupGameNote').oninput = updateTopupInfo;
-
-document.getElementById('copyTransferBtn').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(currentTransferCode);
-    showToast('Đã copy Mã CK: ' + currentTransferCode);
-  } catch {
-    prompt('Copy Mã CK:', currentTransferCode);
-  }
-};
-
-document.getElementById('createTopupReqBtn').onclick = () => {
-  const user = getCurrentUser();
-  if (!user) return openModal('authModal');
-  const coin = Number(document.getElementById('topupAmount').value);
-  const gameNote = document.getElementById('topupGameNote').value.trim() || 'Nạp Coin';
-  const note = `${gameNote} | TK: ${user} | ${coin} Coin`;
-  const topups = getTopups();
-  topups.unshift({ code: currentTransferCode, user, gameNote, note, coin, status: 'pending', time: new Date().toLocaleString('vi-VN') });
-  saveTopups(topups);
-  renderTopups();
-  closeModal('topupModal');
-  showToast('Đã lưu yêu cầu nạp ' + currentTransferCode + ' (' + gameNote + ').');
-};
-
-// Admin duyệt nạp Coin
-window.approveTopup = function(code) {
-  if (!isAdmin()) return showToast('Chỉ Admin mới có quyền duyệt cộng Coin!');
-  const targetCode = code.trim().toUpperCase();
-  const topups = getTopups();
-  const item = topups.find(t => t.code.toUpperCase() === targetCode);
-  if (!item) return showToast('Không tìm thấy Mã CK: ' + targetCode);
-  if (item.status === 'approved') return showToast('Mã CK này đã được duyệt trước đó!');
-  const users = getUsers();
-  if (!users[item.user]) users[item.user] = { pass: 'auto', coin: 0, role: 'user' };
-  users[item.user].coin += item.coin;
-  saveUsers(users);
-  item.status = 'approved';
-  saveTopups(topups);
-  updateUIByRole();
-  renderTopups();
-  renderGames();
-  showToast(`Đã duyệt ${item.code} và cộng +${item.coin} Coin cho ${item.user}!`);
-};
-
-document.getElementById('approveByCodeBtn').onclick = () => {
-  const v = document.getElementById('approveCodeInput').value;
-  if (!v.trim()) return showToast('Hãy nhập Mã CK cần duyệt!');
-  approveTopup(v);
-  document.getElementById('approveCodeInput').value = '';
-};
-
-document.getElementById('directAddCoinBtn').onclick = () => {
-  if (!isAdmin()) return showToast('Chỉ Admin mới có quyền cộng Coin!');
-  const u = document.getElementById('directUserInput').value.trim();
-  const c = Number(document.getElementById('directCoinInput').value);
-  if (!u || !c || c <= 0) return showToast('Nhập đúng tài khoản khách và số Coin (>0)!');
-  const users = getUsers();
-  if (!users[u]) return showToast('Không tìm thấy tài khoản: ' + u);
-  users[u].coin += c;
-  saveUsers(users);
-  document.getElementById('directUserInput').value = '';
-  document.getElementById('directCoinInput').value = '';
-  updateUIByRole();
-  renderGames();
-  showToast(`Đã cộng +${c} Coin vào tài khoản ${u}!`);
-};
-
-document.getElementById('adminSearchInput').addEventListener('input', () => {
-  renderTopups();
-  renderBills();
+document.querySelectorAll("[data-close]").forEach(el => {
+  el.addEventListener("click", () => closeModal(el.dataset.close));
 });
 
-function renderTopups() {
-  const user = getCurrentUser();
-  const admin = isAdmin();
-  const tbody = document.getElementById('topupTbody');
-  if (!user) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Vui lòng đăng nhập để xem lịch sử nạp Coin.</td></tr>';
-    return;
-  }
-  const kw = admin ? (document.getElementById('adminSearchInput').value.toLowerCase().trim()) : '';
-  const list = getTopups().filter(t => (admin || t.user === user) && (!kw || `${t.code} ${t.user} ${t.note || ''} ${t.gameNote || ''}`.toLowerCase().includes(kw)));
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="${admin ? 7 : 6}" style="text-align:center;color:var(--muted);padding:24px;">Chưa có yêu cầu nạp Coin nào.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = list.map(t => `
-    <tr>
-      <td><span class="bill-code">${t.code}</span></td>
-      <td>${t.user}</td>
-      <td><span class="note-chip">${t.note || `${t.gameNote || 'Nạp Coin'} | TK: ${t.user} | ${t.coin} Coin`}</span></td>
-      <td><b>${t.coin} Coin</b></td>
-      <td class="${t.status === 'approved' ? 'status-ok' : 'status-wait'}">${t.status === 'approved' ? 'Đã cộng Coin' : 'Chờ duyệt'}</td>
-      <td>${t.time}</td>
-      ${admin ? `<td>${t.status === 'approved' ? '<span style="color:var(--muted);font-size:12px;">Hoàn tất</span>' : `<button class="btn btn-green btn-sm" type="button" onclick="approveTopup('${t.code}')">Duyệt cộng Coin</button>`}</td>` : ''}
-    </tr>
-  `).join('');
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2800);
 }
 
-window.openDetail = function(idx) {
-  const g = games[idx];
-  const user = getCurrentUser();
-  const ownedBill = getOwnedBill(user, g.name);
-  const isFree = g.coin === 0;
-  document.getElementById('detailImg').src = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg`;
-  document.getElementById('detailTitle').textContent = g.name;
-  document.getElementById('detailBio').textContent = g.bio;
-  document.getElementById('detailBadges').innerHTML = `
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <span class="tag">${g.tag}</span>
-      <span class="steam-tag">${g.hasVH ? '🇻🇳 Có Việt hóa' : '🇬🇧 Tiếng Anh'}</span>
-      ${g.steamTags.map(st => `<span class="steam-tag">${st}</span>`).join('')}
-    </div>
-  `;
-  document.getElementById('detailSpecs').innerHTML = `
-    <div class="row"><span>Nhà phát triển:</span><b>${g.dev}</b></div>
-    <div class="row"><span>Chế độ chơi:</span><b>${g.mode}</b></div>
-    <div class="row"><span>Giá gốc Steam:</span><span style="text-decoration:line-through;color:var(--muted)">${moneyVND(g.steamPrice)}</span></div>
-    <div class="row"><span>Giá shop:</span><b style="color:${isFree ? 'var(--green)' : '#fcd34d'}">${isFree ? '0 Coin (FREE)' : g.coin + ' Coin (' + moneyVND(g.coin * 1000) + ')'}</b></div>
-  `;
-  const btn = document.getElementById('detailBuyBtn');
-  if (ownedBill) {
-    btn.className = 'btn btn-owned btn-sm';
-    btn.textContent = '✓ Đã mua — Xem TK Steam';
-    btn.onclick = () => { closeModal('detailModal'); showBill(ownedBill); };
+function ownedBill(gameName) {
+  if (!sessionUser) return null;
+  return bills.find(b => b.user_id === sessionUser.id && b.game_name === gameName) || null;
+}
+
+function renderHeaderAndRole() {
+  const admin = isAdmin();
+  document.getElementById("userCoin").textContent = (profile?.coin ?? 0).toLocaleString("vi-VN");
+  document.getElementById("adminBadge").style.display = admin ? "inline-block" : "none";
+  document.getElementById("adminPanel").classList.toggle("show", admin);
+  document.getElementById("topupActionCol").style.display = admin ? "" : "none";
+  document.getElementById("topupSectionTitle").textContent = admin ? "Tất cả yêu cầu nạp Coin (Admin)" : "Lịch sử nạp Coin của bạn";
+  document.getElementById("billSectionTitle").textContent = admin ? "Tất cả lịch sử mua & TK Steam (Admin)" : "Game bạn đã mua & Tài khoản Steam";
+
+  const authBtn = document.getElementById("authBtn");
+  if (sessionUser) {
+    authBtn.textContent = `${profile?.username || sessionUser.email} (Đăng xuất)`;
+    authBtn.onclick = async () => { await sb.auth.signOut(); toast("Đã đăng xuất."); };
   } else {
-    btn.className = 'btn btn-sm';
-    btn.textContent = isFree ? 'Nhận ngay' : `Mua bằng ${g.coin} Coin`;
-    btn.onclick = () => { closeModal('detailModal'); handleBuyClick(g.name, g.coin); };
+    authBtn.textContent = "Đăng nhập / Đăng ký";
+    authBtn.onclick = () => openModal("authModal");
   }
-  openModal('detailModal');
-};
+}
 
-// Nhấn mua bên ngoài: kiểm tra đã mua chưa -> kiểm tra Coin -> mở bảng Hủy / Mua hoặc Báo không có Coin
-window.handleBuyClick = function(name, coin) {
-  const user = getCurrentUser();
-  if (!user) {
-    showToast('Vui lòng đăng nhập trước khi mua game!');
-    return openModal('authModal');
-  }
-
-  const ownedBill = getOwnedBill(user, name);
-  if (ownedBill) {
-    showToast('Bạn đã mua game này rồi (chỉ mua được 1 lần).');
-    return showBill(ownedBill);
-  }
-
-  const users = getUsers();
-  const currentCoin = users[user] ? users[user].coin : 0;
-
-  if (currentCoin < coin) {
-    document.getElementById('confirmBuyTitle').textContent = '🪙 Không có đủ Coin';
-    document.getElementById('confirmBuySub').textContent = 'Tài khoản của bạn chưa đủ Coin để mua game này.';
-    document.getElementById('confirmBuyBody').innerHTML = `
-      <div class="row"><span>Game:</span><b>${name}</b></div>
-      <div class="row"><span>Giá game:</span><b style="color:#fcd34d">${coin} Coin</b></div>
-      <div class="row"><span>Coin hiện có:</span><b style="color:#f87171">${currentCoin} Coin</b></div>
-      <div class="row total"><span>Còn thiếu:</span><span>${coin - currentCoin} Coin</span></div>
-    `;
-    document.getElementById('confirmBuyActions').innerHTML = `
-      <button class="btn btn-outline btn-sm" type="button" onclick="closeModal('confirmBuyModal')">Hủy</button>
-      <button class="btn btn-amber btn-sm" type="button" onclick="closeModal('confirmBuyModal'); openTopup('${name.replace(/'/g, "\\'")}', ${coin});">🪙 Nạp Coin ngay</button>
-    `;
-    openModal('confirmBuyModal');
+async function refreshCloudData() {
+  if (!sessionUser) {
+    profile = null; topups = []; bills = [];
+    renderHeaderAndRole(); renderTopups(); renderBills(); renderGames();
     return;
   }
+  const [{ data: p }, { data: t }, { data: b }] = await Promise.all([
+    sb.from("profiles").select("*").eq("id", sessionUser.id).single(),
+    sb.from("topups").select("*").order("created_at", { ascending: false }),
+    sb.from("bills").select("*").order("created_at", { ascending: false })
+  ]);
+  profile = p || null;
+  topups = t || [];
+  bills = b || [];
+  renderHeaderAndRole(); renderTopups(); renderBills(); renderGames();
+}
 
-  // Đủ Coin -> hiện bảng Hủy hoặc Mua
-  document.getElementById('confirmBuyTitle').textContent = 'Xác nhận mua game';
-  document.getElementById('confirmBuySub').textContent = 'Chọn Mua để trừ Coin và nhận tài khoản Steam OFF, hoặc Hủy để đóng.';
-  document.getElementById('confirmBuyBody').innerHTML = `
-    <div class="row"><span>Tài khoản:</span><b>${user}</b></div>
-    <div class="row"><span>Game:</span><b>${name}</b></div>
-    <div class="row"><span>Coin hiện có:</span><b>${currentCoin} Coin</b></div>
-    <div class="row total"><span>Thanh toán:</span><span>${coin === 0 ? 'FREE (0 Coin)' : coin + ' Coin'}</span></div>
-  `;
-  document.getElementById('confirmBuyActions').innerHTML = `
-    <button class="btn btn-outline btn-sm" type="button" onclick="closeModal('confirmBuyModal')">Hủy</button>
-    <button class="btn btn-green btn-sm" type="button" id="confirmPayBtn">Mua ngay</button>
-  `;
-  document.getElementById('confirmPayBtn').onclick = () => {
-    closeModal('confirmBuyModal');
-    executePurchase(name, coin);
-  };
-  openModal('confirmBuyModal');
+function subscribeRealtime() {
+  if (realtimeChannel) sb.removeChannel(realtimeChannel);
+  if (!sessionUser) return;
+  realtimeChannel = sb.channel("rz-sync")
+    .on("postgres_changes", { event: "*", schema: "public", table: "profiles" }, refreshCloudData)
+    .on("postgres_changes", { event: "*", schema: "public", table: "topups" }, refreshCloudData)
+    .on("postgres_changes", { event: "*", schema: "public", table: "bills" }, refreshCloudData)
+    .subscribe();
+}
+
+// Auth
+const tabLogin = document.getElementById("tabLogin");
+const tabRegister = document.getElementById("tabRegister");
+tabLogin.onclick = () => { authMode = "login"; tabLogin.classList.add("active"); tabRegister.classList.remove("active"); document.getElementById("usernameField").style.display = "none"; document.getElementById("authSubmitBtn").textContent = "Đăng nhập"; };
+tabRegister.onclick = () => { authMode = "register"; tabRegister.classList.add("active"); tabLogin.classList.remove("active"); document.getElementById("usernameField").style.display = "block"; document.getElementById("authSubmitBtn").textContent = "Tạo tài khoản"; };
+
+document.getElementById("authSubmitBtn").onclick = async () => {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPass").value.trim();
+  const username = document.getElementById("authUsername").value.trim();
+  if (!email || !password) return toast("Nhập đủ email và mật khẩu.");
+  const res = authMode === "register"
+    ? await sb.auth.signUp({ email, password, options: { data: { username } } })
+    : await sb.auth.signInWithPassword({ email, password });
+  if (res.error) return toast(res.error.message);
+  toast(authMode === "register" ? "Đăng ký xong (kiểm tra email nếu cần xác nhận)." : "Đăng nhập thành công.");
+  closeModal("authModal");
 };
 
-function executePurchase(name, coin) {
-  const user = getCurrentUser();
-  if (!user) return;
-  if (getOwnedBill(user, name)) {
-    return showToast('Game này đã được mua trước đó!');
-  }
-  const users = getUsers();
-  if (users[user].coin < coin) {
-    return handleBuyClick(name, coin);
-  }
-  users[user].coin -= coin;
-  saveUsers(users);
+document.getElementById("googleLoginBtn").onclick = async () => {
+  const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + window.location.pathname } });
+  if (error) toast(error.message);
+};
 
-  const acc = steamAccounts[name] || { user: "rz_off_acc", pass: "rz2026" };
-  const note = `${name} | TK: ${user} | ${coin === 0 ? '0 Coin (FREE)' : coin + ' Coin'}`;
-  const bill = {
-    code: 'RZ-' + Math.floor(100000 + Math.random() * 899999),
-    user,
-    game: name,
-    coin,
-    note,
-    steamUser: acc.user,
-    steamPass: acc.pass,
-    time: new Date().toLocaleString('vi-VN')
-  };
-  const bills = getBills();
-  bills.unshift(bill);
-  saveBills(bills);
+// Topup
+function setQrWithFallback(noteText, amountVND) {
+  const img = document.getElementById("qrImg");
+  const fallback = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(`REDZONE|${currentTransferCode}|${amountVND}|${noteText}`)}`;
+  img.onerror = () => { img.onerror = null; img.src = fallback; };
+  img.src = QR_IMAGE_URL;
+}
+function updateTopupInfo() {
+  const uname = profile?.username || "khach";
+  const coin = Number(document.getElementById("topupAmount").value);
+  const gameNote = document.getElementById("topupGameNote").value.trim() || "Nap Coin";
+  const vnd = coin * 1000;
+  currentTransferCode = "NAP" + Math.floor(100000 + Math.random() * 899999);
+  const note = `${gameNote} | TK: ${uname} | ${coin} Coin`;
+  setQrWithFallback(note, vnd);
+  document.getElementById("qrCaption").textContent = `Quét mã ${moneyVND(vnd)} (${currentTransferCode})`;
+  document.getElementById("topupInfo").innerHTML = `
+    <div class="row"><span>Tài khoản:</span><b>${uname}</b></div>
+    <div class="row"><span>Số tiền:</span><b style="color:var(--green)">${moneyVND(vnd)} (${coin} Coin)</b></div>
+    <div class="row"><span>Mã CK:</span><b class="bill-code">${currentTransferCode}</b></div>
+    <div class="row"><span>Ghi chú:</span><span class="note-chip">${note}</span></div>`;
+}
+function openTopup(prefillGame = "", prefillCoin = null) {
+  if (!sessionUser) return openModal("authModal");
+  if (prefillGame) document.getElementById("topupGameNote").value = prefillGame;
+  if (prefillCoin && prefillCoin > 0) {
+    const sel = document.getElementById("topupAmount");
+    const m = [...sel.options].find(o => Number(o.value) >= prefillCoin);
+    if (m) sel.value = m.value;
+  }
+  updateTopupInfo();
+  openModal("topupModal");
+}
+document.getElementById("openTopupBtn").onclick = () => openTopup();
+document.getElementById("heroTopupBtn").onclick = () => openTopup();
+document.getElementById("topupAmount").onchange = updateTopupInfo;
+document.getElementById("topupGameNote").oninput = updateTopupInfo;
 
-  updateUIByRole();
-  renderBills();
-  renderGames();
-  showBill(bill);
+document.getElementById("copyTransferBtn").onclick = async () => {
+  await navigator.clipboard.writeText(currentTransferCode);
+  toast("Đã copy Mã CK: " + currentTransferCode);
+};
+document.getElementById("createTopupReqBtn").onclick = async () => {
+  if (!sessionUser) return openModal("authModal");
+  const coin = Number(document.getElementById("topupAmount").value);
+  const gameNote = document.getElementById("topupGameNote").value.trim() || "Nạp Coin";
+  const uname = profile?.username || sessionUser.email;
+  const { error } = await sb.from("topups").insert({
+    code: currentTransferCode, user_id: sessionUser.id, username: uname,
+    game_note: gameNote, note: `${gameNote} | TK: ${uname} | ${coin} Coin`, coin, status: "pending"
+  });
+  if (error) return toast(error.message);
+  closeModal("topupModal");
+  toast("Đã gửi yêu cầu nạp " + currentTransferCode);
+  refreshCloudData();
+};
+
+// Admin RPC
+async function approveTopup(code) {
+  const { error } = await sb.rpc("approve_topup", { p_code: code.trim().toUpperCase() });
+  if (error) return toast(error.message);
+  toast("Đã duyệt và cộng Coin cho " + code);
+  refreshCloudData();
+}
+document.getElementById("approveByCodeBtn").onclick = () => {
+  const v = document.getElementById("approveCodeInput").value;
+  if (!v.trim()) return toast("Nhập Mã CK.");
+  approveTopup(v);
+  document.getElementById("approveCodeInput").value = "";
+};
+document.getElementById("directAddCoinBtn").onclick = async () => {
+  const u = document.getElementById("directUserInput").value.trim();
+  const c = Number(document.getElementById("directCoinInput").value);
+  if (!u || !c) return toast("Nhập đủ username và Coin.");
+  const { error } = await sb.rpc("admin_add_coin", { p_username: u, p_coin: c });
+  if (error) return toast(error.message);
+  document.getElementById("directUserInput").value = "";
+  document.getElementById("directCoinInput").value = "";
+  toast(`Đã cộng +${c} Coin cho ${u}`);
+  refreshCloudData();
+};
+document.getElementById("adminSearchInput").oninput = () => { renderTopups(); renderBills(); };
+
+function renderTopups() {
+  const tbody = document.getElementById("topupTbody");
+  const admin = isAdmin();
+  if (!sessionUser) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Đăng nhập để xem.</td></tr>'; return; }
+  const kw = admin ? document.getElementById("adminSearchInput").value.toLowerCase().trim() : "";
+  const rows = topups.filter(t => !kw || `${t.code} ${t.username} ${t.note}`.toLowerCase().includes(kw));
+  if (!rows.length) { tbody.innerHTML = `<tr><td colspan="${admin ? 7 : 6}" style="text-align:center;color:var(--muted);padding:20px;">Chưa có dữ liệu.</td></tr>`; return; }
+  tbody.innerHTML = rows.map(t => `
+    <tr>
+      <td><span class="bill-code">${t.code}</span></td>
+      <td>${t.username}</td>
+      <td><span class="note-chip">${t.note}</span></td>
+      <td><b>${t.coin} Coin</b></td>
+      <td class="${t.status === "approved" ? "status-ok" : "status-wait"}">${t.status === "approved" ? "Đã cộng Coin" : "Chờ duyệt"}</td>
+      <td>${new Date(t.created_at).toLocaleString("vi-VN")}</td>
+      ${admin ? `<td>${t.status === "approved" ? "Hoàn tất" : `<button class="btn btn-green btn-sm" data-approve="${t.code}">Duyệt</button>`}</td>` : ""}
+    </tr>`).join("");
+  tbody.querySelectorAll("[data-approve]").forEach(b => b.onclick = () => approveTopup(b.dataset.approve));
 }
 
 function showBill(b) {
-  const note = b.note || `${b.game} | TK: ${b.user} | ${b.coin === 0 ? '0 Coin (FREE)' : b.coin + ' Coin'}`;
-  const steamUser = b.steamUser || (steamAccounts[b.game] && steamAccounts[b.game].user) || 'rz_off_acc';
-  const steamPass = b.steamPass || (steamAccounts[b.game] && steamAccounts[b.game].pass) || 'rz2026';
-
-  lastAccText = `TK Steam: ${steamUser} | MK Steam: ${steamPass}`;
-  lastBillText = `🧾 BILL REDZONE GAMES\nMã Bill: ${b.code}\nGhi chú: ${note}\n${lastAccText}\nThời gian: ${b.time}`;
-
-  document.getElementById('billDetail').innerHTML = `
+  lastAccText = `TK Steam: ${b.steam_user} | MK Steam: ${b.steam_pass}`;
+  lastBillText = `BILL ${b.code} | ${b.note} | ${lastAccText}`;
+  document.getElementById("billDetail").innerHTML = `
     <div class="row"><span>Mã Bill:</span><b class="bill-code">${b.code}</b></div>
-    <div class="row"><span>Ghi chú:</span><span class="note-chip">${note}</span></div>
-    <div class="row"><span>Thời gian:</span><span>${b.time}</span></div>
-    <div class="acc-box">
-      <div style="font-weight:800;margin-bottom:4px;">🎮 Tài khoản Steam OFF đã cấp:</div>
-      <div>Tài khoản: <b>${steamUser}</b></div>
-      <div>Mật khẩu: <b>${steamPass}</b></div>
-    </div>
-    <div class="row total"><span>Đã thanh toán:</span><span>${b.coin === 0 ? 'FREE (0 Coin)' : b.coin + ' Coin'}</span></div>
-  `;
-  document.getElementById('copyAccBtn').textContent = 'Copy TK / MK Steam';
-  document.getElementById('copyBillBtn').textContent = 'Copy Bill';
-  openModal('billModal');
+    <div class="row"><span>Ghi chú:</span><span class="note-chip">${b.note}</span></div>
+    <div class="acc-box"><div><b>Tài khoản:</b> ${b.steam_user}</div><div><b>Mật khẩu:</b> ${b.steam_pass}</div></div>
+    <div class="row total"><span>Thanh toán:</span><span>${b.coin === 0 ? "FREE" : b.coin + " Coin"}</span></div>`;
+  openModal("billModal");
 }
-
-document.getElementById('copyAccBtn').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(lastAccText);
-    document.getElementById('copyAccBtn').textContent = 'Đã copy ✓';
-    showToast('Đã copy TK/MK Steam!');
-  } catch {
-    prompt('Copy TK/MK Steam:', lastAccText);
-  }
-};
-document.getElementById('copyBillBtn').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(lastBillText);
-    document.getElementById('copyBillBtn').textContent = 'Đã copy ✓';
-    showToast('Đã copy Bill!');
-  } catch {
-    prompt('Copy Bill:', lastBillText);
-  }
-};
+document.getElementById("copyAccBtn").onclick = async () => { await navigator.clipboard.writeText(lastAccText); toast("Đã copy TK/MK Steam."); };
+document.getElementById("copyBillBtn").onclick = async () => { await navigator.clipboard.writeText(lastBillText); toast("Đã copy Bill."); };
 
 function renderBills() {
-  const user = getCurrentUser();
+  const tbody = document.getElementById("billTbody");
   const admin = isAdmin();
-  const tbody = document.getElementById('billTbody');
-  if (!user) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Vui lòng đăng nhập để xem game đã mua.</td></tr>';
-    return;
-  }
-  const kw = admin ? (document.getElementById('adminSearchInput').value.toLowerCase().trim()) : '';
-  const list = getBills().filter(b => {
-    const ownerOk = admin || b.user === user;
-    const note = b.note || `${b.game} | TK: ${b.user} | ${b.coin} Coin`;
-    const kwOk = !kw || `${b.code} ${b.user} ${b.game} ${note}`.toLowerCase().includes(kw);
-    return ownerOk && kwOk;
+  if (!sessionUser) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Đăng nhập để xem.</td></tr>'; return; }
+  const kw = admin ? document.getElementById("adminSearchInput").value.toLowerCase().trim() : "";
+  const rows = bills.filter(b => !kw || `${b.code} ${b.username} ${b.game_name} ${b.note}`.toLowerCase().includes(kw));
+  if (!rows.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Chưa có game đã mua.</td></tr>'; return; }
+  tbody.innerHTML = rows.map(b => `
+    <tr>
+      <td><span class="bill-code">${b.code}</span></td>
+      <td>${b.username}</td>
+      <td><span class="note-chip">${b.note}</span></td>
+      <td><span class="acc-chip">${b.steam_user} / ${b.steam_pass}</span></td>
+      <td class="status-ok">${b.coin === 0 ? "FREE" : b.coin + " Coin"}</td>
+      <td>${new Date(b.created_at).toLocaleString("vi-VN")}</td>
+      <td><button class="btn btn-outline btn-sm" data-bill="${b.code}">Xem Bill</button></td>
+    </tr>`).join("");
+  tbody.querySelectorAll("[data-bill]").forEach(btn => {
+    const item = bills.find(x => x.code === btn.dataset.bill);
+    btn.onclick = () => showBill(item);
   });
-
-  if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Chưa có game nào được mua.</td></tr>';
-    return;
-  }
-  tbody.innerHTML = list.map(b => {
-    const note = b.note || `${b.game} | TK: ${b.user} | ${b.coin === 0 ? '0 Coin (FREE)' : b.coin + ' Coin'}`;
-    const steamUser = b.steamUser || (steamAccounts[b.game] && steamAccounts[b.game].user) || 'rz_off_acc';
-    const steamPass = b.steamPass || (steamAccounts[b.game] && steamAccounts[b.game].pass) || 'rz2026';
-    return `
-      <tr>
-        <td><span class="bill-code">${b.code}</span></td>
-        <td>${b.user}</td>
-        <td><span class="note-chip">${note}</span></td>
-        <td><span class="acc-chip">${steamUser} / ${steamPass}</span></td>
-        <td class="status-ok">${b.coin === 0 ? 'FREE' : b.coin + ' Coin'}</td>
-        <td>${b.time}</td>
-        <td><button class="btn btn-outline btn-sm" type="button" onclick='showBill(${JSON.stringify(b)})'>Xem Bill</button></td>
-      </tr>
-    `;
-  }).join('');
 }
 
-const grid = document.getElementById('gameGrid');
-const empty = document.getElementById('empty');
-const search = document.getElementById('search');
-const category = document.getElementById('category');
-const vhFilter = document.getElementById('vhFilter');
-const sortPrice = document.getElementById('sortPrice');
+function handleBuyClick(g) {
+  if (!sessionUser) return openModal("authModal");
+  const own = ownedBill(g.name);
+  if (own) return showBill(own);
+  const currentCoin = profile?.coin ?? 0;
+  if (currentCoin < g.coin) {
+    document.getElementById("confirmBuyTitle").textContent = "🪙 Không có đủ Coin";
+    document.getElementById("confirmBuySub").textContent = "Nạp thêm Coin để mua game này.";
+    document.getElementById("confirmBuyBody").innerHTML = `
+      <div class="row"><span>Game:</span><b>${g.name}</b></div>
+      <div class="row"><span>Giá:</span><b>${g.coin} Coin</b></div>
+      <div class="row total"><span>Còn thiếu:</span><span>${g.coin - currentCoin} Coin</span></div>`;
+    document.getElementById("confirmBuyActions").innerHTML = `
+      <button class="btn btn-outline btn-sm" data-close="confirmBuyModal">Hủy</button>
+      <button class="btn btn-amber btn-sm" id="goTopupBtn">Nạp Coin ngay</button>`;
+    document.querySelector('#confirmBuyActions [data-close]').onclick = () => closeModal("confirmBuyModal");
+    document.getElementById("goTopupBtn").onclick = () => { closeModal("confirmBuyModal"); openTopup(g.name, g.coin); };
+    return openModal("confirmBuyModal");
+  }
+  document.getElementById("confirmBuyTitle").textContent = "Xác nhận mua game";
+  document.getElementById("confirmBuySub").textContent = "Chỉ mua được 1 lần cho mỗi tài khoản.";
+  document.getElementById("confirmBuyBody").innerHTML = `
+    <div class="row"><span>Game:</span><b>${g.name}</b></div>
+    <div class="row"><span>Coin hiện có:</span><b>${currentCoin} Coin</b></div>
+    <div class="row total"><span>Thanh toán:</span><span>${g.coin === 0 ? "FREE" : g.coin + " Coin"}</span></div>`;
+  document.getElementById("confirmBuyActions").innerHTML = `
+    <button class="btn btn-outline btn-sm" data-close="confirmBuyModal">Hủy</button>
+    <button class="btn btn-green btn-sm" id="doBuyBtn">Mua ngay</button>`;
+  document.querySelector('#confirmBuyActions [data-close]').onclick = () => closeModal("confirmBuyModal");
+  document.getElementById("doBuyBtn").onclick = async () => {
+    closeModal("confirmBuyModal");
+    const billCode = "RZ-" + Math.floor(100000 + Math.random() * 899999);
+    const { data, error } = await sb.rpc("buy_game_secure", { p_game_name: g.name, p_bill_code: billCode });
+    if (error) return toast(error.message);
+    await refreshCloudData();
+    const created = bills.find(x => x.code === billCode) || (data && data[0]);
+    if (created) showBill(created);
+  };
+  openModal("confirmBuyModal");
+}
+
+function openDetail(g) {
+  const own = ownedBill(g.name);
+  document.getElementById("detailImg").src = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg`;
+  document.getElementById("detailTitle").textContent = g.name;
+  document.getElementById("detailBio").textContent = g.bio;
+  document.getElementById("detailBadges").innerHTML = `<span class="tag">${g.tag}</span> <span class="steam-tag">${g.hasVH ? "🇻🇳 Việt hóa" : "🇬🇧 EN"}</span>`;
+  document.getElementById("detailSpecs").innerHTML = `
+    <div class="row"><span>Nhà phát triển:</span><b>${g.dev}</b></div>
+    <div class="row"><span>Chế độ:</span><b>${g.mode}</b></div>
+    <div class="row"><span>Giá shop:</span><b>${g.coin === 0 ? "FREE" : g.coin + " Coin"}</b></div>`;
+  const btn = document.getElementById("detailBuyBtn");
+  if (own) { btn.className = "btn btn-owned btn-sm"; btn.textContent = "✓ Đã mua — Xem TK Steam"; btn.onclick = () => { closeModal("detailModal"); showBill(own); }; }
+  else { btn.className = "btn btn-sm"; btn.textContent = g.coin === 0 ? "Nhận ngay" : `Mua ${g.coin} Coin`; btn.onclick = () => { closeModal("detailModal"); handleBuyClick(g); }; }
+  openModal("detailModal");
+}
 
 function renderGames() {
-  const user = getCurrentUser();
-  const q = search.value.toLowerCase().trim();
-  const c = category.value;
-  const vh = vhFilter.value;
-  const s = sortPrice.value;
-  let list = games.map((g, idx) => ({ ...g, idx })).filter(g =>
-    g.name.toLowerCase().includes(q) &&
-    (c === 'all' || g.category === c) &&
-    (vh === 'all' || (vh === 'vi' ? g.hasVH : !g.hasVH))
-  );
-  if (s === 'asc') list.sort((a, b) => a.coin - b.coin);
-  if (s === 'desc') list.sort((a, b) => b.coin - a.coin);
-  document.getElementById('gameCount').textContent = `${list.length} game`;
-  if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
-  empty.style.display = 'none';
-  grid.innerHTML = list.map(g => {
-    const isFree = g.coin === 0;
-    const owned = Boolean(getOwnedBill(user, g.name));
+  const q = document.getElementById("search").value.toLowerCase().trim();
+  const c = document.getElementById("category").value;
+  const vh = document.getElementById("vhFilter").value;
+  const s = document.getElementById("sortPrice").value;
+  let list = games.filter(g => g.name.toLowerCase().includes(q) && (c === "all" || g.category === c) && (vh === "all" || (vh === "vi" ? g.hasVH : !g.hasVH)));
+  if (s === "asc") list.sort((a, b) => a.coin - b.coin);
+  if (s === "desc") list.sort((a, b) => b.coin - a.coin);
+  document.getElementById("gameCount").textContent = `${list.length} game`;
+  const grid = document.getElementById("gameGrid");
+  grid.innerHTML = list.map((g, i) => {
+    const owned = Boolean(ownedBill(g.name));
     return `
       <article class="game">
-        <div class="cover-wrap" onclick="openDetail(${g.idx})">
-          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg"
-               alt="${g.name}" loading="lazy"
-               onerror="this.src='https://via.placeholder.com/460x215/1c1c26/f04444?text=${encodeURIComponent(g.name)}'">
-          <span class="badge ${isFree ? 'free' : ''}">${isFree ? 'FREE' : 'OFFLINE'}</span>
-          ${g.hasVH ? '<span class="vh-badge">🇻🇳 Việt hóa</span>' : ''}
+        <div class="cover-wrap" data-detail="${i}">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg" alt="${g.name}" loading="lazy">
+          <span class="badge ${g.coin === 0 ? "free" : ""}">${g.coin === 0 ? "FREE" : "OFFLINE"}</span>
+          ${g.hasVH ? '<span class="vh-badge">🇻🇳 Việt hóa</span>' : ""}
         </div>
         <div class="game-body">
           <div class="meta-row"><span class="tag">${g.tag}</span><span class="mode">${g.mode}</span></div>
-          <h3 onclick="openDetail(${g.idx})">${g.name}</h3>
+          <h3 data-detail="${i}">${g.name}</h3>
           <p>${g.desc}</p>
-          <div class="steam-tags">${g.steamTags.map(st => `<span class="steam-tag">${st}</span>`).join('')}</div>
+          <div class="steam-tags">${g.steamTags.map(st => `<span class="steam-tag">${st}</span>`).join("")}</div>
           <div class="price-row">
-            <div>
-              <span class="old-price">Steam: ${moneyVND(g.steamPrice)}</span>
-              <span class="new-price ${isFree ? 'free' : ''}">${isFree ? '0 Coin (FREE)' : '🪙 ' + g.coin + ' Coin'}</span>
-              <span class="vnd-sub">${isFree ? 'Miễn phí' : '≈ ' + moneyVND(g.coin * 1000)}</span>
-            </div>
+            <div><span class="old-price">Steam: ${moneyVND(g.steamPrice)}</span><span class="new-price ${g.coin === 0 ? "free" : ""}">${g.coin === 0 ? "0 Coin" : "🪙 " + g.coin + " Coin"}</span></div>
             <div class="card-actions">
-              <button class="btn btn-outline btn-sm" type="button" onclick="openDetail(${g.idx})">Chi tiết</button>
-              ${owned
-                ? `<button class="btn btn-owned btn-sm" type="button" onclick="openDetail(${g.idx})">✓ Đã mua</button>`
-                : `<button class="btn btn-sm" type="button" onclick="handleBuyClick('${g.name.replace(/'/g, "\\'")}', ${g.coin})">${isFree ? 'Nhận' : 'Mua'}</button>`
-              }
+              <button class="btn btn-outline btn-sm" data-detail="${i}">Chi tiết</button>
+              ${owned ? `<button class="btn btn-owned btn-sm" data-detail="${i}">✓ Đã mua</button>` : `<button class="btn btn-sm" data-buy="${i}">${g.coin === 0 ? "Nhận" : "Mua"}</button>`}
             </div>
           </div>
         </div>
-      </article>
-    `;
-  }).join('');
+      </article>`;
+  }).join("");
+  grid.querySelectorAll("[data-detail]").forEach(el => el.onclick = () => openDetail(list[Number(el.dataset.detail)]));
+  grid.querySelectorAll("[data-buy]").forEach(el => el.onclick = () => handleBuyClick(list[Number(el.dataset.buy)]));
 }
 
-search.addEventListener('input', renderGames);
-category.addEventListener('change', renderGames);
-vhFilter.addEventListener('change', renderGames);
-sortPrice.addEventListener('change', renderGames);
-updateUIByRole();
-renderTopups();
-renderBills();
-renderGames();
+["search", "category", "vhFilter", "sortPrice"].forEach(id => document.getElementById(id).addEventListener("input", renderGames));
+
+sb.auth.onAuthStateChange(async (_event, session) => {
+  sessionUser = session?.user || null;
+  await refreshCloudData();
+  subscribeRealtime();
+});
+
+const { data: { session } } = await sb.auth.getSession();
+sessionUser = session?.user || null;
+await refreshCloudData();
+subscribeRealtime();
 </script>
 </body>
 </html>
