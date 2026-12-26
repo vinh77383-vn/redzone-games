@@ -1,464 +1,352 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REDZONE GAMES | GTA VI (V.O.D.K) FREE • Kho Game OFF Noel</title>
-<style>
-:root {
-  --bg: #09090d; --panel: #14141b; --panel2: #1c1c26; --red: #f04444; --red2: #bd202b;
-  --green: #22c55e; --amber: #f59e0b; --fb: #1877f2; --muted: #a6a6b3; --line: #292934; --white: #f7f7fb;
-  --pine: #14532d; --ice: #bae6fd;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--white); font-family: 'Segoe UI', Inter, Arial, sans-serif; overflow-x: hidden; }
-a { color: inherit; text-decoration: none; }
-button, input, select { font-family: inherit; }
-.wrap { width: min(1240px, 92%); margin: auto; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDZONE GAMES • Steam Offline</title>
+  <style>
+    :root {
+      --bg: #070c14;
+      --panel: #0e1624;
+      --panel-2: #131f33;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: rgba(148, 163, 184, 0.2);
+      --green: #16a34a;
+      --green-2: #22c55e;
+      --amber: #f59e0b;
+      --blue: #2563eb;
+      --radius: 14px;
+    }
 
-/* Tuyết rơi Noel */
-#snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; transition: opacity .25s; }
-#snowCanvas.off { opacity: 0; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow-x: hidden;
+    }
 
-/* Hiệu ứng Người Tuyết ném cục tuyết vào màn hình khi chuyển trang */
-#snowmanFxLayer { position: fixed; inset: 0; pointer-events: none; z-index: 95; overflow: hidden; }
-.snowball-splat {
-  position: fixed; inset: 0; opacity: 0; pointer-events: none;
-  background:
-    radial-gradient(circle at 52% 48%, rgba(255,255,255,.88) 0%, rgba(224,242,254,.55) 22%, rgba(186,230,253,.18) 44%, transparent 68%),
-    radial-gradient(circle at 36% 32%, rgba(255,255,255,.72) 0%, transparent 18%),
-    radial-gradient(circle at 68% 62%, rgba(255,255,255,.68) 0%, transparent 20%),
-    radial-gradient(circle at 63% 30%, rgba(255,255,255,.6) 0%, transparent 14%);
-  transition: opacity .22s ease;
-}
-.snowball-splat.show { opacity: 1; }
-.snowman-thrower {
-  position: fixed; right: -160px; bottom: 54px; width: 132px; height: 166px;
-  opacity: 0; transform: translateX(0) scale(.92);
-  filter: drop-shadow(0 14px 26px rgba(0,0,0,.65));
-  transition: transform .32s cubic-bezier(.22,1,.36,1), opacity .25s ease;
-}
-.snowman-thrower.active { opacity: 1; transform: translateX(-196px) scale(1); }
-.snowball-proj {
-  position: fixed; right: 138px; bottom: 138px; width: 34px; height: 34px; border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ffffff, #bae6fd 70%, #7dd3fc);
-  box-shadow: 0 0 22px rgba(255,255,255,.95), 0 0 38px rgba(125,211,252,.8);
-  opacity: 0; transform: translate(0, 0) scale(.65);
-}
-.snowball-proj.fly { opacity: 1; animation: throwSnowball .46s cubic-bezier(.2,.75,.35,1) forwards; }
-@keyframes throwSnowball {
-  0%   { opacity: 1; transform: translate(0, 0) scale(.65); }
-  55%  { opacity: 1; transform: translate(-34vw, -26vh) scale(1.35); }
-  100% { opacity: 0; transform: translate(-52vw, -16vh) scale(2.8); }
-}
+    /* Canvas nền núi tuyết + ngày/đêm + ông già Noel */
+    #snowSceneCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(1.4px);
+      transition: opacity 0.35s ease;
+    }
+    #snowSceneCanvas.off { opacity: 0; }
 
-/* Dây đèn Noel trên header */
-.xmas-lights {
-  display: flex; justify-content: space-around; align-items: center;
-  padding: 4px 12px 2px; background: linear-gradient(90deg, #0b1912, #180c10, #0b1912);
-  border-bottom: 1px solid #26322b; overflow: hidden;
-}
-.bulb { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; animation: bulbBlink 1.8s infinite alternate; }
-.bulb.r { background: #ff4d4f; box-shadow: 0 0 8px #ff4d4f; }
-.bulb.g { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation-delay: .45s; }
-.bulb.y { background: #fcd34d; box-shadow: 0 0 8px #fcd34d; animation-delay: .9s; }
-.bulb.b { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: 1.35s; }
-@keyframes bulbBlink { from { opacity: .45; transform: scale(.88); } to { opacity: 1; transform: scale(1.12); } }
+    header, main, section, footer, .float-controls, .floating-fb, .modal-bg, .toast {
+      position: relative;
+      z-index: 1;
+    }
 
-header { position: sticky; top: 0; z-index: 60; background: #0b0b10e6; border-bottom: 1px solid #2b3831; backdrop-filter: blur(14px); }
-.nav { min-height: 66px; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .wrap { width: min(1180px, 92vw); margin: 0 auto; }
 
-/* Chữ REDZONE GAMES phát sáng giữ nguyên màu trắng + đỏ */
-.brand {
-  font-weight: 900; letter-spacing: 1px; font-size: 21px;
-  display: inline-flex; align-items: center; gap: 8px;
-  color: var(--white);
-  text-shadow:
-    0 0 7px rgba(247, 247, 251, .65),
-    0 0 18px rgba(247, 247, 251, .32),
-    0 0 34px rgba(247, 247, 251, .14);
-  transition: filter .25s ease, text-shadow .25s ease;
-}
-.brand b {
-  color: var(--red);
-  text-shadow:
-    0 0 8px rgba(240, 68, 68, .85),
-    0 0 20px rgba(240, 68, 68, .52),
-    0 0 38px rgba(189, 32, 43, .36);
-}
-.brand:hover {
-  filter: brightness(1.08);
-  text-shadow:
-    0 0 10px rgba(247, 247, 251, .88),
-    0 0 24px rgba(247, 247, 251, .45),
-    0 0 42px rgba(247, 247, 251, .2);
-}
-.brand:hover b {
-  text-shadow:
-    0 0 12px rgba(240, 68, 68, 1),
-    0 0 28px rgba(240, 68, 68, .72),
-    0 0 48px rgba(189, 32, 43, .52);
-}
-.xmas-tag {
-  font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-  background: #132a1d; border: 1px solid #22c55e77; color: #86efac; letter-spacing: .4px;
-  text-shadow: 0 0 10px rgba(134, 239, 172, .35);
-}
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 12, 20, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+    }
+    nav { display: flex; gap: 14px; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    nav a.nav-active, nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .user-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .coin-pill {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .admin-badge {
+      display: none;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fca5a5;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
 
-/* Liquid Glass cho Kho game, Lịch sử nạp Coin, Game đã mua, Liên hệ */
-nav {
-  display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03));
-  border: 1px solid rgba(255, 255, 255, .18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .32),
-    inset 0 -1px 0 rgba(255, 255, 255, .08),
-    0 10px 28px rgba(0, 0, 0, .42);
-  backdrop-filter: blur(18px) saturate(175%);
-  -webkit-backdrop-filter: blur(18px) saturate(175%);
-}
-nav a {
-  position: relative; overflow: hidden;
-  padding: 8px 15px; border-radius: 999px;
-  color: #e6e8ef; font-size: 13.5px; font-weight: 600;
-  border: 1px solid transparent;
-  background: rgba(255, 255, 255, .02);
-  transition: transform .2s ease, color .2s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
-}
-nav a::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .05) 55%, transparent);
-  opacity: .55;
-}
-nav a::after {
-  content: ""; position: absolute; top: -45%; left: -80%; width: 55%; height: 190%;
-  transform: skewX(-24deg); pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .48), transparent);
-  transition: left .55s ease;
-}
-nav a:hover {
-  color: #ffffff; transform: translateY(-1px);
-  background: linear-gradient(135deg, rgba(255, 255, 255, .18), rgba(186, 230, 253, .08));
-  border-color: rgba(255, 255, 255, .34);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .55),
-    0 8px 20px rgba(2, 132, 199, .18);
-}
-nav a:hover::after { left: 135%; }
-nav a.nav-active {
-  color: #fffbeb; font-weight: 800;
-  background: linear-gradient(135deg, rgba(252, 211, 77, .26), rgba(240, 68, 68, .22));
-  border-color: rgba(253, 224, 71, .52);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .58),
-    0 0 20px rgba(252, 211, 77, .24);
-}
+    /* Nút + hiệu ứng bông tuyết trang trí cho TẤT CẢ các nút */
+    .btn, .page-btn, .float-pill, .floating-fb, .tab-btn, .dtab-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
 
-.nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.coin-pill { background: #231e10; border: 1px solid #6b5315; color: #fcd34d; padding: 7px 12px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; }
-.admin-badge { background: #3b1218; border: 1px solid #f04444; color: #ff9292; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 8px; padding: 10px 16px; background: linear-gradient(135deg, var(--red), var(--red2)); color: white; font-weight: 700; cursor: pointer; font-size: 13px; }
-.btn-fb { background: var(--fb); }
-.btn-amber { background: var(--amber); color: #1a1202; }
-.btn-green { background: #16a34a; color: #fff; }
-.btn-google { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-weight: 600; }
-.btn-outline { background: transparent; border: 1px solid var(--line); color: var(--white); }
-.btn-sm { padding: 8px 12px; font-size: 12px; }
-.btn-lg { padding: 14px 24px; font-size: 15px; font-weight: 900; border-radius: 11px; letter-spacing: .2px; }
+    .btn::before, .page-btn::before, .float-pill::before, .floating-fb::before, .tab-btn::before, .dtab-btn::before {
+      content: "❄";
+      position: absolute;
+      top: -10px;
+      right: 8px;
+      font-size: 11px;
+      line-height: 1;
+      color: rgba(224, 242, 254, 0.85);
+      pointer-events: none;
+      animation: btnSnowDrift 3.6s linear infinite;
+    }
 
-.page-view { display: none; padding: 28px 0 56px; position: relative; z-index: 2; }
-.page-view.active { display: block; }
+    .btn::after, .page-btn::after, .float-pill::after, .floating-fb::after {
+      content: "✦";
+      position: absolute;
+      bottom: -8px;
+      left: 10px;
+      font-size: 9px;
+      color: rgba(254, 240, 138, 0.72);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
 
-.hero {
-  position: relative; padding: 44px 0 34px;
-  background:
-    radial-gradient(ellipse at 18% 12%, #16653444, transparent 42%),
-    radial-gradient(ellipse at 82% 20%, #991b1b55, transparent 45%),
-    linear-gradient(120deg, #121819, #09090d 65%);
-}
-.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 32px; position: relative; z-index: 2; }
-.eyebrow { color: #86efac; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
-h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; margin: 12px 0 14px; }
-.hero p { color: var(--muted); font-size: 15px; line-height: 1.65; }
-.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .btn:hover, .page-btn:hover, .float-pill:hover, .floating-fb:hover, .tab-btn:hover, .dtab-btn:hover {
+      transform: translateY(-1.5px);
+      border-color: rgba(186, 230, 253, 0.65);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18), 0 0 12px rgba(224, 242, 254, 0.14);
+    }
+    .btn:hover::after, .page-btn:hover::after, .float-pill:hover::after, .floating-fb:hover::after {
+      opacity: 1;
+    }
+    .btn:active, .page-btn:active, .float-pill:active, .floating-fb:active {
+      transform: translateY(0) scale(0.98);
+    }
 
-.spotlight-card {
-  position: relative; background: linear-gradient(180deg, #1f2433 0%, var(--panel) 55%);
-  border: 1px solid #f59e0b88; border-radius: 18px; overflow: hidden;
-  box-shadow: 0 0 0 1px #fcd34d22 inset, 0 18px 42px #00000077;
-}
-.spotlight-card::before {
-  content: "🔥 TOP 1 HOT • V.O.D.K FREE"; position: absolute; top: 12px; left: 12px; z-index: 4;
-  background: linear-gradient(135deg, #f59e0b, #dc2626); color: #fff; font-size: 11px; font-weight: 900;
-  letter-spacing: .6px; padding: 4px 10px; border-radius: 999px;
-}
-.spotlight-media { position: relative; aspect-ratio: 16 / 9; background: #14141b; cursor: pointer; }
-.spotlight-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.spotlight-body { padding: 18px 20px 20px; }
-.spotlight-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.spotlight-title h2 { margin: 0; font-size: 22px; }
-.free-pill { background: #14532d; border: 1px solid #22c55e; color: #86efac; font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
-.spotlight-highlights { margin: 12px 0 14px; padding-left: 18px; color: #d8d8e6; font-size: 13px; line-height: 1.75; }
-.spotlight-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    @keyframes btnSnowDrift {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.85; }
+      100% { transform: translate(-18px, 46px) rotate(220deg); opacity: 0; }
+    }
 
-section { padding: 40px 0; position: relative; z-index: 2; }
-.section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
-.count-pill { background: var(--panel2); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 13px; }
-.tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; background: var(--panel); padding: 14px; border-radius: 12px; border: 1px solid var(--line); }
-.tools input, .tools select { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: white; padding: 10px 14px; outline: none; font-size: 14px; }
-.tools input { flex: 1; min-width: 220px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .btn-green { background: linear-gradient(135deg, var(--green), var(--green-2)); border-color: transparent; color: #041309; font-weight: 800; }
+    .btn-amber { background: linear-gradient(135deg, #d97706, var(--amber)); border-color: transparent; color: #1a1102; font-weight: 800; }
+    .btn-fb { background: linear-gradient(135deg, #1d4ed8, #3b82f6); border-color: transparent; color: #fff; }
+    .btn-google { background: #fff; color: #0f172a; border-color: transparent; }
+    .btn-outline { background: rgba(15, 23, 42, 0.65); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; }
+    .btn-lg { width: 100%; padding: 12px 16px; font-size: 15px; }
 
-.game {
-  position: relative; background: linear-gradient(180deg, #192228 0%, var(--panel) 26%);
-  border: 1px solid #3c5463; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
-  box-shadow: 0 0 0 1px #bae6fd1a inset, 0 12px 26px #0000004d;
-  transition: transform .2s ease, border-color .2s ease, box-shadow .25s ease;
-}
-.game.featured-top { border-color: #fcd34d; box-shadow: 0 0 0 1px #fcd34d44 inset, 0 14px 32px #00000066; }
-.game::before {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; z-index: 5; pointer-events: none;
-  background:
-    radial-gradient(circle at 12px 2px, #f8fafc 8px, transparent 9px),
-    radial-gradient(circle at 38px 0px, #e0f2fe 11px, transparent 12px),
-    radial-gradient(circle at 70px 3px, #ffffff 9px, transparent 10px),
-    linear-gradient(180deg, #f0f9ffdd, #bae6fd55 65%, transparent);
-  background-size: 84px 10px; background-repeat: repeat-x;
-}
-.game::after {
-  content: "⛄"; position: absolute; top: 4px; right: 10px; z-index: 6; pointer-events: none;
-  font-size: 13px; filter: drop-shadow(0 0 6px #bae6fd);
-}
-.game:hover { transform: translateY(-3px); border-color: #7dd3fc99; }
+    /* Views */
+    .page-view { display: none; padding: 28px 0 64px; }
+    .page-view.active { display: block; }
+    .page-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
+    .breadcrumb { color: var(--muted); font-size: 13px; }
+    .count-pill { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 
-.game.gta6-snow { border-color: #7dd3fc; box-shadow: 0 0 0 1px #bae6fd55 inset, 0 16px 38px #0284c733; }
-.game.gta6-snow .snow-fx-layer {
-  position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: 0; transition: opacity .28s ease;
-  background:
-    radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(186, 230, 253, .3), transparent 46%),
-    repeating-linear-gradient(115deg, rgba(255, 255, 255, .15) 0px, rgba(255, 255, 255, .15) 2px, transparent 2px, transparent 16px);
-}
-.game.gta6-snow:hover { border-color: #e0f2fe; box-shadow: 0 0 26px rgba(125, 211, 252, .48), 0 0 0 1px #ffffff88 inset; }
-.game.gta6-snow:hover .snow-fx-layer { opacity: 1; animation: gta6Blizzard 1.6s linear infinite; }
-.game.gta6-snow .cover-wrap img { transition: transform .35s ease, filter .35s ease; }
-.game.gta6-snow:hover .cover-wrap img { transform: scale(1.05); filter: saturate(1.15) contrast(1.05); }
-@keyframes gta6Blizzard { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 0, 96px 54px; } }
+    /* Game detail layout */
+    .game-page-grid { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; margin-bottom: 24px; }
+    @media (max-width: 900px) { .game-page-grid { grid-template-columns: 1fr; } }
+    .game-media-card, .edition-panel, .detail-tabs-card, .specs-card, .spotlight-card, .contact-box, .bill-table-wrap, .modal, .admin-panel {
+      background: rgba(14, 22, 36, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .game-media-card { padding: 16px; }
+    .game-cover-box img { width: 100%; border-radius: 10px; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    .price-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 640px) { .price-strip { grid-template-columns: repeat(2, 1fr); } }
+    .price-box { background: rgba(2, 6, 23, 0.65); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .price-box .lbl { font-size: 11px; color: var(--muted); }
+    .price-box .val { font-size: 15px; font-weight: 800; margin-top: 3px; }
+    .price-box .val.free { color: #4ade80; }
+    .game-badges-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 6px; }
+    .tag, .badge, .vh-badge, .steam-tag, .owned-pill, .free-pill {
+      display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: rgba(148, 163, 184, 0.16); color: #e2e8f0;
+    }
+    .tag.hot { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .badge.free, .free-pill { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+    .vh-badge { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .game-stats-strip { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+    .stat-chip { font-size: 12px; color: var(--muted); background: rgba(255,255,255,0.04); padding: 5px 10px; border-radius: 8px; }
+    .game-page-bio { color: #cbd5e1; line-height: 1.55; }
+    .steam-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
-.cover-wrap { position: relative; aspect-ratio: 460 / 215; overflow: hidden; background: #1c1c26; cursor: pointer; }
-.cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.media-badges { position: absolute; bottom: 10px; left: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.badge { background: var(--green); color: #041b0c; font-weight: 900; font-size: 11px; padding: 3px 8px; border-radius: 6px; line-height: 1.3; }
-.badge.free { background: var(--amber); color: #1c1202; }
-.vh-badge { background: #000000d6; border: 1px solid #22c55e88; color: #86efac; font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 6px; line-height: 1.3; }
+    .edition-panel { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .eyebrow { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #7dd3fc; font-weight: 800; }
+    .edition-list { display: flex; flex-direction: column; gap: 10px; }
+    .edition-card {
+      position: relative; overflow: hidden; text-align: left; width: 100%;
+      background: rgba(2, 6, 23, 0.65); border: 1px solid var(--line); border-radius: 12px; padding: 12px; color: var(--text); cursor: pointer;
+    }
+    .edition-card.selected { border-color: #22c55e; box-shadow: 0 0 0 1px #22c55e inset; }
+    .edition-top, .edition-price-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .edition-name { font-weight: 700; font-size: 14px; }
+    .edition-desc { color: var(--muted); font-size: 12px; margin: 6px 0; }
+    .edition-coin { font-weight: 800; color: #fbbf24; }
+    .edition-coin.free { color: #4ade80; }
+    .edition-sub { font-size: 11px; color: var(--muted); }
+    .edition-badge { font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 800; background: #1e293b; }
+    .edition-badge.warranty { background: #78350f; color: #fde68a; }
+    .edition-badge.online { background: #0c4a6e; color: #7dd3fc; }
 
-.game-body { padding: 15px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 5; }
-.meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tag { color: #ff9292; background: #421b22; padding: 4px 8px; border-radius: 5px; font-size: 10px; font-weight: 800; }
-.tag.hot { color: #fef08a; background: #713f12; border: 1px solid #eab30866; }
-.mode { color: var(--muted); font-size: 11px; }
-.game h3 { margin: 10px 0 6px; font-size: 17px; cursor: pointer; }
-.game p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.48; flex: 1; }
-.steam-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.steam-tag { font-size: 11px; color: #cbd5e1; background: var(--panel2); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; }
-.price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); gap: 8px; }
-.sales-stat { font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.sales-stat strong { color: #fcd34d; font-size: 14px; }
-.owned-pill { background: #102a1d; border: 1px solid #22c55e77; color: #86efac; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .detail-tabs-card, .specs-card { padding: 18px; margin-bottom: 20px; }
+    .detail-tabs, .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .dtab-btn.active, .tab-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .dtab-pane { display: none; }
+    .dtab-pane.active { display: block; }
+    .guide-hero { padding: 16px; border-radius: 12px; background: rgba(2, 6, 23, 0.55); border: 1px solid var(--line); margin-bottom: 14px; }
+    .guide-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .guide-step { background: rgba(2, 6, 23, 0.55); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .guide-step .num { font-weight: 900; color: #38bdf8; }
+    .guide-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .guide-extra { background: rgba(2, 6, 23, 0.45); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 13px; }
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+    @media (max-width: 640px) { .pros-cons { grid-template-columns: 1fr; } }
+    .pros-box, .cons-box { background: rgba(2, 6, 23, 0.55); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .score-banner { display: flex; justify-content: space-between; align-items: center; padding: 14px; border-radius: 12px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); margin: 14px 0; }
+    .score-num { font-size: 24px; font-weight: 900; color: #38bdf8; }
+    .faq-item { background: rgba(2, 6, 23, 0.5); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .faq-q { font-weight: 700; margin-bottom: 4px; }
+    .faq-a { margin: 0; color: var(--muted); font-size: 13px; }
 
-.pagination { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 26px; }
-.page-btn { min-width: 40px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--white); font-weight: 700; font-size: 13px; cursor: pointer; transition: border-color .18s, background .18s; }
-.page-btn:hover:not(:disabled) { border-color: #7dd3fc99; background: var(--panel2); }
-.page-btn.active { background: linear-gradient(135deg, var(--red), var(--red2)); border-color: var(--red); color: #fff; }
-.page-btn:disabled { opacity: .4; cursor: not-allowed; }
-.page-info { font-size: 13px; color: var(--muted); margin: 0 6px; }
+    /* Hero & Catalog */
+    .hero { padding: 44px 0 28px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 24px; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero h1 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.12; margin: 10px 0 14px; }
+    .hero p { color: #cbd5e1; line-height: 1.6; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .spotlight-card { overflow: hidden; }
+    .spotlight-media img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; cursor: pointer; }
+    .spotlight-body { padding: 16px; }
+    .spotlight-title { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .spotlight-title h2 { margin: 0; font-size: 18px; }
+    .spotlight-highlights { padding-left: 18px; color: #cbd5e1; font-size: 13px; }
+    .spotlight-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 
-.page-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-.off-price-banner {
-  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-  background: linear-gradient(90deg, #102a1e, #151b2b 55%, #2b141a);
-  border: 1px solid #22c55e88; border-radius: 16px; padding: 16px 22px; margin-bottom: 20px;
-}
-.off-price-banner .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 1.4px; color: #86efac; font-weight: 800; }
-.off-price-banner .val { font-size: clamp(24px, 3.2vw, 34px); font-weight: 900; color: #fcd34d; }
-.off-price-banner .val.free { color: #4ade80; }
-.off-price-banner .sub { font-size: 13px; color: #cbd5e1; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 28px 0 14px; flex-wrap: wrap; }
+    .section-head h2 { margin: 4px 0; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
+    .tools { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 820px) { .tools { grid-template-columns: 1fr 1fr; } }
+    input, select {
+      width: 100%; background: rgba(2, 6, 23, 0.78); color: var(--text);
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .game { position: relative; background: rgba(14, 22, 36, 0.85); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .game.featured-top { border-color: rgba(250, 204, 21, 0.55); }
+    .cover-wrap { position: relative; cursor: pointer; }
+    .cover-wrap img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .media-badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 6px; }
+    .game-body { padding: 13px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+    .game-body h3 { margin: 0; font-size: 15px; cursor: pointer; }
+    .game-body p { margin: 0; font-size: 12px; color: var(--muted); }
+    .price-row { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sales-stat { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .owned-pill { background: rgba(34, 197, 94, 0.2); color: #86efac; }
 
-.game-hero-box {
-  display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start;
-  background: linear-gradient(180deg, #19222b 0%, var(--panel) 45%);
-  border: 1px solid #385060; border-radius: 18px; padding: 24px;
-}
-.game-page-cover { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 14px; background: #1c1c26; display: block; }
-.game-page-title { margin: 12px 0 10px; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.15; }
-.game-page-bio { color: #dcdce8; font-size: 15px; line-height: 1.72; margin: 0 0 18px; }
-.game-stats-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-.stat-chip { background: #101620; border: 1px solid #2c3e50; color: #e2e8f0; padding: 7px 12px; border-radius: 10px; font-size: 13px; }
-.stat-chip b { color: #fcd34d; }
+    .pagination { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+    .page-btn.active { background: #0284c7; border-color: #38bdf8; }
+    .page-info { font-size: 12px; color: var(--muted); }
 
-.edition-panel { background: #0d0e15; border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-.edition-list { display: grid; gap: 10px; }
-.edition-card {
-  width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line);
-  border-radius: 12px; padding: 14px 16px; color: var(--white); cursor: pointer;
-  transition: border-color .18s ease, background .18s ease, transform .15s ease;
-}
-.edition-card:hover { border-color: #7dd3fc99; transform: translateY(-1px); }
-.edition-card.selected { border-color: #22c55e; background: #112219; box-shadow: 0 0 0 1px #22c55e55 inset; }
-.edition-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.edition-name { font-weight: 800; font-size: 15px; }
-.edition-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-.edition-badge.normal { background: #1e293b; color: #cbd5e1; }
-.edition-badge.warranty { background: #422006; color: #fcd34d; border: 1px solid #f59e0b66; }
-.edition-badge.online { background: #0c4a6e; color: #7dd3fc; border: 1px solid #38bdf866; }
-.edition-desc { color: var(--muted); font-size: 12.5px; margin: 6px 0 8px; line-height: 1.5; }
-.edition-price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.edition-coin { font-size: 18px; font-weight: 900; color: #fcd34d; }
-.edition-coin.free { color: var(--green); }
-.edition-sub { font-size: 12px; color: var(--muted); }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px; margin: 36px 0; flex-wrap: wrap; }
+    .bill-table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    .bill-code { font-family: ui-monospace, monospace; color: #7dd3fc; font-weight: 700; }
+    .note-chip, .acc-chip { background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 6px; font-size: 12px; }
+    .status-ok { color: #4ade80; font-weight: 700; }
+    .status-wait { color: #fbbf24; font-weight: 700; }
+    .admin-panel { display: none; padding: 14px; margin-bottom: 14px; }
+    .admin-panel.show { display: block; }
+    .admin-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-.detail-tabs-card { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-.detail-tabs { display: flex; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 20px; }
-.dtab-btn {
-  background: var(--panel2); border: 1px solid var(--line); color: #cbd5e1;
-  font-weight: 800; font-size: 13px; padding: 10px 16px; border-radius: 10px; cursor: pointer;
-}
-.dtab-btn.active { background: linear-gradient(135deg, #2563eb, #0284c7); border-color: #7dd3fc; color: #fff; }
-.dtab-pane { display: none; }
-.dtab-pane.active { display: block; }
-.review-prose h3 { margin: 20px 0 8px; font-size: 19px; color: #f8fafc; }
-.review-prose h4 { margin: 14px 0 6px; font-size: 15px; color: #86efac; }
-.review-prose p { margin: 0 0 12px; color: #dcdce8; font-size: 14.5px; line-height: 1.75; }
-.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
-.pros-box, .cons-box { background: #0f131c; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-.pros-box { border-color: #22c55e55; }
-.cons-box { border-color: #f0444455; }
-.pros-box ul, .cons-box ul { margin: 8px 0 0; padding-left: 18px; color: #e2e8f0; font-size: 13.5px; line-height: 1.7; }
-.score-banner {
-  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
-  background: #101726; border: 1px solid #38bdf855; border-radius: 14px; padding: 16px 20px; margin: 18px 0;
-}
-.score-num { font-size: 32px; font-weight: 900; color: #fcd34d; }
-.faq-list { display: grid; gap: 12px; margin-top: 12px; }
-.faq-item { background: #0f121a; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-.faq-q { font-weight: 800; color: #bae6fd; margin-bottom: 6px; font-size: 14px; }
-.faq-a { color: #cbd5e1; font-size: 13.5px; line-height: 1.65; margin: 0; }
+    /* Floating controls */
+    .float-controls { position: fixed; left: 14px; bottom: 14px; z-index: 30; display: flex; flex-direction: column; gap: 8px; }
+    .floating-fb { position: fixed; right: 14px; bottom: 14px; z-index: 30; background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff; border: none; }
+    .music-on { border-color: #4ade80; color: #86efac; }
+    .toast { position: fixed; top: 72px; right: 16px; z-index: 60; background: #0f172a; border: 1px solid #38bdf8; color: #e0f2fe; padding: 10px 14px; border-radius: 10px; opacity: 0; transform: translateY(-8px); transition: 0.2s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
-.guide-hero {
-  background: linear-gradient(135deg, #0f2942, #111827 65%, #162e26);
-  border: 1px solid #38bdf855; border-radius: 16px; padding: 22px; text-align: center; margin-bottom: 18px;
-}
-.guide-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.guide-step { background: #0f1420; border: 1px solid #2b3f56; border-radius: 14px; padding: 16px; position: relative; }
-.guide-step .num {
-  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
-  border-radius: 999px; background: #2563eb; color: #fff; font-weight: 900; font-size: 13px; margin-bottom: 10px;
-}
-.guide-step h4 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
-.guide-step p { margin: 0; color: #cbd5e1; font-size: 13px; line-height: 1.55; }
-.guide-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
-.guide-extra { background: #101826; border: 1px solid #2c435c; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: #dbeafe; line-height: 1.6; }
+    /* Modals */
+    .modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(2, 6, 23, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { width: min(500px, 95vw); padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .modal h3 { margin: 0 0 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .bill-receipt { background: rgba(2, 6, 23, 0.65); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 10px 0; }
+    .bill-receipt .row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 13px; }
+    .bill-receipt .row.total { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; font-weight: 800; color: #4ade80; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 12px; }
+    .qr-wrap { text-align: center; margin: 10px 0; }
+    .qr-wrap img { width: 170px; height: 170px; object-fit: contain; border-radius: 10px; background: #fff; padding: 6px; }
+    .qr-caption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .acc-box { margin-top: 10px; padding: 10px; border-radius: 8px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); font-size: 12px; }
 
-.specs-card { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-.specs-card h2 { margin: 0 0 6px; font-size: 24px; }
-.specs-card p.sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
-.spec-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); }
-.spec-table { width: 100%; border-collapse: collapse; min-width: 720px; }
-.spec-table th, .spec-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
-.spec-table th { background: var(--panel2); color: #f8fafc; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
-.spec-table td:first-child { font-weight: 700; color: #cbd5e1; width: 190px; background: #111118; }
-.spec-table tr:last-child td { border-bottom: 0; }
-
-.bill-table-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 820px; }
-th, td { padding: 13px 15px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13px; }
-th { color: var(--muted); font-size: 12px; text-transform: uppercase; background: var(--panel2); }
-.bill-code { font-family: monospace; font-weight: 800; color: #fcd34d; }
-.note-chip { display: inline-block; background: #1e293b; border: 1px solid #334155; color: #e2e8f0; padding: 3px 8px; border-radius: 6px; font-size: 12px; }
-.acc-chip { display: inline-block; background: #102a1d; border: 1px solid #22c55e66; color: #86efac; padding: 4px 9px; border-radius: 6px; font-family: monospace; font-size: 12px; }
-.status-ok { color: var(--green); font-weight: 700; }
-.status-wait { color: var(--amber); font-weight: 700; }
-.admin-panel { display: none; background: #141016; border: 1px solid #59262e; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
-.admin-panel.show { display: block; }
-.admin-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-.admin-bar input { flex: 1; min-width: 180px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: white; padding: 10px 12px; font-size: 14px; outline: none; }
-
-.contact-box { background: linear-gradient(135deg, #13261c, #1b1117 55%, #0f172a); border: 1px solid #2f4d3b; border-radius: 16px; padding: 26px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-.floating-fb { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--fb); color: white; font-weight: 800; font-size: 14px; padding: 13px 18px; border-radius: 999px; box-shadow: 0 10px 24px #00000066; }
-.float-controls { position: fixed; left: 20px; bottom: 20px; z-index: 80; display: flex; gap: 8px; flex-wrap: wrap; }
-.float-pill { background: #11241a; border: 1px solid #22c55e88; color: #dcfce7; font-weight: 700; font-size: 12px; padding: 10px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 8px 20px #00000055; }
-.float-pill.music-on { background: #3b1218; border-color: #f04444; color: #fecaca; }
-
-.modal-bg { display: none; position: fixed; inset: 0; background: #000000cc; z-index: 100; place-items: center; padding: 16px; }
-.modal-bg.open { display: grid; }
-.modal { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; width: min(540px, 100%); padding: 24px; max-height: 92vh; overflow-y: auto; }
-.field { margin-bottom: 12px; }
-.field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-.field input, .field select { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: white; padding: 10px 12px; font-size: 14px; outline: none; }
-.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-.tab-btn { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-weight: 700; cursor: pointer; }
-.tab-btn.active { background: var(--panel2); color: white; border-color: var(--red); }
-.bill-receipt { background: #0d0d13; border: 1px dashed #6b2a32; border-radius: 12px; padding: 14px 16px; margin: 12px 0; font-size: 13px; line-height: 1.85; }
-.bill-receipt .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.acc-box { margin-top: 10px; padding: 12px; border-radius: 10px; background: #0f2419; border: 1px solid #22c55e66; color: #dcfce7; }
-.total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; font-size: 15px; font-weight: 900; color: #fcd34d; }
-.qr-wrap { background: #fff; border-radius: 12px; padding: 12px; text-align: center; margin: 12px auto; width: fit-content; }
-.qr-wrap img { width: 220px; height: 220px; object-fit: contain; display: block; border-radius: 8px; margin: auto; }
-.qr-caption { color: #111827; font-size: 12px; font-weight: 800; margin-top: 8px; line-height: 1.45; }
-.modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
-.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px); background: #14261c; border: 1px solid #22c55e; color: #bbf7d0; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: .25s; z-index: 120; }
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; margin-top: 20px; }
-.foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-@media (max-width: 960px) { .hero-grid, .game-hero-box, .pros-cons, .guide-extras { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, 1fr); } .guide-steps { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { nav { display: none; } .grid, .guide-steps { grid-template-columns: 1fr; } .float-controls { bottom: 72px; } .snowman-thrower { width: 104px; height: 132px; } }
-</style>
+    footer { border-top: 1px solid var(--line); padding: 18px 0; margin-top: 32px; color: var(--muted); font-size: 13px; }
+    .foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  </style>
 </head>
 <body>
-<canvas id="snowCanvas" aria-hidden="true"></canvas>
-
-<div id="snowmanFxLayer" aria-hidden="true">
-  <div class="snowball-splat" id="snowballSplat"></div>
-  <div class="snowball-proj" id="snowballProj"></div>
-  <svg class="snowman-thrower" id="snowmanThrower" viewBox="0 0 140 180">
-    <ellipse cx="70" cy="144" rx="44" ry="30" fill="#f8fafc" stroke="#bae6fd" stroke-width="3"/>
-    <circle cx="70" cy="96" r="30" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
-    <circle cx="70" cy="54" r="22" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
-    <rect x="48" y="24" width="44" height="10" rx="4" fill="#dc2626"/>
-    <rect x="54" y="8" width="32" height="20" rx="5" fill="#14532d"/>
-    <circle cx="62" cy="50" r="3" fill="#0f172a"/>
-    <circle cx="78" cy="50" r="3" fill="#0f172a"/>
-    <polygon points="70,54 92,59 70,63" fill="#f97316"/>
-    <rect x="44" y="74" width="52" height="10" rx="5" fill="#ef4444"/>
-    <path d="M42 94 L12 72" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
-    <path d="M98 94 L128 70" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="130" cy="66" r="11" fill="#ffffff" stroke="#7dd3fc" stroke-width="2.5"/>
-  </svg>
-</div>
-
-<audio id="xmasAudio" loop preload="auto">
-  <source src="./xmas.mp3.m4a" type="audio/mp4">
-  <source src="./xmas.mp3" type="audio/mpeg">
-</audio>
+<canvas id="snowSceneCanvas"></canvas>
+<audio id="xmasAudio" src="./xmas.mp3.m4a" preload="none" loop></audio>
 
 <header>
-  <div class="xmas-lights" aria-hidden="true">
-    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
-    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
-    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
-    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
-  </div>
-  <div class="wrap nav">
-    <a class="brand" href="#games" id="brandHomeLink">⛄ <b>REDZONE</b> GAMES <span class="xmas-tag">NOEL</span></a>
+  <div class="wrap nav-wrap">
+    <a class="brand" id="brandHomeLink" href="#store">🎅 REDZONE GAMES</a>
     <nav>
       <a href="#games" data-route="store" class="nav-active">Kho game</a>
-      <a href="#topups" data-route="topups">Lịch sử nạp Coin</a>
+      <a href="#topups" data-route="topups">Lịch sử nạp</a>
       <a href="#bills" data-route="bills">Game đã mua</a>
-      <a href="#contact" data-route="store-contact">Liên hệ</a>
+      <a href="#contact" data-route="store-contact">Hỗ trợ</a>
     </nav>
-    <div class="nav-right">
-      <span id="adminBadge" class="admin-badge" style="display:none;">ADMIN</span>
-      <button class="coin-pill" type="button" id="openTopupBtn">🪙 <span id="userCoin">0</span> Coin (+ Nạp)</button>
+    <div class="user-bar">
+      <span class="admin-badge" id="adminBadge">ADMIN</span>
+      <span class="coin-pill">🪙 <b id="userCoin">0</b> Coin</span>
+      <button class="btn btn-amber btn-sm" type="button" id="openTopupBtn">+ Nạp Coin</button>
       <button class="btn btn-outline btn-sm" type="button" id="authBtn">Đăng nhập / Đăng ký</button>
     </div>
   </div>
@@ -469,25 +357,20 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   <div class="wrap">
     <div class="page-top">
       <button class="btn btn-outline" type="button" id="backToStoreBtn">← Quay lại kho game</button>
-      <span class="count-pill" id="gamePageBreadcrumb">Kho game / Chi tiết</span>
+      <span class="breadcrumb" id="gamePageBreadcrumb">Kho game</span>
     </div>
 
-    <div class="off-price-banner">
-      <div>
-        <div class="lbl">⛄ GIÁ STEAM OFFLINE</div>
-        <div class="val" id="gpOffPrice">0 Coin</div>
-      </div>
-      <div class="sub">
-        <div>Quy đổi: <b id="gpOffVnd">0đ</b> • Giá gốc Steam: <span id="gpSteamRef">0đ</span></div>
-        <div>Đã mua: <b id="gpSoldCount">0</b> lượt • Nền tảng: <b id="gpMode">Chơi Offline</b></div>
-      </div>
-    </div>
-
-    <div class="game-hero-box">
-      <div>
-        <img id="gpCover" class="game-page-cover" src="" alt="">
-        <div id="gpBadges" style="margin-top:14px;"></div>
-        <h1 id="gpTitle" class="game-page-title"></h1>
+    <div class="game-page-grid">
+      <div class="game-media-card">
+        <div class="game-cover-box"><img id="gpCover" src="" alt="Game cover"></div>
+        <div class="price-strip">
+          <div class="price-box"><div class="lbl">Steam Offline</div><div class="val" id="gpOffPrice">-</div></div>
+          <div class="price-box"><div class="lbl">Quy đổi Coin</div><div class="val" id="gpOffVnd">-</div></div>
+          <div class="price-box"><div class="lbl">Giá Steam tham khảo</div><div class="val" id="gpSteamRef">-</div></div>
+          <div class="price-box"><div class="lbl">Đã bán / Chế độ</div><div class="val"><span id="gpSoldCount">0</span> • <span id="gpMode">-</span></div></div>
+        </div>
+        <div class="game-badges-row" id="gpBadges"></div>
+        <h1 id="gpTitle" style="margin:4px 0 8px;"></h1>
         <div class="game-stats-strip">
           <span class="stat-chip">Nhà phát triển: <b id="gpDev">-</b></span>
           <span class="stat-chip">Ngôn ngữ: <b id="gpLang">-</b></span>
@@ -511,9 +394,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
         <button type="button" class="dtab-btn" data-dtab="guide">HƯỚNG DẪN</button>
         <button type="button" class="dtab-btn" data-dtab="reviews">ĐÁNH GIÁ KHÁCH HÀNG</button>
       </div>
-
       <div id="dtab-desc" class="dtab-pane active review-prose"></div>
-
       <div id="dtab-guide" class="dtab-pane">
         <div class="guide-hero">
           <div class="eyebrow">HƯỚNG DẪN CHƠI GAME</div>
@@ -523,7 +404,6 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
         <div class="guide-steps" id="guideSteps"></div>
         <div class="guide-extras" id="guideExtras"></div>
       </div>
-
       <div id="dtab-reviews" class="dtab-pane"></div>
     </div>
 
@@ -615,9 +495,9 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">⛄ ĐỨNG ĐẦU MÙA LỄ • GTA VI (V.O.D.K) ĐANG MỞ FREE</div>
+        <div class="eyebrow">🎅 ĐỨNG ĐẦU MÙA LỄ • GTA VI (V.O.D.K) ĐANG MỞ FREE</div>
         <h1>GTA VI <span style="color:#fcd34d">V.O.D.K</span><br>NHẬN <span style="color:#22c55e">FREE</span> NGAY HÔM NAY.</h1>
-        <p>100 tựa game Steam Offline • Chuyển trang nào là có người tuyết ném cục tuyết vào màn hình. Mỗi game có mô tả, so sánh, FAQ và hướng dẫn riêng.</p>
+        <p>100 tựa game Steam Offline • Nền núi tuyết mờ đổi theo ngày/đêm, Ông già Noel cưỡi tuần lộc bay ngang dãy núi và mọi nút đều có bông tuyết.</p>
         <div class="hero-actions">
           <button class="btn btn-green" type="button" id="heroGta6DetailBtn">⚡ Vào trang GTA VI (V.O.D.K)</button>
           <a class="btn btn-outline" href="#games">Xem kho game →</a>
@@ -688,7 +568,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
     <div class="wrap">
       <div class="contact-box">
         <div>
-          <h3>⛄ Cần hỗ trợ mùa Noel? Nhắn Facebook shop!</h3>
+          <h3>🎅 Cần hỗ trợ mùa Noel? Nhắn Facebook shop!</h3>
           <p>Gửi Mã CK hoặc Mã Bill nếu cần hỗ trợ nhanh.</p>
         </div>
         <a class="btn btn-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 Nhắn Facebook Shop</a>
@@ -698,7 +578,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 </main>
 
 <div class="float-controls">
-  <button class="float-pill" type="button" id="snowToggleBtn">⛄ Tuyết &amp; Ném: BẬT</button>
+  <button class="float-pill" type="button" id="snowToggleBtn">❄ Núi tuyết: BẬT</button>
+  <button class="float-pill" type="button" id="skyModeBtn">🌓 Trời: Tự động</button>
   <button class="float-pill" type="button" id="musicToggleBtn">🎵 Nhạc Noel: BẬT</button>
 </div>
 <a class="floating-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 Nhắn Facebook Shop</a>
@@ -772,65 +653,186 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 
 <footer>
   <div class="wrap foot">
-    <span>⛄ © 2026 REDZONE GAMES • Chúc Giáng Sinh an lành</span>
+    <span>🎅 © 2026 REDZONE GAMES • Chúc Giáng Sinh an lành</span>
     <span>Facebook: fb.com/phamhongson2k8</span>
   </div>
 </footer>
 
 <script>
 (() => {
-  const canvas = document.getElementById("snowCanvas");
+  const canvas = document.getElementById("snowSceneCanvas");
   const toggleBtn = document.getElementById("snowToggleBtn");
-  const thrower = document.getElementById("snowmanThrower");
-  const proj = document.getElementById("snowballProj");
-  const splat = document.getElementById("snowballSplat");
+  const skyBtn = document.getElementById("skyModeBtn");
   const ctx = canvas.getContext("2d");
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  let enabled = !reduced, flakes = [], fxTimer1 = null, fxTimer2 = null, fxTimer3 = null;
+  let enabled = !reduced, flakes = [], stars = [], santaX = -260;
+  const skyModes = ["auto", "day", "night"];
+  let skyIdx = 0;
 
   function resize() {
     canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-    const count = Math.min(90, Math.max(32, Math.floor(canvas.width / 18)));
+    const count = Math.min(85, Math.max(30, Math.floor(canvas.width / 18)));
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      r: 1.2 + Math.random() * 2.4, vy: 0.55 + Math.random() * 1.15,
+      r: 1.1 + Math.random() * 2.3, vy: 0.5 + Math.random() * 1.1,
       vx: -0.35 + Math.random() * 0.7, a: 0.35 + Math.random() * 0.55
     }));
+    stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height * 0.52,
+      r: 0.7 + Math.random() * 1.6,
+      tw: Math.random() * Math.PI * 2
+    }));
   }
-  function syncBtn() {
+
+  function getDayFactor() {
+    const mode = skyModes[skyIdx];
+    if (mode === "day") return 1;
+    if (mode === "night") return 0;
+    const h = new Date().getHours() + new Date().getMinutes() / 60;
+    if (h >= 7 && h <= 17) return 1;
+    if (h > 5 && h < 7) return (h - 5) / 2;
+    if (h > 17 && h < 19.5) return 1 - (h - 17) / 2.5;
+    return 0;
+  }
+
+  function syncBtns() {
     canvas.classList.toggle("off", !enabled);
-    toggleBtn.textContent = enabled ? "⛄ Tuyết & Ném: BẬT" : "⛄ Tuyết & Ném: TẮT";
+    toggleBtn.textContent = enabled ? "❄ Núi tuyết: BẬT" : "❄ Núi tuyết: TẮT";
+    const m = skyModes[skyIdx];
+    skyBtn.textContent = m === "auto" ? "🌓 Trời: Tự động" : m === "day" ? "☀️ Trời: Ban ngày" : "🌙 Trời: Ban đêm";
   }
-  toggleBtn.addEventListener("click", () => { enabled = !enabled; syncBtn(); });
 
-  window.triggerSnowmanThrow = function triggerSnowmanThrow() {
-    if (!enabled || !thrower || !proj || !splat) return;
-    clearTimeout(fxTimer1); clearTimeout(fxTimer2); clearTimeout(fxTimer3);
-    proj.classList.remove("fly"); splat.classList.remove("show");
-    thrower.classList.add("active");
-    fxTimer1 = setTimeout(() => { proj.classList.add("fly"); }, 180);
-    fxTimer2 = setTimeout(() => { splat.classList.add("show"); }, 540);
-    fxTimer3 = setTimeout(() => {
-      thrower.classList.remove("active");
-      proj.classList.remove("fly");
-      splat.classList.remove("show");
-    }, 1050);
-  };
+  toggleBtn.addEventListener("click", () => { enabled = !enabled; syncBtns(); });
+  skyBtn.addEventListener("click", () => { skyIdx = (skyIdx + 1) % skyModes.length; syncBtns(); });
 
-  function tick() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  function drawMountainLayer(baseY, amp, freq, phase, color) {
+    const w = canvas.width, h = canvas.height;
+    ctx.beginPath();
+    ctx.moveTo(0, h);
+    for (let x = 0; x <= w + 24; x += 24) {
+      const y = baseY - Math.abs(Math.sin(x * freq + phase)) * amp - Math.cos(x * freq * 0.55 - phase) * (amp * 0.25);
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(w, h);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function drawSantaSleigh(x, y, day) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(0.95, 0.95);
+
+    const trail = ctx.createLinearGradient(-150, 0, 10, 0);
+    trail.addColorStop(0, "rgba(253, 224, 71, 0)");
+    trail.addColorStop(1, day > 0.5 ? "rgba(251, 191, 36, .35)" : "rgba(186, 230, 253, .45)");
+    ctx.fillStyle = trail;
+    ctx.fillRect(-150, -6, 150, 14);
+
+    ctx.strokeStyle = "#92400e"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-25, 4); ctx.lineTo(36, -6); ctx.stroke();
+    ctx.fillStyle = "#a16207";
+    ctx.beginPath(); ctx.ellipse(48, -6, 15, 7, -0.15, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(63, -12, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath(); ctx.arc(68, -12, 2.3, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath(); ctx.roundRect(-52, -10, 48, 18, 6); ctx.fill();
+    ctx.strokeStyle = "#fcd34d"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(-58, 11); ctx.lineTo(4, 11); ctx.stroke();
+
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath(); ctx.arc(-26, -15, 8.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(-24, -12, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath(); ctx.moveTo(-34, -18); ctx.lineTo(-20, -28); ctx.lineTo(-17, -18); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(-17, -23, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function tick(now) {
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
     if (enabled) {
+      const day = getDayFactor();
+
+      const sky = ctx.createLinearGradient(0, 0, 0, h * 0.78);
+      if (day >= 0.5) {
+        sky.addColorStop(0, `rgba(14, 116, 144, ${0.42 * day})`);
+        sky.addColorStop(0.55, `rgba(125, 211, 252, ${0.32 * day})`);
+        sky.addColorStop(1, "rgba(224, 242, 254, 0.12)");
+      } else {
+        const n = 1 - day;
+        sky.addColorStop(0, `rgba(6, 11, 28, ${0.85 * n})`);
+        sky.addColorStop(0.55, `rgba(19, 36, 74, ${0.65 * n})`);
+        sky.addColorStop(1, "rgba(30, 41, 59, 0.15)");
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      if (day < 0.65) {
+        const sa = (0.65 - day) / 0.65;
+        for (const s of stars) {
+          const alpha = (0.35 + 0.65 * Math.sin(now * 0.002 + s.tw)) * sa;
+          ctx.fillStyle = `rgba(248, 250, 252, ${alpha})`;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      if (day > 0.25) {
+        const sunX = w * 0.78, sunY = h * 0.18;
+        const glow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 110);
+        glow.addColorStop(0, `rgba(254, 240, 138, ${0.85 * day})`);
+        glow.addColorStop(0.4, `rgba(251, 191, 36, ${0.32 * day})`);
+        glow.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(sunX, sunY, 110, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(253, 224, 71, ${day})`;
+        ctx.beginPath(); ctx.arc(sunX, sunY, 34, 0, Math.PI * 2); ctx.fill();
+      }
+      if (day < 0.75) {
+        const moonAlpha = 1 - day / 0.75;
+        const moonX = w * 0.8, moonY = h * 0.17;
+        const glow = ctx.createRadialGradient(moonX, moonY, 8, moonX, moonY, 95);
+        glow.addColorStop(0, `rgba(224, 242, 254, ${0.72 * moonAlpha})`);
+        glow.addColorStop(1, "rgba(186, 230, 253, 0)");
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(moonX, moonY, 95, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(241, 245, 249, ${moonAlpha})`;
+        ctx.beginPath(); ctx.arc(moonX, moonY, 28, 0, Math.PI * 2); ctx.fill();
+      }
+
+      const farColor = day > 0.5 ? "rgba(186, 230, 253, 0.42)" : "rgba(51, 65, 85, 0.62)";
+      const nearColor = day > 0.5 ? "rgba(224, 242, 254, 0.56)" : "rgba(30, 41, 59, 0.78)";
+      drawMountainLayer(h * 0.76, h * 0.22, 0.0045, 0.4, farColor);
+      drawMountainLayer(h * 0.88, h * 0.14, 0.007, 2.1, nearColor);
+
+      santaX += 1.35;
+      if (santaX > w + 220) santaX = -260;
+      const santaY = h * 0.28 + Math.sin(santaX * 0.008) * 18;
+      drawSantaSleigh(santaX, santaY, day);
+
+      const snowField = ctx.createLinearGradient(0, h * 0.82, 0, h);
+      snowField.addColorStop(0, day > 0.5 ? "rgba(240, 249, 255, 0.42)" : "rgba(71, 85, 105, 0.48)");
+      snowField.addColorStop(1, day > 0.5 ? "rgba(255, 255, 255, 0.65)" : "rgba(15, 23, 42, 0.75)");
+      ctx.fillStyle = snowField;
+      ctx.fillRect(0, h * 0.84, w, h * 0.16);
+
       for (const f of flakes) {
         f.x += f.vx + Math.sin(f.y * 0.015) * 0.25; f.y += f.vy;
-        if (f.y > canvas.height) { f.y = -8; f.x = Math.random() * canvas.width; }
-        if (f.x > canvas.width) f.x = 0; if (f.x < 0) f.x = canvas.width;
+        if (f.y > h) { f.y = -8; f.x = Math.random() * w; }
+        if (f.x > w) f.x = 0; if (f.x < 0) f.x = w;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(240, 249, 255, ${f.a})`; ctx.fill();
       }
     }
     requestAnimationFrame(tick);
   }
-  window.addEventListener("resize", resize); resize(); syncBtn(); tick();
+  window.addEventListener("resize", resize); resize(); syncBtns(); requestAnimationFrame(tick);
 })();
 
 (() => {
@@ -1152,8 +1154,7 @@ function setActiveNav(route) {
   });
 }
 
-function showView(route, { scrollId = "", updateHash = true, throwSnow = true } = {}) {
-  const changed = currentRoute !== route;
+function showView(route, { scrollId = "", updateHash = true } = {}) {
   currentRoute = route;
   document.getElementById("storeMain").style.display = route === "store" ? "" : "none";
   document.getElementById("gamePage").classList.toggle("active", route === "game");
@@ -1161,8 +1162,6 @@ function showView(route, { scrollId = "", updateHash = true, throwSnow = true } 
   document.getElementById("billsPage").classList.toggle("active", route === "bills");
   setActiveNav(route);
   if (route !== "game") activeGameName = "";
-
-  if (throwSnow && changed) window.triggerSnowmanThrow?.();
 
   if (updateHash) {
     if (route === "topups") location.hash = "#topups";
@@ -1200,7 +1199,6 @@ document.querySelectorAll(".dtab-btn").forEach(btn => {
 
 function renderGameTabsContent(g) {
   const rev = buildUniqueGameReview(g);
-
   const compRows = rev.compare.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
   const faqHtml = rev.faqs.map(([q, a]) => `<div class="faq-item"><div class="faq-q">❓ ${q}</div><p class="faq-a">${a}</p></div>`).join("");
   document.getElementById("dtab-desc").innerHTML = `
@@ -1286,10 +1284,9 @@ function syncBuyButton(g) {
 function openGamePage(name, updateHash = true) {
   const g = games.find(x => x.name === name);
   if (!g) return;
-  const isSameGame = activeGameName === g.name && currentRoute === "game";
   activeGameName = g.name;
   selectedEditionKey = "normal";
-  showView("game", { updateHash: false, throwSnow: !isSameGame });
+  showView("game", { updateHash: false });
   if (updateHash) location.hash = `#game/${encodeURIComponent(g.name)}`;
 
   const owned = ownedBill(g.name);
@@ -1493,7 +1490,6 @@ function renderPagination(totalItems, totalPages) {
     btn.onclick = () => {
       if (btn.disabled) return;
       currentPage = Number(btn.dataset.pg);
-      window.triggerSnowmanThrow?.();
       renderGames();
       document.getElementById("games")?.scrollIntoView({ behavior: "smooth" });
     };
