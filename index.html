@@ -952,7 +952,7 @@ const closeModal = id => document.getElementById(id).classList.remove("open");
 const fmtDate = iso => iso ? new Date(iso).toLocaleString("vi-VN") : "-";
 
 const getBillCoin = b => Number(b?.coin_spent ?? b?.coin ?? b?.price_coin ?? b?.amount ?? 0);
-const getBillAcc = b => b?.steam_acc || b?.steam_account || "Chờ cấp TK (nhắn Shop)";
+const getBillAcc = b => b?.steam_acc || b?.steam_user || b?.steam_account || "Chờ cấp TK (nhắn Shop)";
 const getTopupCoin = t => Number(t?.coin ?? t?.amount ?? t?.coin_amount ?? 0);
 
 document.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", () => closeModal(el.dataset.close)));
@@ -1077,43 +1077,6 @@ function openGamePage(name) {
   document.getElementById("gpSpecTbody").innerHTML = `<tr><td>HĐH</td><td>Windows 10/11 x64</td><td>Windows 11 x64</td></tr><tr><td>RAM</td><td>16 GB</td><td>32 GB</td></tr><tr><td>Lưu trữ</td><td>100 GB SSD</td><td>100 GB NVMe</td></tr>`;
 }
 
-async function assignSteamAccount(gameName, editionBadge, billCode) {
-  const { data: accRow } = await sb
-    .from("steam_accounts")
-    .select("id, steam_acc")
-    .eq("is_assigned", false)
-    .ilike("game_name", `%${gameName.slice(0, 18)}%`)
-    .limit(1)
-    .maybeSingle();
-
-  if (accRow) {
-    await sb.from("steam_accounts")
-      .update({ is_assigned: true, assigned_bill_code: billCode })
-      .eq("id", accRow.id);
-    return accRow.steam_acc;
-  }
-  return `RZ_OFF_${editionBadge}_${Math.floor(100 + Math.random() * 899)} / Pass@2026`;
-}
-
-async function insertBillSafe(payload) {
-  const variants = [
-    payload,
-    (() => { const { coin_spent, ...r } = payload; return { ...r, coin: coin_spent }; })(),
-    (() => { const { steam_acc, ...r } = payload; return r; })()
-  ];
-
-  let lastError = null;
-  for (const body of variants) {
-    const res = await sb.from("bills").insert(body);
-    if (!res.error) return { error: null };
-    lastError = res.error;
-    const msg = String(res.error.message || "");
-    const isMissingCol = msg.includes("schema cache") && msg.includes("column");
-    if (!isMissingCol) break;
-  }
-  return { error: lastError };
-}
-
 function openConfirmBuy(gameName, ed) {
   if (!sessionUser) { toast("Vui lòng đăng nhập trước."); return openModal("authModal"); }
   pendingBuy = { gameName, ed };
@@ -1133,7 +1096,6 @@ function openConfirmBuy(gameName, ed) {
     const coin = Number(profile?.coin ?? 0);
     if (coin < ed.coin) { closeModal("confirmBuyModal"); toast("Không đủ Coin."); return openTopupModal(gameName); }
     const code = "RZ" + Math.floor(100000 + Math.random() * 900000);
-    const username = profile?.username || sessionUser.email;
     const fullGameName = `${gameName} [${ed.badge}]`;
 
     const rpcRes = await sb.rpc("buy_game_with_coin", {
@@ -1143,20 +1105,8 @@ function openConfirmBuy(gameName, ed) {
     });
 
     if (rpcRes.error) {
-      const steamAcc = await assignSteamAccount(gameName, ed.badge, code);
-      if (ed.coin > 0) {
-        const up = await sb.from("profiles").update({ coin: coin - ed.coin }).eq("id", sessionUser.id);
-        if (up.error) return toast("Lỗi trừ Coin: " + up.error.message);
-      }
-      const ins = await insertBillSafe({
-        code,
-        user_id: sessionUser.id,
-        username,
-        game_name: fullGameName,
-        steam_acc: steamAcc,
-        coin_spent: ed.coin
-      });
-      if (ins.error) return toast("Lỗi tạo bill: " + ins.error.message);
+      console.error("buy_game_with_coin error:", rpcRes.error);
+      return toast("Lỗi mua game: " + rpcRes.error.message);
     }
 
     closeModal("confirmBuyModal");
