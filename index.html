@@ -331,7 +331,6 @@
 
     .pagination { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
     .page-btn.active { background: #0284c7; border-color: #38bdf8; }
-    .page-info { font-size: 12px; color: var(--muted); }
 
     .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px; margin: 36px 0; flex-wrap: wrap; }
     .bill-table-wrap { overflow-x: auto; }
@@ -1097,19 +1096,20 @@ async function assignSteamAccount(gameName, editionBadge, billCode) {
 }
 
 async function insertBillSafe(payload) {
-  const candidates = [
+  const variants = [
     payload,
-    (() => { const { coin_spent, ...rest } = payload; return { ...rest, coin: coin_spent }; })(),
-    (() => { const { coin_spent, ...rest } = payload; return { ...rest, price_coin: coin_spent }; })(),
-    (() => { const { coin_spent, steam_acc, ...rest } = payload; return { ...rest, coin: coin_spent, steam_account: steam_acc }; })()
+    (() => { const { coin_spent, ...r } = payload; return { ...r, coin: coin_spent }; })(),
+    (() => { const { steam_acc, ...r } = payload; return r; })()
   ];
+
   let lastError = null;
-  for (const body of candidates) {
+  for (const body of variants) {
     const res = await sb.from("bills").insert(body);
     if (!res.error) return { error: null };
     lastError = res.error;
     const msg = String(res.error.message || "");
-    if (!msg.includes("schema cache") && !msg.includes("column")) break;
+    const isMissingCol = msg.includes("schema cache") && msg.includes("column");
+    if (!isMissingCol) break;
   }
   return { error: lastError };
 }
