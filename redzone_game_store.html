@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GameHub - Cửa hàng game PC và Steam">
+<title>REDZONE GAMES | Game Store</title>
+<style>
+:root{--bg:#09090d;--panel:#14141b;--panel2:#1b1b24;--red:#f04444;--red2:#bd202b;--muted:#a6a6b3;--line:#292934;--white:#f7f7fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0b0b10ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:1px;font-size:21px}.brand b{color:var(--red)}nav{display:flex;gap:25px;color:#d1d1d9;font-size:14px}nav a:hover{color:#ff6666}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;padding:12px 18px;background:linear-gradient(135deg,var(--red),var(--red2));color:white;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.12)}
+.hero{padding:76px 0 64px;background:radial-gradient(ellipse at 80% 20%,#5d171d55,transparent 45%),linear-gradient(120deg,#151018,#09090d 65%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px}.eyebrow{color:#ff7777;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.03;margin:14px 0 18px;letter-spacing:-2px}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:560px}.hero-art{min-height:280px;border:1px solid #5b2b31;border-radius:18px;background:linear-gradient(145deg,#3a1018,#17121a 55%,#0d0d13);display:grid;place-items:center;position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ff555544;transform:rotate(45deg)}.hero-art:after{width:160px;height:160px}.hero-mark{font-size:82px;font-weight:1000;color:#fff;text-shadow:0 0 35px #ff333399;z-index:1}
+section{padding:58px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.section-head h2{font-size:29px;margin:7px 0}.section-head p{color:var(--muted);margin:0}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.tools input,.tools select{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:white;padding:12px 14px;outline:none}.tools input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.game{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-4px);border-color:#87353d}.cover{height:170px;display:grid;place-items:center;font-size:42px;font-weight:1000;letter-spacing:2px;color:#fff;text-shadow:0 3px 18px #000;background:linear-gradient(135deg,#3a141b,#171720)}.cover.c2{background:linear-gradient(135deg,#122b39,#171720)}.cover.c3{background:linear-gradient(135deg,#453018,#171720)}.cover.c4{background:linear-gradient(135deg,#202d18,#171720)}.cover.c5{background:linear-gradient(135deg,#34204b,#171720)}.cover.c6{background:linear-gradient(135deg,#153b39,#171720)}
+.game-body{padding:16px}.tag{display:inline-block;color:#ff9292;background:#421b22;padding:5px 8px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:.6px}.game h3{margin:11px 0 7px;font-size:17px}.game p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;min-height:38px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px}.price{font-weight:900;font-size:18px}.old{font-size:12px;color:#777;text-decoration:line-through;margin-left:5px}.buy{font-size:12px;padding:10px 12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:12px}.feature strong{display:block;margin:10px 0}.feature p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}.icon{font-size:25px}
+.notice{border:1px solid #56343a;background:#1b1117;padding:17px 19px;border-radius:10px;color:#d9cbd0;font-size:13px;line-height:1.65}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.empty{display:none;color:var(--muted);padding:25px;text-align:center}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px;font-size:12px}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}}
+@media(max-width:540px){nav{width:100%;justify-content:space-between;order:3}.grid,.features{grid-template-columns:1fr}.cover{height:155px}.section-head{align-items:start;flex-direction:column}.hero{padding:52px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><b>REDZONE</b> GAMES</a>
+  <nav><a href="#home">Trang chủ</a><a href="#games">Cửa hàng</a><a href="#guide">Hướng dẫn</a><a href="#contact">Liên hệ</a></nav>
+  <a class="btn" href="#games">Khám phá game</a>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+  <div><div class="eyebrow">PC GAMING • DIGITAL STORE</div>
+    <h1>GAME HAY.<br><span style="color:#f04444">GIÁ TỐT.</span></h1>
+    <p>Khám phá những tựa game PC được yêu thích. Xem thông tin, tham khảo giá và gửi yêu cầu đặt hàng nhanh chóng.</p>
+    <a class="btn" href="#games">Xem danh sách game&nbsp; →</a>
+  </div>
+  <div class="hero-art"><div class="hero-mark">RZ<span style="color:#f04444">.</span></div></div>
+</div></section>
+
+<section id="games"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">GAME CATALOG</div><h2>Game nổi bật</h2><p>Chọn một tựa game để xem thông tin và liên hệ đặt hàng.</p></div></div>
+  <div class="tools"><input id="search" type="search" placeholder="Tìm tên game..." aria-label="Tìm game"><select id="category" aria-label="Lọc thể loại"><option value="all">Tất cả thể loại</option><option value="hanh-dong">Hành động</option><option value="the-gioi-mo">Thế giới mở</option><option value="the-thao">Thể thao</option><option value="nhap-vai">Nhập vai</option></select></div>
+  <div class="grid" id="gameGrid">
+    <article class="game" data-name="Cyberpunk 2077" data-category="nhap-vai"><div class="cover">CYBER<br>2077</div><div class="game-body"><span class="tag">NHẬP VAI</span><h3>Cyberpunk 2077</h3><p>Game nhập vai thế giới mở trong thành phố tương lai.</p><div class="price-row"><div class="price">Liên hệ</div><a class="btn buy" href="#contact">Đặt hàng</a></div></div></article>
+    <article class="game" data-name="Grand Theft Auto V" data-category="the-gioi-mo"><div class="cover c2">GRAND<br>THEFT AUTO V</div><div class="game-body"><span class="tag">THẾ GIỚI MỞ</span><h3>Grand Theft Auto V</h3><p>Khám phá Los Santos trong tựa game hành động thế giới mở.</p><div class="price-row"><div class="price">Liên hệ</div><a class="btn buy" href="#contact">Đặt hàng</a></div></div></article>
+    <article class="game" data-name="Red Dead Redemption 2" data-category="hanh-dong"><div class="cover c3">RED DEAD<br>REDEMPTION 2</div><div class="game-body"><span class="tag">HÀNH ĐỘNG</span><h3>Red Dead Redemption 2</h3><p>Cuộc phiêu lưu miền viễn Tây với thế giới rộng lớn.</p><div class="price-row"><div class="price">Liên hệ</div><a class="btn buy" href="#contact">Đặt hàng</a></div></div></article>
+    <article class="game" data-name="Forza Horizon 5" data-category="the-thao"><div class="cover c4">FORZA<br>HORIZON 5</div><div class="game-body"><span class="tag">ĐUA XE</span><h3>Forza Horizon 5</h3><p>Trải nghiệm đua xe tại những cung đường tuyệt đẹp.</p><div class="price-row"><div class="price">Liên hệ</div><a class="btn buy" href="#contact">Đặt hàng</a></div></div></article>
+    <article class="game" data-name="Elden Ring" data-category="nhap-vai"><div class="cover c5">ELDEN<br>RING</div><div class="game-body"><span class="tag">NHẬP VAI</span><h3>Elden Ring</h3><p>Khám phá vùng đất huyền bí trong hành trình nhập vai.</p><div class="price-row"><div class="price">Liên hệ</div><a class="btn buy" href="#contact">Đặt hàng</a></div></div></article>
+    <article class="game" data-name="EA Sports FC" data-category="the-thao"><div class="cover c6">EA SPORTS<br>FC</div><div class="game-body"><span class="tag">THỂ THAO</span><h3>EA Sports FC</h3><p>Trải nghiệm bóng đá với nhiều chế độ chơi hấp dẫn.</p><div class="price-row"><div class="price">Liên hệ</div><a class="btn buy" href="#contact">Đặt hàng</a></div></div></article>
+  </div><div class="empty" id="empty">Không tìm thấy game phù hợp.</div>
+</div></section>
+
+<section id="guide"><div class="wrap"><div class="section-head"><div><div class="eyebrow">HOW TO ORDER</div><h2>Quy trình đặt hàng</h2><p>Thông tin rõ ràng trước khi khách quyết định mua.</p></div></div>
+  <div class="features">
+    <div class="feature"><div class="icon">🎮</div><strong>01. Chọn game</strong><p>Xem danh sách, đọc mô tả và kiểm tra phiên bản/khu vực phù hợp.</p></div>
+    <div class="feature"><div class="icon">💬</div><strong>02. Gửi yêu cầu</strong><p>Liên hệ cửa hàng để xác nhận giá, tình trạng hàng và điều kiện giao dịch.</p></div>
+    <div class="feature"><div class="icon">✅</div><strong>03. Xác nhận</strong><p>Chỉ thanh toán sau khi đã xác minh thông tin đơn hàng và phương thức nhận hàng.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="section-head"><div><div class="eyebrow">SUPPORT</div><h2>Liên hệ cửa hàng</h2><p>Thay các thông tin mẫu bên dưới bằng kênh hỗ trợ thật của bạn.</p></div></div>
+  <div class="notice"><strong style="color:white">REDZONE GAMES</strong><br>
+  Zalo: <strong>[Điền số Zalo của cửa hàng]</strong><br>
+  Facebook: <strong>[Dán liên kết Fanpage]</strong><br>
+  Email: <strong>[Điền email hỗ trợ]</strong><br><br>
+  <span style="color:#ffaaaa">Lưu ý:</span> Đây là website mẫu giới thiệu sản phẩm, chưa tích hợp giỏ hàng hoặc cổng thanh toán. Chỉ kinh doanh mã game/Steam Key có nguồn gốc hợp pháp; không bán hoặc chia sẻ tài khoản Steam, mật khẩu hay mã xác thực.
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 REDZONE GAMES. All rights reserved.</span><span>Fan-made store template • Không phải website chính thức của Steam.</span></div></footer>
+<script>
+const search=document.getElementById('search'),category=document.getElementById('category'),cards=[...document.querySelectorAll('.game')],empty=document.getElementById('empty');
+function filter(){let q=search.value.toLowerCase().trim(),c=category.value,n=0;cards.forEach(card=>{let ok=card.dataset.name.toLowerCase().includes(q)&&(c==='all'||card.dataset.category===c);card.style.display=ok?'':'none';if(ok)n++});empty.style.display=n?'none':'block'}
+search.addEventListener('input',filter);category.addEventListener('change',filter);
+</script>
+</body></html>
