@@ -38,7 +38,11 @@ h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; margin: 12px 0 14px
 .hero p { color: var(--muted); font-size: 15px; line-height: 1.65; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
 .info-card { background: var(--panel); border: 1px solid #442328; border-radius: 16px; padding: 22px; }
-.info-card ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.info-card ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.perk-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; text-align: center; }
+.perk-stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; }
+.perk-stat b { display: block; color: #fcd34d; font-size: 15px; }
+.perk-stat span { font-size: 11px; color: var(--muted); }
 section { padding: 40px 0; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
 .count-pill { background: var(--panel2); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 13px; }
@@ -131,9 +135,9 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">STEAM OFF • ĐỒNG BỘ SUPABASE REALTIME</div>
+        <div class="eyebrow">STEAM OFF • TIẾT KIỆM ĐẾN 95% SO VỚI MUA LẺ</div>
         <h1>MUA GAME BẰNG <span style="color:#fcd34d">COIN</span>.<br>NHẬN <span style="color:#f04444">ACC & BILL</span> NGAY.</h1>
-        <p>Đồng bộ tài khoản, số dư Coin, mã nạp và lịch sử mua giữa điện thoại và PC. Tài khoản Steam OFF chỉ được cấp qua RPC sau khi mua.</p>
+        <p>Chơi trọn bộ bom tấn AAA offline giá cực mềm, có sẵn nhiều bản Việt hóa, lưu bill và tài khoản đồng bộ mọi thiết bị.</p>
         <div class="hero-actions">
           <a class="btn" href="#games">Xem kho game →</a>
           <button class="btn btn-amber" type="button" id="heroTopupBtn">🪙 Nạp Coin</button>
@@ -141,12 +145,17 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
         </div>
       </div>
       <div class="info-card">
-        <h3>⚡ Luồng bảo mật</h3>
+        <h3>🔥 Vì sao chọn REDZONE?</h3>
         <ul>
-          <li><b>Auth:</b> Email/Mật khẩu hoặc Google OAuth qua Supabase.</li>
-          <li><b>Duyệt Coin:</b> Chỉ Admin mới gọi được <code>approve_topup</code>.</li>
-          <li><b>Chống trùng:</b> <code>buy_game_secure</code> chặn mua 2 lần &amp; trả acc.</li>
+          <li><b>Giá mềm như bún:</b> Chơi game AAA chỉ từ vài chục Coin, có game FREE.</li>
+          <li><b>Sẵn sàng vào game:</b> Nhận ngay TK/MK &amp; Bill ngay sau khi thanh toán.</li>
+          <li><b>Bảo hành hỗ trợ:</b> Lỗi đăng nhập hoặc cần đổi acc nhắn thẳng Facebook Shop.</li>
         </ul>
+        <div class="perk-stats">
+          <div class="perk-stat"><b>48+</b><span>Tựa game</span></div>
+          <div class="perk-stat"><b>24/7</b><span>Hỗ trợ bill</span></div>
+          <div class="perk-stat"><b>1 lần</b><span>Mua lưu vĩnh viễn</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -159,7 +168,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
           <h2>Kho game OFF giá mềm</h2>
           <p>GTA V đang <strong>FREE</strong> • Mỗi game chỉ mua 1 lần trên mỗi tài khoản</p>
         </div>
-        <span class="count-pill" id="gameCount">18 game</span>
+        <span class="count-pill" id="gameCount">48 game</span>
       </div>
       <div class="tools">
         <input id="search" type="search" placeholder="Tìm tên game (GTA, Wukong, Elden Ring...)">
@@ -381,25 +390,57 @@ const BANK_INFO = {
 
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// steam_user & steam_pass để trống ("") để bạn tự điền trong public.steam_stock / SQL
 const games = [
-  { name: "Grand Theft Auto V", appId: "271590", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phiêu lưu", "Thế giới mở"], desc: "Cốt truyện 3 nhân vật kinh điển.", bio: "Khám phá Los Santos với chế độ cốt truyện chơi offline.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 0 },
-  { name: "Cyberpunk 2077", appId: "1091500", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Tương lai"], desc: "Nhập vai thế giới mở Night City.", bio: "Hóa thân thành lính đánh thuê V tại Night City.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 990000, coin: 45 },
-  { name: "Red Dead Redemption 2", appId: "1174180", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Phiêu lưu", "Viễn Tây"], desc: "Phiêu lưu miền viễn Tây.", bio: "Đồng hành cùng băng đảng Van der Linde.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 1000000, coin: 40 },
-  { name: "Elden Ring", appId: "1245620", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Soulslike", "Giả tưởng"], desc: "Soulslike tại Lands Between.", bio: "Khám phá thế giới giả tưởng rộng lớn.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 990000, coin: 50 },
-  { name: "Black Myth: Wukong", appId: "2358720", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Phiêu lưu"], desc: "Thiên Mệnh Nhân đại chiến yêu ma.", bio: "Đồ họa mãn nhãn, chiến đấu Thiết Bổng.", dev: "Game Science", mode: "Chơi Offline", steamPrice: 1299000, coin: 75 },
-  { name: "Forza Horizon 5", appId: "1551360", category: "the-thao", tag: "ĐUA XE", hasVH: false, steamTags: ["Đua xe", "Thế giới mở"], desc: "Đua xe thế giới mở tại Mexico.", bio: "Hơn 500 mẫu xe thực tế.", dev: "Playground Games", mode: "Chơi Offline", steamPrice: 990000, coin: 40 },
-  { name: "God of War Ragnarök", appId: "2322010", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Hành động"], desc: "Kratos và Atreus.", bio: "Hành trình Bắc Âu kịch tính.", dev: "Santa Monica Studio", mode: "Chơi Offline", steamPrice: 1499000, coin: 65 },
-  { name: "Ghost of Tsushima", appId: "2215430", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Thế giới mở"], desc: "Samurai đảo Tsushima.", bio: "Bảo vệ đảo Tsushima trước quân xâm lược.", dev: "Sucker Punch", mode: "Chơi Offline", steamPrice: 1499000, coin: 60 },
-  { name: "Resident Evil 4", appId: "2050650", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Sinh tồn"], desc: "Bản làm lại kinh dị sinh tồn.", bio: "Đặc vụ Leon S. Kennedy.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 40 },
-  { name: "The Witcher 3: Wild Hunt", appId: "292030", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Phiêu lưu"], desc: "Săn quái vật cùng Geralt.", bio: "RPG cốt truyện sâu sắc.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 390000, coin: 25 },
-  { name: "Hogwarts Legacy", appId: "990080", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phép thuật", "Phiêu lưu"], desc: "Phù thủy Hogwarts.", bio: "Học thần chú và khám phá lâu đài.", dev: "Avalanche Software", mode: "Chơi Offline", steamPrice: 1290000, coin: 45 },
-  { name: "Baldur's Gate 3", appId: "1086940", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Chiến thuật", "Nhập vai"], desc: "Nhập vai chiến thuật D&D.", bio: "Mọi quyết định đều ảnh hưởng cốt truyện.", dev: "Larian Studios", mode: "Chơi Offline", steamPrice: 990000, coin: 55 },
-  { name: "Sekiro: Shadows Die Twice", appId: "814380", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Khó"], desc: "Shinobi thời Chiến Quốc.", bio: "Phản đòn chuẩn xác từng nhịp kiếm.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 1290000, coin: 35 },
-  { name: "Lies of P", appId: "1627720", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Soulslike", "U ám"], desc: "Soulslike thành phố Krat.", bio: "Ghép vũ khí độc đáo.", dev: "NEOWIZ", mode: "Chơi Offline", steamPrice: 1090000, coin: 40 },
-  { name: "EA SPORTS FC 25", appId: "2669320", category: "the-thao", tag: "THỂ THAO", hasVH: false, steamTags: ["Bóng đá", "Offline"], desc: "Bóng đá Career & Kick-Off.", bio: "Cập nhật cầu thủ mới.", dev: "EA Sports", mode: "Chơi Offline", steamPrice: 1090000, coin: 50 },
-  { name: "Palworld", appId: "1623730", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Sinh tồn", "Xây dựng"], desc: "Sinh tồn & bắt thú.", bio: "Xây căn cứ và thu phục Pal.", dev: "Pocketpair", mode: "Offline / Co-op", steamPrice: 365000, coin: 25 },
-  { name: "Helldivers 2", appId: "553850", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Bắn súng", "Chiến thuật"], desc: "Bắn súng chiến thuật.", bio: "Chiến đấu quy mô lớn.", dev: "Arrowhead", mode: "Online / Co-op", steamPrice: 990000, coin: 45 },
-  { name: "Lethal Company", appId: "1966720", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Kinh dị", "Hài hước"], desc: "Nhặt phế liệu co-op.", bio: "Vui nhộn khi chơi nhóm.", dev: "Zeekerss", mode: "Co-op", steamPrice: 142000, coin: 20 }
+  { name: "Grand Theft Auto V", appId: "271590", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phiêu lưu", "Thế giới mở"], desc: "Cốt truyện 3 nhân vật kinh điển.", bio: "Khám phá Los Santos với chế độ cốt truyện chơi offline.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 0, steam_user: "", steam_pass: "" },
+  { name: "Cyberpunk 2077", appId: "1091500", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Tương lai"], desc: "Nhập vai thế giới mở Night City.", bio: "Hóa thân thành lính đánh thuê V tại Night City.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 990000, coin: 45, steam_user: "", steam_pass: "" },
+  { name: "Red Dead Redemption 2", appId: "1174180", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Phiêu lưu", "Viễn Tây"], desc: "Phiêu lưu miền viễn Tây.", bio: "Đồng hành cùng băng đảng Van der Linde.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 1000000, coin: 40, steam_user: "", steam_pass: "" },
+  { name: "Elden Ring", appId: "1245620", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Soulslike", "Giả tưởng"], desc: "Soulslike tại Lands Between.", bio: "Khám phá thế giới giả tưởng rộng lớn.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 990000, coin: 50, steam_user: "", steam_pass: "" },
+  { name: "Black Myth: Wukong", appId: "2358720", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Phiêu lưu"], desc: "Thiên Mệnh Nhân đại chiến yêu ma.", bio: "Đồ họa mãn nhãn, chiến đấu Thiết Bổng.", dev: "Game Science", mode: "Chơi Offline", steamPrice: 1299000, coin: 75, steam_user: "", steam_pass: "" },
+  { name: "Forza Horizon 5", appId: "1551360", category: "the-thao", tag: "ĐUA XE", hasVH: false, steamTags: ["Đua xe", "Thế giới mở"], desc: "Đua xe thế giới mở tại Mexico.", bio: "Hơn 500 mẫu xe thực tế.", dev: "Playground Games", mode: "Chơi Offline", steamPrice: 990000, coin: 40, steam_user: "", steam_pass: "" },
+  { name: "God of War Ragnarök", appId: "2322010", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Hành động"], desc: "Kratos và Atreus.", bio: "Hành trình Bắc Âu kịch tính.", dev: "Santa Monica Studio", mode: "Chơi Offline", steamPrice: 1499000, coin: 65, steam_user: "", steam_pass: "" },
+  { name: "Ghost of Tsushima", appId: "2215430", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Thế giới mở"], desc: "Samurai đảo Tsushima.", bio: "Bảo vệ đảo Tsushima trước quân xâm lược.", dev: "Sucker Punch", mode: "Chơi Offline", steamPrice: 1499000, coin: 60, steam_user: "", steam_pass: "" },
+  { name: "Resident Evil 4", appId: "2050650", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Sinh tồn"], desc: "Bản làm lại kinh dị sinh tồn.", bio: "Đặc vụ Leon S. Kennedy.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 40, steam_user: "", steam_pass: "" },
+  { name: "The Witcher 3: Wild Hunt", appId: "292030", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Phiêu lưu"], desc: "Săn quái vật cùng Geralt.", bio: "RPG cốt truyện sâu sắc.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 390000, coin: 25, steam_user: "", steam_pass: "" },
+  { name: "Hogwarts Legacy", appId: "990080", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phép thuật", "Phiêu lưu"], desc: "Phù thủy Hogwarts.", bio: "Học thần chú và khám phá lâu đài.", dev: "Avalanche Software", mode: "Chơi Offline", steamPrice: 1290000, coin: 45, steam_user: "", steam_pass: "" },
+  { name: "Baldur's Gate 3", appId: "1086940", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Chiến thuật", "Nhập vai"], desc: "Nhập vai chiến thuật D&D.", bio: "Mọi quyết định đều ảnh hưởng cốt truyện.", dev: "Larian Studios", mode: "Chơi Offline", steamPrice: 990000, coin: 55, steam_user: "", steam_pass: "" },
+  { name: "Sekiro: Shadows Die Twice", appId: "814380", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Khó"], desc: "Shinobi thời Chiến Quốc.", bio: "Phản đòn chuẩn xác từng nhịp kiếm.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 1290000, coin: 35, steam_user: "", steam_pass: "" },
+  { name: "Lies of P", appId: "1627720", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Soulslike", "U ám"], desc: "Soulslike thành phố Krat.", bio: "Ghép vũ khí độc đáo.", dev: "NEOWIZ", mode: "Chơi Offline", steamPrice: 1090000, coin: 40, steam_user: "", steam_pass: "" },
+  { name: "EA SPORTS FC 25", appId: "2669320", category: "the-thao", tag: "THỂ THAO", hasVH: false, steamTags: ["Bóng đá", "Offline"], desc: "Bóng đá Career & Kick-Off.", bio: "Cập nhật cầu thủ mới.", dev: "EA Sports", mode: "Chơi Offline", steamPrice: 1090000, coin: 50, steam_user: "", steam_pass: "" },
+  { name: "Palworld", appId: "1623730", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Sinh tồn", "Xây dựng"], desc: "Sinh tồn & bắt thú.", bio: "Xây căn cứ và thu phục Pal.", dev: "Pocketpair", mode: "Offline / Co-op", steamPrice: 365000, coin: 25, steam_user: "", steam_pass: "" },
+  { name: "Helldivers 2", appId: "553850", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Bắn súng", "Chiến thuật"], desc: "Bắn súng chiến thuật.", bio: "Chiến đấu quy mô lớn.", dev: "Arrowhead", mode: "Online / Co-op", steamPrice: 990000, coin: 45, steam_user: "", steam_pass: "" },
+  { name: "Lethal Company", appId: "1966720", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Kinh dị", "Hài hước"], desc: "Nhặt phế liệu co-op.", bio: "Vui nhộn khi chơi nhóm.", dev: "Zeekerss", mode: "Co-op", steamPrice: 142000, coin: 20, steam_user: "", steam_pass: "" },
+  // 30 game phổ biến thêm mới (TK/MK để trống tự điền)
+  { name: "God of War (2018)", appId: "1593500", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Phiêu lưu"], desc: "Khởi đầu hành trình Bắc Âu.", bio: "Kratos dạy con trai cách sinh tồn.", dev: "Santa Monica Studio", mode: "Chơi Offline", steamPrice: 1090000, coin: 35, steam_user: "", steam_pass: "" },
+  { name: "Marvel's Spider-Man Remastered", appId: "1817070", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Siêu anh hùng", "Thế giới mở"], desc: "Đu tơ khắp New York.", bio: "Peter Parker đối đầu các băng đảng lớn.", dev: "Insomniac Games", mode: "Chơi Offline", steamPrice: 1290000, coin: 45, steam_user: "", steam_pass: "" },
+  { name: "Marvel's Spider-Man: Miles Morales", appId: "1817190", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Siêu anh hùng", "Hành động"], desc: "Sức mạnh điện sinh học.", bio: "Bảo vệ khu Harlem mùa tuyết.", dev: "Insomniac Games", mode: "Chơi Offline", steamPrice: 990000, coin: 40, steam_user: "", steam_pass: "" },
+  { name: "The Last of Us Part I", appId: "1888930", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Sinh tồn", "Cốt truyện"], desc: "Hành trình Joel và Ellie.", bio: "Siêu phẩm sinh tồn hậu tận thế.", dev: "Naughty Dog", mode: "Chơi Offline", steamPrice: 1290000, coin: 55, steam_user: "", steam_pass: "" },
+  { name: "Resident Evil Village", appId: "1196590", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Góc nhìn thứ nhất"], desc: "Lâu đài Dimitrescu ám ảnh.", bio: "Ethan Winters tìm lại con gái.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 35, steam_user: "", steam_pass: "" },
+  { name: "Resident Evil 2", appId: "883710", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Zombie"], desc: "Remake Raccoon City kinh điển.", bio: "Sinh tồn giữa bầy xác sống.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 30, steam_user: "", steam_pass: "" },
+  { name: "Alan Wake 2", appId: "272600", category: "kinh-di", tag: "KINH DỊ", hasVH: false, steamTags: ["Trinh thám", "Kinh dị"], desc: "Kinh dị tâm lý hai tuyến nhân vật.", bio: "Giải mã vụ án siêu nhiên.", dev: "Remedy Entertainment", mode: "Chơi Offline", steamPrice: 1190000, coin: 50, steam_user: "", steam_pass: "" },
+  { name: "Silent Hill 2", appId: "2124490", category: "kinh-di", tag: "KINH DỊ", hasVH: false, steamTags: ["Kinh dị tâm lý", "Remake"], desc: "Bản làm lại huyền thoại.", bio: "James Sunderland trở lại thị trấn sương mù.", dev: "Bloober Team", mode: "Chơi Offline", steamPrice: 1390000, coin: 60, steam_user: "", steam_pass: "" },
+  { name: "Monster Hunter Wilds", appId: "2246340", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Săn quái", "Co-op"], desc: "Săn quái thế giới mở mới.", bio: "Hệ sinh thái biến đổi liên tục.", dev: "CAPCOM", mode: "Offline / Co-op", steamPrice: 1590000, coin: 70, steam_user: "", steam_pass: "" },
+  { name: "Monster Hunter: World", appId: "582010", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Săn quái", "Nhập vai"], desc: "Săn rồng và quái khổng lồ.", bio: "Hàng trăm giờ build trang bị.", dev: "CAPCOM", mode: "Offline / Co-op", steamPrice: 690000, coin: 25, steam_user: "", steam_pass: "" },
+  { name: "Dragon's Dogma 2", appId: "2054970", category: "nhap-vai", tag: "NHẬP VAI", hasVH: false, steamTags: ["Nhập vai", "Thế giới mở"], desc: "Phiêu lưu cùng hệ thống Pawn.", bio: "Chiến đấu hành động giàu chiều sâu.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 1490000, coin: 55, steam_user: "", steam_pass: "" },
+  { name: "Persona 3 Reload", appId: "2161700", category: "nhap-vai", tag: "NHẬP VAI", hasVH: false, steamTags: ["JRPG", "Học đường"], desc: "JRPG làm lại cực mượt.", bio: "Khám phá Tartarus về đêm.", dev: "ATLUS", mode: "Chơi Offline", steamPrice: 1490000, coin: 50, steam_user: "", steam_pass: "" },
+  { name: "Persona 5 Royal", appId: "1687950", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["JRPG", "Học đường"], desc: "Băng trộm Phantom Thieves.", bio: "Phong cách đồ họa và nhạc đỉnh cao.", dev: "ATLUS", mode: "Chơi Offline", steamPrice: 1290000, coin: 40, steam_user: "", steam_pass: "" },
+  { name: "Metaphor: ReFantazio", appId: "2679460", category: "nhap-vai", tag: "NHẬP VAI", hasVH: false, steamTags: ["JRPG", "Giả tưởng"], desc: "Fantasy RPG từ đội ngũ Persona.", bio: "Hành trình tranh ngôi vương.", dev: "ATLUS", mode: "Chơi Offline", steamPrice: 1590000, coin: 65, steam_user: "", steam_pass: "" },
+  { name: "Starfield", appId: "1716740", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Khoa học viễn tưởng", "RPG"], desc: "Khám phá hàng trăm hành tinh.", bio: "Tùy biến tàu vũ trụ và căn cứ.", dev: "Bethesda", mode: "Chơi Offline", steamPrice: 1490000, coin: 45, steam_user: "", steam_pass: "" },
+  { name: "Fallout 4", appId: "377160", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Hậu tận thế", "Xây dựng"], desc: "Sinh tồn vùng Commonwealth.", bio: "Kho mod khổng lồ dễ chơi lại.", dev: "Bethesda", mode: "Chơi Offline", steamPrice: 459000, coin: 20, steam_user: "", steam_pass: "" },
+  { name: "Skyrim Special Edition", appId: "489830", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Rồng", "Thế giới mở"], desc: "Huyền thoại Dovahkiin.", bio: "Nhập vai giả tưởng bất hủ.", dev: "Bethesda", mode: "Chơi Offline", steamPrice: 890000, coin: 25, steam_user: "", steam_pass: "" },
+  { name: "Hades II", appId: "1145350", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Roguelike", "Thần thoại"], desc: "Roguelike chặt chém cực cuốn.", bio: "Đối đầu Chronos thần thời gian.", dev: "Supergiant Games", mode: "Chơi Offline", steamPrice: 590000, coin: 30, steam_user: "", steam_pass: "" },
+  { name: "Hollow Knight", appId: "367520", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Metroidvania", "Indie"], desc: "Vương quốc côn trùng Hallownest.", bio: "Boss chất lượng và nhạc nền hay.", dev: "Team Cherry", mode: "Chơi Offline", steamPrice: 188000, coin: 15, steam_user: "", steam_pass: "" },
+  { name: "Armored Core VI", appId: "1888160", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Mecha", "Hành động"], desc: "Điều khiển robot chiến đấu tốc độ.", bio: "Lắp ráp giáp và hỏa lực tùy ý.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 1290000, coin: 45, steam_user: "", steam_pass: "" },
+  { name: "Days Gone", appId: "1259420", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Moto", "Zombie"], desc: "Chạy xe vượt bầy Freaker.", bio: "Thế giới mở đậm chất điện ảnh.", dev: "Bend Studio", mode: "Chơi Offline", steamPrice: 1090000, coin: 30, steam_user: "", steam_pass: "" },
+  { name: "Detroit: Become Human", appId: "1222140", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Cốt truyện", "Tương tác"], desc: "Phim tương tác đa kết cục.", bio: "Ba nhân vật android đứng trước lựa chọn.", dev: "Quantic Dream", mode: "Chơi Offline", steamPrice: 790000, coin: 25, steam_user: "", steam_pass: "" },
+  { name: "It Takes Two", appId: "1426210", category: "sinh-ton", tag: "CO-OP", hasVH: true, steamTags: ["Co-op", "Giải đố"], desc: "Phiêu lưu đôi cực vui.", bio: "Cơ chế đổi mới qua từng màn.", dev: "Hazelight", mode: "Co-op", steamPrice: 790000, coin: 25, steam_user: "", steam_pass: "" },
+  { name: "Assetto Corsa Competizione", appId: "805550", category: "the-thao", tag: "ĐUA XE", hasVH: false, steamTags: ["Đua xe", "Giả lập"], desc: "Đua GT3 mô phỏng chân thực.", bio: "Vật lý lái chi tiết cho fan tốc độ.", dev: "KUNOS Simulazioni", mode: "Chơi Offline", steamPrice: 690000, coin: 25, steam_user: "", steam_pass: "" },
+  { name: "F1 24", appId: "2488620", category: "the-thao", tag: "ĐUA XE", hasVH: false, steamTags: ["Công thức 1", "Đua xe"], desc: "Giải đua F1 chính thức.", bio: "Chế độ Career và đua đơn.", dev: "EA Sports", mode: "Chơi Offline", steamPrice: 1290000, coin: 45, steam_user: "", steam_pass: "" },
+  { name: "Subnautica", appId: "264710", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Đại dương", "Sinh tồn"], desc: "Khám phá đáy biển hành tinh lạ.", bio: "Đóng tàu ngầm và chế đồ.", dev: "Unknown Worlds", mode: "Chơi Offline", steamPrice: 459000, coin: 20, steam_user: "", steam_pass: "" },
+  { name: "Raft", appId: "648800", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Sinh tồn", "Co-op"], desc: "Xây bè trôi dạt giữa đại dương.", bio: "Chơi đơn hoặc rủ bạn bè.", dev: "Redbeet Interactive", mode: "Offline / Co-op", steamPrice: 260000, coin: 20, steam_user: "", steam_pass: "" },
+  { name: "Phasmophobia", appId: "739630", category: "kinh-di", tag: "KINH DỊ", hasVH: false, steamTags: ["Săn ma", "Co-op"], desc: "Điều tra hiện tượng tâm linh.", bio: "Dùng thiết bị thu thập bằng chứng.", dev: "Kinetic Games", mode: "Co-op", steamPrice: 260000, coin: 20, steam_user: "", steam_pass: "" },
+  { name: "Stardew Valley", appId: "413150", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Nông trại", "Thư giãn"], desc: "Làm nông trại chữa lành.", bio: "Trồng trọt, chăn nuôi và kết bạn.", dev: "ConcernedApe", mode: "Offline / Co-op", steamPrice: 188000, coin: 15, steam_user: "", steam_pass: "" },
+  { name: "Frostpunk 2", appId: "1601580", category: "sinh-ton", tag: "SINH TỒN", hasVH: false, steamTags: ["Chiến thuật", "Sinh tồn"], desc: "Lãnh đạo thành phố giữa băng giá.", bio: "Cân bằng tài nguyên và lòng dân.", dev: "11 bit studios", mode: "Chơi Offline", steamPrice: 890000, coin: 40, steam_user: "", steam_pass: "" }
 ];
 
 let sessionUser = null;
