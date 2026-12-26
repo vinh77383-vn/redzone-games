@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REDZONE GAMES | Kho Game OFF • Coin & Bill (Noel Edition)</title>
+<title>REDZONE GAMES | GTA VI (V.O.D.K) FREE • Kho Game OFF Noel</title>
 <style>
 :root {
   --bg: #09090d; --panel: #14141b; --panel2: #1c1c26; --red: #f04444; --red2: #bd202b;
@@ -56,31 +56,42 @@ nav { display: flex; gap: 20px; color: #d1d1d9; font-size: 14px; font-weight: 50
 .btn-sm { padding: 8px 12px; font-size: 12px; }
 
 .hero {
-  position: relative; padding: 48px 0 36px;
+  position: relative; padding: 44px 0 34px;
   background:
     radial-gradient(ellipse at 18% 12%, #16653444, transparent 42%),
     radial-gradient(ellipse at 82% 20%, #991b1b55, transparent 45%),
     linear-gradient(120deg, #121819, #09090d 65%);
 }
-.hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 32px; position: relative; z-index: 2; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 32px; position: relative; z-index: 2; }
 .eyebrow { color: #86efac; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
 h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; margin: 12px 0 14px; }
 .hero p { color: var(--muted); font-size: 15px; line-height: 1.65; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
-.info-card {
-  position: relative; background: var(--panel); border: 1px solid #2f4d3b; border-radius: 16px; padding: 22px;
-  box-shadow: 0 0 0 1px #f0444422 inset, 0 16px 36px #00000055;
+
+/* Spotlight GTA VI (V.O.D.K) đứng đầu trang */
+.spotlight-card {
+  position: relative;
+  background: linear-gradient(180deg, #1f2433 0%, var(--panel) 55%);
+  border: 1px solid #f59e0b88;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #fcd34d22 inset, 0 18px 42px #00000077;
 }
-.info-card::before {
-  content: "❄️ MÙA LỄ REDZONE"; position: absolute; top: -11px; right: 16px;
-  background: linear-gradient(135deg, #15803d, #b91c1c); color: #fff;
-  font-size: 10px; font-weight: 900; letter-spacing: .8px; padding: 3px 10px; border-radius: 999px;
+.spotlight-card::before {
+  content: "🔥 TOP 1 HOT • V.O.D.K FREE";
+  position: absolute; top: 12px; left: 12px; z-index: 4;
+  background: linear-gradient(135deg, #f59e0b, #dc2626);
+  color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .6px;
+  padding: 4px 10px; border-radius: 999px;
 }
-.info-card ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.85; }
-.perk-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; text-align: center; }
-.perk-stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; }
-.perk-stat b { display: block; color: #fcd34d; font-size: 15px; }
-.perk-stat span { font-size: 11px; color: var(--muted); }
+.spotlight-media { position: relative; aspect-ratio: 16 / 9; background: #14141b; cursor: pointer; }
+.spotlight-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spotlight-body { padding: 18px 20px 20px; }
+.spotlight-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.spotlight-title h2 { margin: 0; font-size: 22px; }
+.free-pill { background: #14532d; border: 1px solid #22c55e; color: #86efac; font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+.spotlight-highlights { margin: 12px 0 14px; padding-left: 18px; color: #d8d8e6; font-size: 13px; line-height: 1.75; }
+.spotlight-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 section { padding: 40px 0; position: relative; z-index: 2; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -98,6 +109,10 @@ section { padding: 40px 0; position: relative; z-index: 2; }
   border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
   box-shadow: 0 0 0 1px #bae6fd1a inset, 0 12px 26px #0000004d;
   transition: transform .2s ease, border-color .2s ease;
+}
+.game.featured-top {
+  border-color: #fcd34d;
+  box-shadow: 0 0 0 1px #fcd34d44 inset, 0 14px 32px #00000066;
 }
 .game::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; z-index: 5; pointer-events: none;
@@ -128,6 +143,7 @@ section { padding: 40px 0; position: relative; z-index: 2; }
 .game-body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
 .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tag { color: #ff9292; background: #421b22; padding: 4px 8px; border-radius: 5px; font-size: 10px; font-weight: 800; }
+.tag.hot { color: #fef08a; background: #713f12; border: 1px solid #eab30866; }
 .mode { color: var(--muted); font-size: 11px; }
 .game h3 { margin: 10px 0 6px; font-size: 17px; cursor: pointer; }
 .game p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.48; flex: 1; }
@@ -222,26 +238,35 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">❄️ GIÁNG SINH RỰC LỬA • TIẾT KIỆM ĐẾN 95% SO VỚI MUA LẺ</div>
-        <h1>MUA GAME BẰNG <span style="color:#fcd34d">COIN</span>.<br>NHẬN <span style="color:#f04444">ACC &amp; BILL</span> NGAY.</h1>
-        <p>Chơi trọn bộ bom tấn AAA offline giá cực mềm mùa Noel, có sẵn nhiều bản Việt hóa, lưu bill và tài khoản đồng bộ mọi thiết bị.</p>
+        <div class="eyebrow">🔥 ĐỨNG ĐẦU MÙA LỄ • GTA VI (V.O.D.K) ĐANG MỞ FREE</div>
+        <h1>GTA VI <span style="color:#fcd34d">V.O.D.K</span><br>NHẬN <span style="color:#22c55e">FREE</span> NGAY HÔM NAY.</h1>
+        <p>Tựa game được săn đón nhất toàn cầu đang đứng đầu bảng REDZONE GAMES. Bản <b>V.O.D.K</b> tối ưu trải nghiệm offline, lưu bill &amp; tài khoản đồng bộ trên tài khoản của bạn.</p>
         <div class="hero-actions">
+          <button class="btn btn-green" type="button" id="heroGta6Btn">⚡ Nhận GTA VI (V.O.D.K) FREE</button>
+          <button class="btn btn-outline" type="button" id="heroGta6DetailBtn">Xem chi tiết GTA VI</button>
           <a class="btn" href="#games">Xem kho game →</a>
-          <button class="btn btn-amber" type="button" id="heroTopupBtn">🪙 Nạp Coin</button>
-          <a class="btn btn-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">Facebook Shop</a>
         </div>
       </div>
-      <div class="info-card">
-        <h3>🎁 Quà Noel tại REDZONE</h3>
-        <ul>
-          <li><b>Giá mềm như bún:</b> Chơi game AAA chỉ từ vài chục Coin, có game FREE.</li>
-          <li><b>Sẵn sàng vào game:</b> Nhận ngay TK/MK &amp; Bill ngay sau khi thanh toán.</li>
-          <li><b>Bảo hành hỗ trợ:</b> Lỗi đăng nhập hoặc cần đổi acc nhắn thẳng Facebook Shop.</li>
-        </ul>
-        <div class="perk-stats">
-          <div class="perk-stat"><b>48+</b><span>Tựa game</span></div>
-          <div class="perk-stat"><b>24/7</b><span>Hỗ trợ bill</span></div>
-          <div class="perk-stat"><b>1 lần</b><span>Mua lưu vĩnh viễn</span></div>
+
+      <div class="spotlight-card">
+        <div class="spotlight-media" id="spotCoverWrap">
+          <img id="spotCover" src="" alt="Grand Theft Auto VI (V.O.D.K)">
+        </div>
+        <div class="spotlight-body">
+          <div class="spotlight-title">
+            <h2>Grand Theft Auto VI (V.O.D.K)</h2>
+            <span class="free-pill">FREE • 0 COIN</span>
+          </div>
+          <ul class="spotlight-highlights">
+            <li><b>Siêu phẩm #1:</b> Thế giới Vice City &amp; Leonida rực rỡ, cốt truyện hai nhân vật được kỳ vọng nhất lịch sử.</li>
+            <li><b>Bản V.O.D.K:</b> Đóng gói gọn nhẹ cho cộng đồng săn game OFF, kèm hướng dẫn &amp; hỗ trợ nhanh.</li>
+            <li><b>Miễn phí 100%:</b> Nhận 1 lần lưu bill vĩnh viễn trên tài khoản REDZONE.</li>
+          </ul>
+          <div class="spotlight-actions">
+            <button class="btn btn-green btn-sm" type="button" id="spotBuyBtn">Nhận FREE ngay</button>
+            <button class="btn btn-outline btn-sm" type="button" id="spotDetailBtn">Thông số &amp; giới thiệu</button>
+            <a class="btn btn-fb btn-sm" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">Facebook Shop</a>
+          </div>
         </div>
       </div>
     </div>
@@ -253,12 +278,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
         <div>
           <div class="eyebrow">GAME CATALOG</div>
           <h2>Kho game OFF giá mềm</h2>
-          <p>GTA V đang <strong>FREE</strong> • Mỗi game chỉ mua 1 lần trên mỗi tài khoản</p>
+          <p><strong>GTA VI (V.O.D.K)</strong> &amp; <strong>GTA V</strong> đang <strong>FREE</strong> • Mỗi game chỉ mua 1 lần trên mỗi tài khoản</p>
         </div>
-        <span class="count-pill" id="gameCount">48 game</span>
+        <span class="count-pill" id="gameCount">49 game</span>
       </div>
       <div class="tools">
-        <input id="search" type="search" placeholder="Tìm tên game (GTA, Wukong, Elden Ring...)">
+        <input id="search" type="search" placeholder="Tìm tên game (GTA VI, V.O.D.K, Wukong, Elden Ring...)">
         <select id="category">
           <option value="all">Tất cả thể loại</option>
           <option value="hanh-dong">Hành động / Phiêu lưu</option>
@@ -274,7 +299,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
           <option value="en">Tiếng Anh</option>
         </select>
         <select id="sortPrice">
-          <option value="default">Sắp xếp: Mặc định</option>
+          <option value="default">Sắp xếp: Mặc định (GTA VI #1)</option>
           <option value="asc">Coin thấp → cao</option>
           <option value="desc">Coin cao → thấp</option>
         </select>
@@ -430,7 +455,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
     </div>
     <div class="field">
       <label for="topupGameNote">Game dự định mua</label>
-      <input id="topupGameNote" type="text" placeholder="Ví dụ: Grand Theft Auto V">
+      <input id="topupGameNote" type="text" placeholder="Ví dụ: Black Myth: Wukong">
     </div>
     <div class="qr-wrap">
       <img id="qrImg" src="./qr-vpbank.png" alt="Mã QR VPBank PHAM HONG SON">
@@ -573,7 +598,25 @@ const BANK_INFO = {
 
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+const GTA6_VODK = {
+  name: "Grand Theft Auto VI (V.O.D.K)",
+  featured: true,
+  customCover: "https://media-rockstargames-com.akamaized.net/tina-modules/rockstargames/9a05988062a5086a2f62d5b2069f9f607d24d862.jpg",
+  appId: "271590",
+  category: "the-gioi-mo",
+  tag: "HOT #1 • V.O.D.K",
+  hasVH: true,
+  steamTags: ["V.O.D.K Edition", "Thế giới mở", "Bom tấn"],
+  desc: "Bản V.O.D.K đang đứng đầu bảng REDZONE: trải nghiệm Vice City & Leonida cực hot, mở FREE.",
+  bio: "Grand Theft Auto VI (V.O.D.K) được ưu tiên đứng đầu trang nhờ độ phủ sóng khủng. Bản đóng gói V.O.D.K dành cho người chơi muốn lưu bill & nhận hướng dẫn cài đặt/trải nghiệm miễn phí trên hệ thống REDZONE.",
+  dev: "Rockstar Games • V.O.D.K Repack",
+  mode: "Offline / V.O.D.K",
+  steamPrice: 1799000,
+  coin: 0
+};
+
 const games = [
+  GTA6_VODK,
   { name: "Grand Theft Auto V", appId: "271590", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phiêu lưu", "Thế giới mở"], desc: "Cốt truyện 3 nhân vật kinh điển.", bio: "Khám phá Los Santos với chế độ cốt truyện chơi offline.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 0 },
   { name: "Cyberpunk 2077", appId: "1091500", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Tương lai"], desc: "Nhập vai thế giới mở Night City.", bio: "Hóa thân thành lính đánh thuê V tại Night City.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 990000, coin: 45 },
   { name: "Red Dead Redemption 2", appId: "1174180", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Phiêu lưu", "Viễn Tây"], desc: "Phiêu lưu miền viễn Tây.", bio: "Đồng hành cùng băng đảng Van der Linde.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 1000000, coin: 40 },
@@ -636,7 +679,7 @@ let realtimeChannel = null;
 let pendingBuyGame = null;
 
 const moneyVND = n => Number(n || 0).toLocaleString("vi-VN") + "đ";
-const coverUrl = appId => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
+const coverUrl = g => g.customCover || `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg`;
 const isAdmin = () => profile?.role === "admin";
 const openModal = id => document.getElementById(id).classList.add("open");
 const closeModal = id => document.getElementById(id).classList.remove("open");
@@ -657,6 +700,33 @@ function toast(msg) {
 function ownedBill(gameName) {
   if (!sessionUser) return null;
   return bills.find(b => b.user_id === sessionUser.id && b.game_name === gameName) || null;
+}
+
+function syncSpotlight() {
+  const spotImg = document.getElementById("spotCover");
+  spotImg.onerror = () => {
+    spotImg.onerror = null;
+    spotImg.src = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${GTA6_VODK.appId}/header.jpg`;
+  };
+  spotImg.src = coverUrl(GTA6_VODK);
+
+  const owned = ownedBill(GTA6_VODK.name);
+  const buyBtn = document.getElementById("spotBuyBtn");
+  const heroBtn = document.getElementById("heroGta6Btn");
+  if (owned) {
+    buyBtn.textContent = "✓ Xem Bill GTA VI";
+    buyBtn.onclick = () => showBillByCode(owned.code);
+    heroBtn.textContent = "✓ Đã nhận GTA VI (V.O.D.K)";
+    heroBtn.onclick = () => showBillByCode(owned.code);
+  } else {
+    buyBtn.textContent = "Nhận FREE ngay";
+    buyBtn.onclick = () => openConfirmBuy(GTA6_VODK.name);
+    heroBtn.textContent = "⚡ Nhận GTA VI (V.O.D.K) FREE";
+    heroBtn.onclick = () => openConfirmBuy(GTA6_VODK.name);
+  }
+  document.getElementById("spotDetailBtn").onclick = () => showGameDetail(GTA6_VODK.name);
+  document.getElementById("heroGta6DetailBtn").onclick = () => showGameDetail(GTA6_VODK.name);
+  document.getElementById("spotCoverWrap").onclick = () => showGameDetail(GTA6_VODK.name);
 }
 
 function renderHeaderAndRole() {
@@ -681,7 +751,7 @@ function renderHeaderAndRole() {
 async function refreshCloudData() {
   if (!sessionUser) {
     profile = null; topups = []; bills = [];
-    renderHeaderAndRole(); renderTopups(); renderBills(); renderGames();
+    renderHeaderAndRole(); renderTopups(); renderBills(); renderGames(); syncSpotlight();
     return;
   }
   const [{ data: p }, { data: t }, { data: b }] = await Promise.all([
@@ -692,7 +762,7 @@ async function refreshCloudData() {
   profile = p || null;
   topups = t || [];
   bills = b || [];
-  renderHeaderAndRole(); renderTopups(); renderBills(); renderGames();
+  renderHeaderAndRole(); renderTopups(); renderBills(); renderGames(); syncSpotlight();
 }
 
 function subscribeRealtime() {
@@ -786,7 +856,6 @@ function openTopupModal(prefillGame = "") {
 }
 
 document.getElementById("openTopupBtn").onclick = () => openTopupModal();
-document.getElementById("heroTopupBtn").onclick = () => openTopupModal();
 document.getElementById("topupAmount").onchange = updateTopupInfo;
 document.getElementById("topupGameNote").oninput = updateTopupInfo;
 
@@ -813,7 +882,7 @@ document.getElementById("createTopupReqBtn").onclick = async () => {
   refreshCloudData();
 };
 
-// Games render & filter
+// Games render & filter (GTA VI V.O.D.K luôn ưu tiên đứng đầu khi sắp xếp mặc định)
 function filteredGames() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   const cat = document.getElementById("category").value;
@@ -821,13 +890,17 @@ function filteredGames() {
   const sort = document.getElementById("sortPrice").value;
 
   let list = games.filter(g => {
-    const matchQ = !q || g.name.toLowerCase().includes(q) || g.tag.toLowerCase().includes(q);
+    const matchQ = !q || g.name.toLowerCase().includes(q) || g.tag.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q);
     const matchCat = cat === "all" || g.category === cat;
     const matchVh = vh === "all" || (vh === "vi" ? g.hasVH : !g.hasVH);
     return matchQ && matchCat && matchVh;
   });
-  if (sort === "asc") list = [...list].sort((a, b) => a.coin - b.coin);
-  if (sort === "desc") list = [...list].sort((a, b) => b.coin - a.coin);
+
+  if (sort === "asc") {
+    list = [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.coin - b.coin);
+  } else if (sort === "desc") {
+    list = [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.coin - a.coin);
+  }
   return list;
 }
 
@@ -840,9 +913,9 @@ function renderGames() {
     const isFree = g.coin === 0;
     const discountPct = isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`;
     return `
-      <article class="game">
+      <article class="game ${g.featured ? "featured-top" : ""}">
         <div class="cover-wrap" data-detail="${g.name}">
-          <img src="${coverUrl(g.appId)}" alt="${g.name}" loading="lazy">
+          <img src="${coverUrl(g)}" alt="${g.name}" loading="lazy" onerror="this.onerror=null;this.src='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg';">
           <div class="media-badges">
             <span class="badge ${isFree ? "free" : ""}">${discountPct}</span>
             ${g.hasVH ? `<span class="vh-badge">VIỆT HÓA</span>` : ""}
@@ -850,7 +923,7 @@ function renderGames() {
         </div>
         <div class="game-body">
           <div class="meta-row">
-            <span class="tag">${g.tag}</span>
+            <span class="tag ${g.featured ? "hot" : ""}">${g.tag}</span>
             <span class="mode">${g.mode}</span>
           </div>
           <h3 data-detail="${g.name}">${g.name}</h3>
@@ -896,15 +969,20 @@ function showGameDetail(name) {
   const owned = ownedBill(g.name);
   const isFree = g.coin === 0;
   const discountPct = isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`;
-  document.getElementById("detailImg").src = coverUrl(g.appId);
-  document.getElementById("detailBadges").innerHTML = `<span class="tag">${g.tag}</span> <span class="badge ${isFree ? "free" : ""}">${discountPct}</span> ${g.hasVH ? `<span class="vh-badge">VIỆT HÓA</span>` : ""}`;
+  const img = document.getElementById("detailImg");
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg`;
+  };
+  img.src = coverUrl(g);
+  document.getElementById("detailBadges").innerHTML = `<span class="tag ${g.featured ? "hot" : ""}">${g.tag}</span> <span class="badge ${isFree ? "free" : ""}">${discountPct}</span> ${g.hasVH ? `<span class="vh-badge">VIỆT HÓA</span>` : ""}`;
   document.getElementById("detailTitle").textContent = g.name;
   document.getElementById("detailBio").textContent = g.bio;
   document.getElementById("detailSpecs").innerHTML = `
     <div class="row"><span>Nhà phát triển:</span><strong>${g.dev}</strong></div>
     <div class="row"><span>Chế độ:</span><strong>${g.mode}</strong></div>
-    <div class="row"><span>Giá Steam tham khảo:</span><span>${moneyVND(g.steamPrice)}</span></div>
-    <div class="row"><span>Giá Shop:</span><strong style="color:#fcd34d;">${isFree ? "FREE" : `${g.coin} Coin`}</strong></div>
+    <div class="row"><span>Giá tham khảo:</span><span>${moneyVND(g.steamPrice)}</span></div>
+    <div class="row"><span>Giá Shop:</span><strong style="color:#22c55e;">${isFree ? "FREE (0 Coin)" : `${g.coin} Coin`}</strong></div>
   `;
   const buyBtn = document.getElementById("detailBuyBtn");
   if (owned) {
@@ -921,18 +999,18 @@ function openConfirmBuy(name) {
   const g = games.find(x => x.name === name);
   if (!g) return;
   if (!sessionUser) {
-    toast("Vui lòng đăng nhập trước khi mua game.");
+    toast("Vui lòng đăng nhập trước khi nhận/mua game.");
     return openModal("authModal");
   }
   pendingBuyGame = g;
   const currentCoin = profile?.coin ?? 0;
   const enough = currentCoin >= g.coin;
-  document.getElementById("confirmBuyTitle").textContent = `Xác nhận mua ${g.name}`;
-  document.getElementById("confirmBuySub").textContent = "Tài khoản Steam OFF sẽ được cấp ngay sau khi hoàn tất.";
+  document.getElementById("confirmBuyTitle").textContent = g.coin === 0 ? `Nhận FREE ${g.name}` : `Xác nhận mua ${g.name}`;
+  document.getElementById("confirmBuySub").textContent = "Bill & thông tin truy cập sẽ được lưu vào tài khoản của bạn.";
   document.getElementById("confirmBuyBody").innerHTML = `
     <div class="row"><span>Game:</span><strong>${g.name}</strong></div>
     <div class="row"><span>Số Coin hiện có:</span><strong>${currentCoin} Coin</strong></div>
-    <div class="row total"><span>Giá thanh toán:</span><span>${g.coin === 0 ? "FREE" : `${g.coin} Coin`}</span></div>
+    <div class="row total"><span>Thanh toán:</span><span>${g.coin === 0 ? "FREE" : `${g.coin} Coin`}</span></div>
   `;
   const actions = document.getElementById("confirmBuyActions");
   actions.innerHTML = `<button class="btn btn-outline btn-sm" type="button" data-close="confirmBuyModal">Hủy</button>`;
@@ -947,7 +1025,7 @@ function openConfirmBuy(name) {
   } else {
     const okBtn = document.createElement("button");
     okBtn.className = "btn btn-green btn-sm";
-    okBtn.textContent = "Xác nhận mua";
+    okBtn.textContent = g.coin === 0 ? "Nhận FREE ngay" : "Xác nhận mua";
     okBtn.onclick = executeBuy;
     actions.appendChild(okBtn);
   }
@@ -961,9 +1039,9 @@ async function executeBuy() {
     p_game_name: pendingBuyGame.name,
     p_bill_code: billCode
   });
-  if (error) return toast("Mua thất bại: " + error.message);
+  if (error) return toast("Thao tác thất bại: " + error.message);
   closeModal("confirmBuyModal");
-  toast("Mua thành công! Bill: " + billCode);
+  toast("Thành công! Bill: " + billCode);
   await refreshCloudData();
   const row = Array.isArray(data) ? data[0] : data;
   if (row) showBillObject({
@@ -1042,8 +1120,8 @@ function showBillObject(b) {
     <div class="row"><span>Thanh toán:</span><strong>${b.coin === 0 ? "FREE" : `${b.coin} Coin`}</strong></div>
     <div class="row"><span>Thời gian:</span><span>${fmtDate(b.created_at)}</span></div>
     <div class="acc-box">
-      <div><strong>Tài khoản Steam OFF:</strong> <code>${b.steam_user || "-"}</code></div>
-      <div><strong>Mật khẩu Steam OFF:</strong> <code>${b.steam_pass || "-"}</code></div>
+      <div><strong>Tài khoản / Thông tin truy cập:</strong> <code>${b.steam_user || "-"}</code></div>
+      <div><strong>Mật khẩu / Ghi chú:</strong> <code>${b.steam_pass || "-"}</code></div>
     </div>
   `;
   openModal("billModal");
@@ -1051,7 +1129,7 @@ function showBillObject(b) {
 
 document.getElementById("copyAccBtn").onclick = async () => {
   await navigator.clipboard?.writeText(lastAccText);
-  toast("Đã copy TK / MK Steam.");
+  toast("Đã copy TK / MK.");
 };
 document.getElementById("copyBillBtn").onclick = async () => {
   await navigator.clipboard?.writeText(lastBillText);
@@ -1088,6 +1166,8 @@ document.getElementById("adminSearchInput").addEventListener("input", () => {
 });
 
 // Init session
+syncSpotlight();
+renderGames();
 const { data: { session } } = await sb.auth.getSession();
 sessionUser = session?.user || null;
 await refreshCloudData();
