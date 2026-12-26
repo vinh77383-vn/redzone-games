@@ -11,7 +11,7 @@
       --panel-2: #131f33;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --line: rgba(148, 163, 184, 0.2);
+      --line: rgba(148, 163, 184, 0.22);
       --green: #16a34a;
       --green-2: #22c55e;
       --amber: #f59e0b;
@@ -42,20 +42,44 @@
     }
     #snowSceneCanvas.off { opacity: 0; }
 
-    header, main, section, footer, .float-controls, .floating-fb, .modal-bg, .toast {
-      position: relative;
-      z-index: 1;
+    /* 1. Dải đèn màu nằm trên cùng nhất */
+    .holiday-lights {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 28px;
+      padding: 0 10px;
+      background: rgba(4, 8, 16, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .holiday-lights span {
+      width: 9px;
+      height: 12px;
+      border-radius: 999px;
+      animation: bulbGlow 1.35s ease-in-out infinite alternate;
+    }
+    .holiday-lights span:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 8px #ef4444, 0 0 18px #ef4444; }
+    .holiday-lights span:nth-child(4n+2) { background: #22c55e; box-shadow: 0 0 8px #22c55e, 0 0 18px #22c55e; animation-delay: .3s; }
+    .holiday-lights span:nth-child(4n+3) { background: #facc15; box-shadow: 0 0 8px #facc15, 0 0 18px #facc15; animation-delay: .6s; }
+    .holiday-lights span:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 8px #38bdf8, 0 0 18px #38bdf8; animation-delay: .9s; }
+    @keyframes bulbGlow {
+      from { opacity: .45; transform: scale(.86); }
+      to { opacity: 1; transform: scale(1.2); }
     }
 
     .wrap { width: min(1180px, 92vw); margin: 0 auto; }
 
-    /* Header */
+    /* Header nằm ngay dưới dải đèn */
     header {
       position: sticky;
-      top: 0;
-      z-index: 20;
+      top: 28px;
+      z-index: 40;
       backdrop-filter: blur(12px);
-      background: rgba(7, 12, 20, 0.78);
+      background: rgba(7, 12, 20, 0.92);
       border-bottom: 1px solid var(--line);
     }
     .nav-wrap {
@@ -63,17 +87,37 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 0;
+      padding: 11px 0;
       flex-wrap: wrap;
     }
+
+    /* 2. Chữ REDZONE GAMES đổi màu + phát sáng */
+    header a.brand,
     .brand {
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #fff;
+      font-weight: 900;
+      letter-spacing: 0.6px;
       text-decoration: none;
-      font-size: 18px;
+      font-size: 19px;
+      background: linear-gradient(90deg, #ff4d4d, #fde047, #22c55e, #38bdf8, #e879f9, #ff4d4d);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.7)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.6));
+      animation: brandShift 3s linear infinite;
     }
-    nav { display: flex; gap: 14px; flex-wrap: wrap; }
+    @keyframes brandShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 260% center; }
+    }
+
+    main, section, footer, .float-controls, .floating-fb, .modal-bg, .toast {
+      position: relative;
+      z-index: 1;
+    }
+
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
     nav a {
       color: var(--muted);
       text-decoration: none;
@@ -81,12 +125,12 @@
       padding: 6px 10px;
       border-radius: 8px;
     }
-    nav a.nav-active, nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    nav a.nav-active, nav a:hover { color: #fff; background: rgba(255,255,255,0.1); }
     .user-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .coin-pill {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde047;
       padding: 6px 11px;
       border-radius: 999px;
       font-size: 13px;
@@ -94,16 +138,16 @@
     }
     .admin-badge {
       display: none;
-      background: rgba(239, 68, 68, 0.2);
-      border: 1px solid rgba(248, 113, 113, 0.5);
-      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.24);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fecaca;
       padding: 5px 9px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
     }
 
-    /* Nút + hiệu ứng bông tuyết trang trí cho TẤT CẢ các nút */
+    /* Nút + bông tuyết */
     .btn, .page-btn, .float-pill, .floating-fb, .tab-btn, .dtab-btn {
       position: relative;
       overflow: hidden;
@@ -122,7 +166,6 @@
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
-
     .btn::before, .page-btn::before, .float-pill::before, .floating-fb::before, .tab-btn::before, .dtab-btn::before {
       content: "❄";
       position: absolute;
@@ -134,31 +177,11 @@
       pointer-events: none;
       animation: btnSnowDrift 3.6s linear infinite;
     }
-
-    .btn::after, .page-btn::after, .float-pill::after, .floating-fb::after {
-      content: "✦";
-      position: absolute;
-      bottom: -8px;
-      left: 10px;
-      font-size: 9px;
-      color: rgba(254, 240, 138, 0.72);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
     .btn:hover, .page-btn:hover, .float-pill:hover, .floating-fb:hover, .tab-btn:hover, .dtab-btn:hover {
       transform: translateY(-1.5px);
       border-color: rgba(186, 230, 253, 0.65);
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18), 0 0 12px rgba(224, 242, 254, 0.14);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18);
     }
-    .btn:hover::after, .page-btn:hover::after, .float-pill:hover::after, .floating-fb:hover::after {
-      opacity: 1;
-    }
-    .btn:active, .page-btn:active, .float-pill:active, .floating-fb:active {
-      transform: translateY(0) scale(0.98);
-    }
-
     @keyframes btnSnowDrift {
       0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
       20% { opacity: 0.9; }
@@ -170,22 +193,50 @@
     .btn-amber { background: linear-gradient(135deg, #d97706, var(--amber)); border-color: transparent; color: #1a1102; font-weight: 800; }
     .btn-fb { background: linear-gradient(135deg, #1d4ed8, #3b82f6); border-color: transparent; color: #fff; }
     .btn-google { background: #fff; color: #0f172a; border-color: transparent; }
-    .btn-outline { background: rgba(15, 23, 42, 0.65); }
+    .btn-outline { background: rgba(15, 23, 42, 0.72); }
     .btn-sm { padding: 7px 11px; font-size: 12px; }
     .btn-lg { width: 100%; padding: 12px 16px; font-size: 15px; }
 
-    /* Views */
     .page-view { display: none; padding: 28px 0 64px; }
     .page-view.active { display: block; }
     .page-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
     .breadcrumb { color: var(--muted); font-size: 13px; }
-    .count-pill { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .count-pill { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #e0f2fe; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 
-    /* Game detail layout */
+    /* 3. Badge FREE & VIỆT HÓA đậm, rõ nét, không bị nhạt */
+    .tag, .badge, .vh-badge, .steam-tag, .owned-pill, .free-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.35px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.95);
+    }
+    .tag { background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.25); }
+    .tag.hot { background: #991b1b; color: #ffffff; border: 1px solid #fca5a5; }
+    .badge { background: #1e293b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.25); }
+    .badge.free, .free-pill {
+      background: #15803d;
+      color: #ffffff;
+      border: 1px solid #86efac;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.55);
+    }
+    .vh-badge {
+      background: #0369a1;
+      color: #ffffff;
+      border: 1px solid #7dd3fc;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+    }
+    .owned-pill { background: #166534; color: #dcfce7; border: 1px solid #4ade80; }
+    .steam-tag { background: rgba(15, 23, 42, 0.9); color: #e2e8f0; border: 1px solid var(--line); }
+
+    /* Chi tiết game */
     .game-page-grid { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; margin-bottom: 24px; }
     @media (max-width: 900px) { .game-page-grid { grid-template-columns: 1fr; } }
     .game-media-card, .edition-panel, .detail-tabs-card, .specs-card, .spotlight-card, .contact-box, .bill-table-wrap, .modal, .admin-panel {
-      background: rgba(14, 22, 36, 0.84);
+      background: rgba(14, 22, 36, 0.9);
       backdrop-filter: blur(10px);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -194,18 +245,11 @@
     .game-cover-box img { width: 100%; border-radius: 10px; display: block; aspect-ratio: 16/9; object-fit: cover; }
     .price-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
     @media (max-width: 640px) { .price-strip { grid-template-columns: repeat(2, 1fr); } }
-    .price-box { background: rgba(2, 6, 23, 0.65); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .price-box { background: rgba(2, 6, 23, 0.72); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
     .price-box .lbl { font-size: 11px; color: var(--muted); }
     .price-box .val { font-size: 15px; font-weight: 800; margin-top: 3px; }
     .price-box .val.free { color: #4ade80; }
     .game-badges-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 6px; }
-    .tag, .badge, .vh-badge, .steam-tag, .owned-pill, .free-pill {
-      display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
-      background: rgba(148, 163, 184, 0.16); color: #e2e8f0;
-    }
-    .tag.hot { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
-    .badge.free, .free-pill { background: rgba(34, 197, 94, 0.22); color: #86efac; }
-    .vh-badge { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
     .game-stats-strip { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
     .stat-chip { font-size: 12px; color: var(--muted); background: rgba(255,255,255,0.04); padding: 5px 10px; border-radius: 8px; }
     .game-page-bio { color: #cbd5e1; line-height: 1.55; }
@@ -216,7 +260,7 @@
     .edition-list { display: flex; flex-direction: column; gap: 10px; }
     .edition-card {
       position: relative; overflow: hidden; text-align: left; width: 100%;
-      background: rgba(2, 6, 23, 0.65); border: 1px solid var(--line); border-radius: 12px; padding: 12px; color: var(--text); cursor: pointer;
+      background: rgba(2, 6, 23, 0.72); border: 1px solid var(--line); border-radius: 12px; padding: 12px; color: var(--text); cursor: pointer;
     }
     .edition-card.selected { border-color: #22c55e; box-shadow: 0 0 0 1px #22c55e inset; }
     .edition-top, .edition-price-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -250,7 +294,7 @@
     .faq-a { margin: 0; color: var(--muted); font-size: 13px; }
 
     /* Hero & Catalog */
-    .hero { padding: 44px 0 28px; }
+    .hero { padding: 36px 0 22px; }
     .hero-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 24px; align-items: center; }
     @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
     .hero h1 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.12; margin: 10px 0 14px; }
@@ -259,7 +303,7 @@
     .spotlight-card { overflow: hidden; }
     .spotlight-media img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; cursor: pointer; }
     .spotlight-body { padding: 16px; }
-    .spotlight-title { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .spotlight-title { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
     .spotlight-title h2 { margin: 0; font-size: 18px; }
     .spotlight-highlights { padding-left: 18px; color: #cbd5e1; font-size: 13px; }
     .spotlight-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
@@ -270,22 +314,55 @@
     .tools { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
     @media (max-width: 820px) { .tools { grid-template-columns: 1fr 1fr; } }
     input, select {
-      width: 100%; background: rgba(2, 6, 23, 0.78); color: var(--text);
+      width: 100%; background: rgba(2, 6, 23, 0.85); color: var(--text);
       border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px;
     }
+
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-    .game { position: relative; background: rgba(14, 22, 36, 0.85); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-    .game.featured-top { border-color: rgba(250, 204, 21, 0.55); }
+    .game {
+      position: relative;
+      background: rgba(14, 22, 36, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .game.featured-top { border-color: rgba(250, 204, 21, 0.75); }
     .cover-wrap { position: relative; cursor: pointer; }
     .cover-wrap img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
-    .media-badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 6px; }
-    .game-body { padding: 13px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .cover-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.55) 0%, rgba(2, 6, 23, 0.08) 55%, rgba(2, 6, 23, 0.65) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .media-badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 6px; z-index: 6; flex-wrap: wrap; }
+    .game-body { padding: 13px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
     .game-body h3 { margin: 0; font-size: 15px; cursor: pointer; }
     .game-body p { margin: 0; font-size: 12px; color: var(--muted); }
-    .price-row { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    /* Hộp Giá Game Offline ngay ngoài kho game */
+    .off-price-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(2, 6, 23, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      font-size: 12px;
+    }
+    .off-price-label { color: #cbd5e1; font-weight: 700; }
+    .off-price-value { font-weight: 900; color: #fbbf24; text-align: right; }
+    .off-price-value.free { color: #4ade80; }
+
+    .price-row { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .sales-stat { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .owned-pill { background: rgba(34, 197, 94, 0.2); color: #86efac; }
 
     .pagination { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
     .page-btn.active { background: #0284c7; border-color: #38bdf8; }
@@ -303,28 +380,25 @@
     .admin-panel.show { display: block; }
     .admin-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-    /* Floating controls */
-    .float-controls { position: fixed; left: 14px; bottom: 14px; z-index: 30; display: flex; flex-direction: column; gap: 8px; }
-    .floating-fb { position: fixed; right: 14px; bottom: 14px; z-index: 30; background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff; border: none; }
+    .float-controls { position: fixed; left: 14px; bottom: 14px; z-index: 45; display: flex; flex-direction: column; gap: 8px; }
+    .floating-fb { position: fixed; right: 14px; bottom: 14px; z-index: 45; background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff; border: none; }
     .music-on { border-color: #4ade80; color: #86efac; }
-    .toast { position: fixed; top: 72px; right: 16px; z-index: 60; background: #0f172a; border: 1px solid #38bdf8; color: #e0f2fe; padding: 10px 14px; border-radius: 10px; opacity: 0; transform: translateY(-8px); transition: 0.2s; pointer-events: none; }
+    .toast { position: fixed; top: 88px; right: 16px; z-index: 60; background: #0f172a; border: 1px solid #38bdf8; color: #e0f2fe; padding: 10px 14px; border-radius: 10px; opacity: 0; transform: translateY(-8px); transition: 0.2s; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Modals */
-    .modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(2, 6, 23, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg { position: fixed; inset: 0; z-index: 70; background: rgba(2, 6, 23, 0.78); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
     .modal { width: min(500px, 95vw); padding: 20px; max-height: 90vh; overflow-y: auto; }
     .modal h3 { margin: 0 0 10px; }
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .bill-receipt { background: rgba(2, 6, 23, 0.65); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 10px 0; }
+    .bill-receipt { background: rgba(2, 6, 23, 0.72); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 10px 0; }
     .bill-receipt .row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 13px; }
     .bill-receipt .row.total { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; font-weight: 800; color: #4ade80; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 12px; }
     .qr-wrap { text-align: center; margin: 10px 0; }
     .qr-wrap img { width: 170px; height: 170px; object-fit: contain; border-radius: 10px; background: #fff; padding: 6px; }
     .qr-caption { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .acc-box { margin-top: 10px; padding: 10px; border-radius: 8px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); font-size: 12px; }
 
     footer { border-top: 1px solid var(--line); padding: 18px 0; margin-top: 32px; color: var(--muted); font-size: 13px; }
     .foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -333,6 +407,13 @@
 <body>
 <canvas id="snowSceneCanvas"></canvas>
 <audio id="xmasAudio" src="./xmas.mp3.m4a" preload="none" loop></audio>
+
+<div class="holiday-lights" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
 
 <header>
   <div class="wrap nav-wrap">
@@ -352,14 +433,12 @@
   </div>
 </header>
 
-<!-- TRANG RIÊNG: CHI TIẾT GAME -->
 <section id="gamePage" class="page-view" aria-live="polite">
   <div class="wrap">
     <div class="page-top">
       <button class="btn btn-outline" type="button" id="backToStoreBtn">← Quay lại kho game</button>
       <span class="breadcrumb" id="gamePageBreadcrumb">Kho game</span>
     </div>
-
     <div class="game-page-grid">
       <div class="game-media-card">
         <div class="game-cover-box"><img id="gpCover" src="" alt="Game cover"></div>
@@ -394,12 +473,12 @@
         <button type="button" class="dtab-btn" data-dtab="guide">HƯỚNG DẪN</button>
         <button type="button" class="dtab-btn" data-dtab="reviews">ĐÁNH GIÁ KHÁCH HÀNG</button>
       </div>
-      <div id="dtab-desc" class="dtab-pane active review-prose"></div>
+      <div id="dtab-desc" class="dtab-pane active"></div>
       <div id="dtab-guide" class="dtab-pane">
         <div class="guide-hero">
           <div class="eyebrow">HƯỚNG DẪN CHƠI GAME</div>
           <h3 style="margin:6px 0;font-size:26px;">STEAM <span style="color:#38bdf8;">OFFLINE</span></h3>
-          <p style="margin:0;color:#cbd5e1;font-size:14px;" id="guideSubtitle">Chỉ với 4 bước đơn giản để bắt đầu trải nghiệm.</p>
+          <p style="margin:0;color:#cbd5e1;font-size:14px;" id="guideSubtitle">Chỉ với 4 bước đơn giản.</p>
         </div>
         <div class="guide-steps" id="guideSteps"></div>
         <div class="guide-extras" id="guideExtras"></div>
@@ -410,18 +489,15 @@
     <div class="specs-card">
       <div class="eyebrow">SYSTEM REQUIREMENTS</div>
       <h2>Cấu Hình Đề Nghị</h2>
-      <p class="sub" id="gpSpecNote">Thông số cấu hình tương ứng cho từng tựa game.</p>
-      <div class="spec-table-wrap">
-        <table class="spec-table">
-          <thead><tr><th>Thông số</th><th>Tối thiểu</th><th>Đề nghị</th></tr></thead>
-          <tbody id="gpSpecTbody"></tbody>
-        </table>
-      </div>
+      <p id="gpSpecNote" style="color:var(--muted);font-size:13px;">Thông số cấu hình tương ứng.</p>
+      <table>
+        <thead><tr><th>Thông số</th><th>Tối thiểu</th><th>Đề nghị</th></tr></thead>
+        <tbody id="gpSpecTbody"></tbody>
+      </table>
     </div>
   </div>
 </section>
 
-<!-- TRANG RIÊNG: LỊCH SỬ NẠP COIN -->
 <section id="topupPage" class="page-view" aria-live="polite">
   <div class="wrap">
     <div class="page-top">
@@ -463,7 +539,6 @@
   </div>
 </section>
 
-<!-- TRANG RIÊNG: GAME ĐÃ MUA -->
 <section id="billsPage" class="page-view" aria-live="polite">
   <div class="wrap">
     <div class="page-top">
@@ -490,14 +565,13 @@
   </div>
 </section>
 
-<!-- TRANG CHÍNH: KHO GAME -->
 <main id="storeMain">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow">🎅 ĐỨNG ĐẦU MÙA LỄ • GTA VI (V.O.D.K) ĐANG MỞ FREE</div>
         <h1>GTA VI <span style="color:#fcd34d">V.O.D.K</span><br>NHẬN <span style="color:#22c55e">FREE</span> NGAY HÔM NAY.</h1>
-        <p>100 tựa game Steam Offline • Nền núi tuyết mờ đổi theo ngày/đêm, Ông già Noel cưỡi tuần lộc bay ngang dãy núi và mọi nút đều có bông tuyết.</p>
+        <p>Kho game Steam Offline • Đèn màu trên đỉnh, chữ REDZONE GAMES đổi màu sáng rõ, badge FREE / VIỆT HÓA đậm nét và Giá OFF hiển thị ngay ngoài kho.</p>
         <div class="hero-actions">
           <button class="btn btn-green" type="button" id="heroGta6DetailBtn">⚡ Vào trang GTA VI (V.O.D.K)</button>
           <a class="btn btn-outline" href="#games">Xem kho game →</a>
@@ -506,7 +580,7 @@
 
       <div class="spotlight-card">
         <div class="spotlight-media" id="spotCoverWrap">
-          <img id="spotCover" src="" alt="Grand Theft Auto VI (V.O.D.K)">
+          <img id="spotCover" src="./gta6-cover.jpg.jfif" alt="Grand Theft Auto VI (V.O.D.K)">
         </div>
         <div class="spotlight-body">
           <div class="spotlight-title">
@@ -516,7 +590,7 @@
           <ul class="spotlight-highlights">
             <li><b>Siêu phẩm #1:</b> Vice City &amp; Leonida, mở FREE.</li>
             <li><b>3 gói linh hoạt:</b> Game thường, TK có bảo hành, TK Online rẻ hơn Steam ≥10%.</li>
-            <li><b>Phân trang 10 game/trang:</b> 100 game chia đều 10 trang.</li>
+            <li><b>Phân trang 10 game/trang:</b> Dễ tìm kiếm &amp; lọc ngôn ngữ.</li>
           </ul>
           <div class="spotlight-actions">
             <button class="btn btn-green btn-sm" type="button" id="spotDetailBtn">Chi tiết &amp; chọn gói</button>
@@ -533,12 +607,12 @@
         <div>
           <div class="eyebrow">GAME CATALOG</div>
           <h2>Kho game OFF giá mềm</h2>
-          <p>Nhấn <strong>Chi tiết</strong> để xem giá Steam Offline đầu trang, mô tả riêng, hướng dẫn và chọn gói</p>
+          <p>Xem ngay <strong>Giá OFF</strong> ngoài kho hoặc nhấn <strong>Chi tiết</strong> để chọn gói</p>
         </div>
-        <span class="count-pill" id="gameCount">100 game</span>
+        <span class="count-pill" id="gameCount">0 game</span>
       </div>
       <div class="tools">
-        <input id="search" type="search" placeholder="Tìm tên game (SILENT HILL, GTA VI, Wukong, Metro...)">
+        <input id="search" type="search" placeholder="Tìm tên game (SILENT HILL, GTA VI, Wukong...)">
         <select id="category">
           <option value="all">Tất cả thể loại</option>
           <option value="hanh-dong">Hành động / Phiêu lưu</option>
@@ -671,17 +745,15 @@
 
   function resize() {
     canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-    const count = Math.min(85, Math.max(30, Math.floor(canvas.width / 18)));
+    const count = Math.min(80, Math.max(28, Math.floor(canvas.width / 18)));
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      r: 1.1 + Math.random() * 2.3, vy: 0.5 + Math.random() * 1.1,
+      r: 1.1 + Math.random() * 2.2, vy: 0.5 + Math.random() * 1.1,
       vx: -0.35 + Math.random() * 0.7, a: 0.35 + Math.random() * 0.55
     }));
-    stars = Array.from({ length: 65 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height * 0.52,
-      r: 0.7 + Math.random() * 1.6,
-      tw: Math.random() * Math.PI * 2
+    stars = Array.from({ length: 60 }, () => ({
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height * 0.5,
+      r: 0.7 + Math.random() * 1.5, tw: Math.random() * Math.PI * 2
     }));
   }
 
@@ -708,150 +780,61 @@
 
   function drawMountainLayer(baseY, amp, freq, phase, color) {
     const w = canvas.width, h = canvas.height;
-    ctx.beginPath();
-    ctx.moveTo(0, h);
+    ctx.beginPath(); ctx.moveTo(0, h);
     for (let x = 0; x <= w + 24; x += 24) {
       const y = baseY - Math.abs(Math.sin(x * freq + phase)) * amp - Math.cos(x * freq * 0.55 - phase) * (amp * 0.25);
       ctx.lineTo(x, y);
     }
-    ctx.lineTo(w, h);
-    ctx.closePath();
-    ctx.fillStyle = color;
-    ctx.fill();
+    ctx.lineTo(w, h); ctx.closePath(); ctx.fillStyle = color; ctx.fill();
   }
 
   function drawSantaSleigh(x, y, day) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(0.95, 0.95);
-
+    ctx.save(); ctx.translate(x, y); ctx.scale(0.95, 0.95);
     const trail = ctx.createLinearGradient(-150, 0, 10, 0);
     trail.addColorStop(0, "rgba(253, 224, 71, 0)");
     trail.addColorStop(1, day > 0.5 ? "rgba(251, 191, 36, .35)" : "rgba(186, 230, 253, .45)");
-    ctx.fillStyle = trail;
-    ctx.fillRect(-150, -6, 150, 14);
-
+    ctx.fillStyle = trail; ctx.fillRect(-150, -6, 150, 14);
     ctx.strokeStyle = "#92400e"; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(-25, 4); ctx.lineTo(36, -6); ctx.stroke();
-    ctx.fillStyle = "#a16207";
-    ctx.beginPath(); ctx.ellipse(48, -6, 15, 7, -0.15, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(63, -12, 5.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#ef4444";
-    ctx.beginPath(); ctx.arc(68, -12, 2.3, 0, Math.PI * 2); ctx.fill();
-
-    ctx.fillStyle = "#dc2626";
-    ctx.beginPath(); ctx.roundRect(-52, -10, 48, 18, 6); ctx.fill();
-    ctx.strokeStyle = "#fcd34d"; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(-58, 11); ctx.lineTo(4, 11); ctx.stroke();
-
-    ctx.fillStyle = "#ef4444";
-    ctx.beginPath(); ctx.arc(-26, -15, 8.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath(); ctx.arc(-24, -12, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#dc2626";
-    ctx.beginPath(); ctx.moveTo(-34, -18); ctx.lineTo(-20, -28); ctx.lineTo(-17, -18); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath(); ctx.arc(-17, -23, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#a16207"; ctx.beginPath(); ctx.ellipse(48, -6, 15, 7, -0.15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.roundRect(-52, -10, 48, 18, 6); ctx.fill();
+    ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(-26, -15, 8.5, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 
   function tick(now) {
     const w = canvas.width, h = canvas.height;
     ctx.clearRect(0, 0, w, h);
-
     if (enabled) {
       const day = getDayFactor();
-
-      const sky = ctx.createLinearGradient(0, 0, 0, h * 0.78);
-      if (day >= 0.5) {
-        sky.addColorStop(0, `rgba(14, 116, 144, ${0.42 * day})`);
-        sky.addColorStop(0.55, `rgba(125, 211, 252, ${0.32 * day})`);
-        sky.addColorStop(1, "rgba(224, 242, 254, 0.12)");
-      } else {
-        const n = 1 - day;
-        sky.addColorStop(0, `rgba(6, 11, 28, ${0.85 * n})`);
-        sky.addColorStop(0.55, `rgba(19, 36, 74, ${0.65 * n})`);
-        sky.addColorStop(1, "rgba(30, 41, 59, 0.15)");
+      drawMountainLayer(h * 0.78, h * 0.2, 0.0045, 0.4, day > 0.5 ? "rgba(186,230,253,.35)" : "rgba(51,65,85,.55)");
+      drawMountainLayer(h * 0.89, h * 0.13, 0.007, 2.1, day > 0.5 ? "rgba(224,242,254,.48)" : "rgba(30,41,59,.72)");
+      santaX += 1.3; if (santaX > w + 220) santaX = -260;
+      drawSantaSleigh(santaX, h * 0.28 + Math.sin(santaX * 0.008) * 18, day);
+      for (const s of stars) {
+        if (day >= 0.65) break;
+        ctx.fillStyle = `rgba(248,250,252,${(0.35 + 0.65 * Math.sin(now * 0.002 + s.tw)) * (1 - day)})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, w, h);
-
-      if (day < 0.65) {
-        const sa = (0.65 - day) / 0.65;
-        for (const s of stars) {
-          const alpha = (0.35 + 0.65 * Math.sin(now * 0.002 + s.tw)) * sa;
-          ctx.fillStyle = `rgba(248, 250, 252, ${alpha})`;
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        }
-      }
-
-      if (day > 0.25) {
-        const sunX = w * 0.78, sunY = h * 0.18;
-        const glow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 110);
-        glow.addColorStop(0, `rgba(254, 240, 138, ${0.85 * day})`);
-        glow.addColorStop(0.4, `rgba(251, 191, 36, ${0.32 * day})`);
-        glow.addColorStop(1, "rgba(251, 191, 36, 0)");
-        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(sunX, sunY, 110, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(253, 224, 71, ${day})`;
-        ctx.beginPath(); ctx.arc(sunX, sunY, 34, 0, Math.PI * 2); ctx.fill();
-      }
-      if (day < 0.75) {
-        const moonAlpha = 1 - day / 0.75;
-        const moonX = w * 0.8, moonY = h * 0.17;
-        const glow = ctx.createRadialGradient(moonX, moonY, 8, moonX, moonY, 95);
-        glow.addColorStop(0, `rgba(224, 242, 254, ${0.72 * moonAlpha})`);
-        glow.addColorStop(1, "rgba(186, 230, 253, 0)");
-        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(moonX, moonY, 95, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(241, 245, 249, ${moonAlpha})`;
-        ctx.beginPath(); ctx.arc(moonX, moonY, 28, 0, Math.PI * 2); ctx.fill();
-      }
-
-      const farColor = day > 0.5 ? "rgba(186, 230, 253, 0.42)" : "rgba(51, 65, 85, 0.62)";
-      const nearColor = day > 0.5 ? "rgba(224, 242, 254, 0.56)" : "rgba(30, 41, 59, 0.78)";
-      drawMountainLayer(h * 0.76, h * 0.22, 0.0045, 0.4, farColor);
-      drawMountainLayer(h * 0.88, h * 0.14, 0.007, 2.1, nearColor);
-
-      santaX += 1.35;
-      if (santaX > w + 220) santaX = -260;
-      const santaY = h * 0.28 + Math.sin(santaX * 0.008) * 18;
-      drawSantaSleigh(santaX, santaY, day);
-
-      const snowField = ctx.createLinearGradient(0, h * 0.82, 0, h);
-      snowField.addColorStop(0, day > 0.5 ? "rgba(240, 249, 255, 0.42)" : "rgba(71, 85, 105, 0.48)");
-      snowField.addColorStop(1, day > 0.5 ? "rgba(255, 255, 255, 0.65)" : "rgba(15, 23, 42, 0.75)");
-      ctx.fillStyle = snowField;
-      ctx.fillRect(0, h * 0.84, w, h * 0.16);
-
       for (const f of flakes) {
         f.x += f.vx + Math.sin(f.y * 0.015) * 0.25; f.y += f.vy;
         if (f.y > h) { f.y = -8; f.x = Math.random() * w; }
-        if (f.x > w) f.x = 0; if (f.x < 0) f.x = w;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(240, 249, 255, ${f.a})`; ctx.fill();
+        ctx.fillStyle = `rgba(240,249,255,${f.a})`; ctx.fill();
       }
     }
     requestAnimationFrame(tick);
   }
   window.addEventListener("resize", resize); resize(); syncBtns(); requestAnimationFrame(tick);
-})();
 
-(() => {
   const audio = document.getElementById("xmasAudio");
-  const btn = document.getElementById("musicToggleBtn");
-  if (!audio || !btn) return;
+  const mBtn = document.getElementById("musicToggleBtn");
   audio.volume = 0.35;
-  function syncBtn() {
-    const playing = !audio.paused;
-    btn.textContent = playing ? "🎵 Nhạc Noel: ĐANG PHÁT" : "🎵 Nhạc Noel: BẬT";
-    btn.classList.toggle("music-on", playing);
-  }
-  btn.addEventListener("click", async () => {
-    if (!audio.paused) { audio.pause(); syncBtn(); return; }
-    try { await audio.play(); syncBtn(); } catch (_) { btn.textContent = "🎵 Thiếu ./xmas.mp3.m4a"; }
+  mBtn.addEventListener("click", async () => {
+    if (!audio.paused) { audio.pause(); mBtn.textContent = "🎵 Nhạc Noel: BẬT"; mBtn.classList.remove("music-on"); return; }
+    try { await audio.play(); mBtn.textContent = "🎵 Nhạc Noel: ĐANG PHÁT"; mBtn.classList.add("music-on"); }
+    catch (_) { mBtn.textContent = "🎵 Thiếu ./xmas.mp3.m4a"; }
   });
-  audio.addEventListener("play", syncBtn); audio.addEventListener("pause", syncBtn);
-  audio.addEventListener("error", () => { if (audio.paused) btn.textContent = "🎵 Thiếu ./xmas.mp3.m4a"; });
-  syncBtn();
 })();
 </script>
 
@@ -864,49 +847,19 @@ const BANK_INFO = { bankCode: "VPB", bankName: "VPBank", accountNo: "0378722915"
 const GAMES_PER_PAGE = 10;
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const SPEC_PRESETS = {
-  aaaHeavy: { osMin: "Windows 10/11 x64", osRec: "Windows 11 x64", cpuMin: "AMD Ryzen 5 3600 / i5-10400", cpuRec: "AMD Ryzen 7 5800X / i7-12700K", ramMin: "16 GB RAM", ramRec: "32 GB RAM", gpuMin: "GTX 1660 Super / RX 5600 XT", gpuRec: "RTX 3070 / RX 6800 XT", dxMin: "Phiên bản 12", dxRec: "Phiên bản 12", storageMin: "100 GB SSD", storageRec: "100 GB NVMe SSD", audioMin: "Tương thích Windows", audioRec: "Tương thích Windows", noteMin: "1080p 30-60fps.", noteRec: "1440p/4K 60fps." },
-  classic: { osMin: "Windows 10 x64", osRec: "Windows 11 x64", cpuMin: "i5-6600K / Ryzen 3 1300X", cpuRec: "i7-8700 / Ryzen 5 3600", ramMin: "8 GB RAM", ramRec: "16 GB RAM", gpuMin: "GTX 970 / RX 570", gpuRec: "RTX 2060 / RX 6600", dxMin: "Phiên bản 11/12", dxRec: "Phiên bản 12", storageMin: "50 GB", storageRec: "60 GB SSD", audioMin: "Tương thích Windows", audioRec: "Tương thích Windows", noteMin: "1080p 60fps Trung bình.", noteRec: "1440p+ Cao." },
-  lightCoop: { osMin: "Windows 10 x64", osRec: "Windows 10/11 x64", cpuMin: "i5-4460 / Ryzen 3 1200", cpuRec: "i5-8400 / Ryzen 5 2600", ramMin: "8 GB RAM", ramRec: "16 GB RAM", gpuMin: "GTX 750 Ti / RX 550", gpuRec: "GTX 1650 / RX 580", dxMin: "Phiên bản 11", dxRec: "Phiên bản 12", storageMin: "15 GB", storageRec: "25 GB SSD", audioMin: "Tương thích Windows", audioRec: "Tương thích Windows", noteMin: "PC văn phòng / laptop 1080p.", noteRec: "FPS cao ổn định." }
-};
-
-const CUSTOM_REVIEWS = {
-  "SILENT HILL: Townfall": {
-    score: "88/100",
-    intro: "SILENT HILL: Townfall là luồng gió mới rùng rợn do No Code & Annapurna Interactive đồng phát triển, xoay quanh bộ đàm bỏ túi và cuộn băng cassette nhuốm màu tâm lý.",
-    gameplayTitle: "Giải Đố Băng Tần & Kinh Dị Tâm Lý",
-    gameplay: "Không đặt nặng xả súng, Townfall bắt bạn dò tần số CRT, tua băng ghi âm và giải mã ký ức nhiễu sóng.",
-    audioTitle: "Đồ Họa Cổ Điển & Âm Thanh Thao Túng",
-    audio: "Film grain 90s kết hợp sương mù, tiếng rè radio và âm thanh vòm 3D tạo áp lực tâm lý liên tục.",
-    compareHeaders: ["Đặc điểm", "SILENT HILL: Townfall", "Silent Hill 2 Remake", "Stories Untold"],
-    compare: [
-      ["Trọng tâm lối chơi", "Giải đố thiết bị cổ điển, kinh dị tâm lý", "Hành động sinh tồn, góc nhìn 3", "Giải đố qua văn bản & máy móc"],
-      ["Môi trường", "Khám phá giới hạn, tập trung âm thanh", "Thị trấn rộng lớn, đối đầu quái", "Màn hình máy tính cổ, bối cảnh tĩnh"],
-      ["Bầu không khí", "Ám ảnh qua sóng radio & băng", "U buồn, tuyệt vọng, bạo lực", "Căng thẳng, thao túng thực tại"],
-      ["Ngôn ngữ", "Việt hóa chuẩn xác", "Đã có Việt hóa", "Chủ yếu tiếng Anh"]
-    ],
-    pros: ["Hướng đi mới lạ cho thương hiệu Silent Hill", "Âm thanh 3D thao túng tâm lý xuất sắc", "Câu đố suy luận thông minh", "Việt hóa dễ đọc tài liệu mã hóa"],
-    cons: ["Nhịp độ chậm, kén người thích xả súng", "Ít pha hành động trực diện"],
-    faqs: [
-      ["Laptop văn phòng không card rời chơi được không?", "Tập trung giải đố không gian hẹp nên cấu hình khá nhẹ, máy văn phòng hạ preset vẫn chạy được."],
-      ["Chơi Steam Offline thoát ra có mất băng đang giải mã không?", "Lưu Local Save trực tiếp trên ổ cứng máy cá nhân, lần sau mở lại vẫn giữ tiến trình."]
-    ]
-  }
-};
-
 const GTA6_VODK = {
   name: "Grand Theft Auto VI (V.O.D.K)",
-  featured: true, gta6Snow: true, customCover: "./gta6-cover.jpg.jfif", appId: "271590",
+  featured: true, customCover: "./gta6-cover.jpg.jfif", appId: "271590",
   category: "the-gioi-mo", tag: "HOT #1 • V.O.D.K", hasVH: true,
   steamTags: ["V.O.D.K Edition", "Thế giới mở", "Bom tấn"],
   desc: "Bản V.O.D.K đang đứng đầu bảng REDZONE: trải nghiệm Vice City & Leonida cực hot, mở FREE.",
-  bio: "Grand Theft Auto VI (V.O.D.K) được ưu tiên đứng đầu trang. Vào trang chi tiết để xem giá Steam Offline, cấu hình và chọn gói.",
+  bio: "Grand Theft Auto VI (V.O.D.K) được ưu tiên đứng đầu trang.",
   dev: "Rockstar Games • V.O.D.K Repack", mode: "Offline / V.O.D.K", steamPrice: 1799000, coin: 0, baseSold: 1280
 };
 
-const baseGames = [
+const games = [
   GTA6_VODK,
-  { name: "SILENT HILL: Townfall", appId: "2124490", category: "kinh-di", tag: "KINH DỊ TÂM LÝ", hasVH: true, steamTags: ["Kinh dị tâm lý", "Giải đố", "Việt hóa"], desc: "Bộ đàm & cuộn băng cassette ám ảnh từ No Code và Annapurna.", bio: "Khám phá nỗi sợ tâm lý qua thiết bị retro-tech, sóng radio và tài liệu Việt hóa.", dev: "No Code • Annapurna", mode: "Chơi Offline", steamPrice: 1190000, coin: 45, baseSold: 320 },
+  { name: "SILENT HILL: Townfall", appId: "2124490", category: "kinh-di", tag: "KINH DỊ TÂM LÝ", hasVH: true, steamTags: ["Kinh dị tâm lý", "Giải đố", "Việt hóa"], desc: "Bộ đàm & cuộn băng cassette ám ảnh từ No Code và Annapurna.", bio: "Khám phá nỗi sợ tâm lý qua thiết bị retro-tech.", dev: "No Code • Annapurna", mode: "Chơi Offline", steamPrice: 1190000, coin: 45, baseSold: 320 },
   { name: "Grand Theft Auto V", appId: "271590", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phiêu lưu", "Thế giới mở"], desc: "Cốt truyện 3 nhân vật kinh điển.", bio: "Khám phá Los Santos với chế độ cốt truyện chơi offline.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 0, baseSold: 940 },
   { name: "Grand Theft Auto IV: The Complete Edition", appId: "12210", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Cốt truyện", "Thế giới mở"], desc: "GTA IV cùng 2 bản mở rộng.", bio: "Hành trình Niko Bellic tại Liberty City.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 25, baseSold: 312 },
   { name: "Cyberpunk 2077", appId: "1091500", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Tương lai"], desc: "Nhập vai thế giới mở Night City.", bio: "Hóa thân thành lính đánh thuê V.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 990000, coin: 45, baseSold: 520 },
@@ -916,192 +869,12 @@ const baseGames = [
   { name: "Forza Horizon 5", appId: "1551360", category: "the-thao", tag: "ĐUA XE", hasVH: false, steamTags: ["Đua xe", "Thế giới mở"], desc: "Đua xe thế giới mở tại Mexico.", bio: "Hơn 500 mẫu xe thực tế.", dev: "Playground Games", mode: "Chơi Offline", steamPrice: 990000, coin: 40, baseSold: 290 },
   { name: "God of War Ragnarök", appId: "2322010", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Hành động"], desc: "Kratos và Atreus.", bio: "Hành trình Bắc Âu kịch tính.", dev: "Santa Monica Studio", mode: "Chơi Offline", steamPrice: 1499000, coin: 65, baseSold: 460 },
   { name: "Ghost of Tsushima", appId: "2215430", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Thế giới mở"], desc: "Samurai đảo Tsushima.", bio: "Bảo vệ đảo Tsushima.", dev: "Sucker Punch", mode: "Chơi Offline", steamPrice: 1499000, coin: 60, baseSold: 390 },
-  { name: "Resident Evil 4", appId: "2050650", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Sinh tồn"], desc: "Bản làm lại kinh dị sinh tồn.", bio: "Đặc vụ Leon S. Kennedy.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 40, baseSold: 275 },
-  { name: "The Witcher 3: Wild Hunt", appId: "292030", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Phiêu lưu"], desc: "Săn quái vật cùng Geralt.", bio: "RPG cốt truyện sâu sắc.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 390000, coin: 25, baseSold: 340 },
-  { name: "Hogwarts Legacy", appId: "990080", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phép thuật", "Phiêu lưu"], desc: "Phù thủy Hogwarts.", bio: "Học thần chú và khám phá lâu đài.", dev: "Avalanche Software", mode: "Chơi Offline", steamPrice: 1290000, coin: 45, baseSold: 250 },
-  { name: "Baldur's Gate 3", appId: "1086940", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Chiến thuật", "Nhập vai"], desc: "Nhập vai chiến thuật D&D.", bio: "Mọi quyết định đều ảnh hưởng cốt truyện.", dev: "Larian Studios", mode: "Chơi Offline", steamPrice: 990000, coin: 55, baseSold: 305 },
-  { name: "Sekiro: Shadows Die Twice", appId: "814380", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Khó"], desc: "Shinobi thời Chiến Quốc.", bio: "Phản đòn chuẩn xác từng nhịp kiếm.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 1290000, coin: 35, baseSold: 220 },
-  { name: "Lies of P", appId: "1627720", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Soulslike", "U ám"], desc: "Soulslike thành phố Krat.", bio: "Ghép vũ khí độc đáo.", dev: "NEOWIZ", mode: "Chơi Offline", steamPrice: 1090000, coin: 40, baseSold: 145 },
-  { name: "EA SPORTS FC 25", appId: "2669320", category: "the-thao", tag: "THỂ THAO", hasVH: false, steamTags: ["Bóng đá", "Offline"], desc: "Bóng đá Career & Kick-Off.", bio: "Cập nhật cầu thủ mới.", dev: "EA Sports", mode: "Chơi Offline", steamPrice: 1090000, coin: 50, baseSold: 370 },
-  { name: "Palworld", appId: "1623730", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Sinh tồn", "Xây dựng"], desc: "Sinh tồn & bắt thú.", bio: "Xây căn cứ và thu phục Pal.", dev: "Pocketpair", mode: "Offline / Co-op", steamPrice: 365000, coin: 25, baseSold: 195 },
-  { name: "Helldivers 2", appId: "553850", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Bắn súng", "Chiến thuật"], desc: "Bắn súng chiến thuật.", bio: "Chiến đấu quy mô lớn.", dev: "Arrowhead", mode: "Offline / Co-op", steamPrice: 990000, coin: 45, baseSold: 210 },
-  { name: "Lethal Company", appId: "1966720", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Kinh dị", "Hài hước"], desc: "Nhặt phế liệu co-op.", bio: "Vui nhộn khi chơi nhóm.", dev: "Zeekerss", mode: "Co-op", steamPrice: 142000, coin: 20, baseSold: 165 },
-  { name: "God of War (2018)", appId: "1593500", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Phiêu lưu"], desc: "Khởi đầu hành trình Bắc Âu.", bio: "Kratos dạy con trai sinh tồn.", dev: "Santa Monica Studio", mode: "Chơi Offline", steamPrice: 1090000, coin: 35, baseSold: 280 },
-  { name: "Marvel's Spider-Man Remastered", appId: "1817070", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Siêu anh hùng", "Thế giới mở"], desc: "Đu tơ khắp New York.", bio: "Peter Parker đối đầu băng đảng.", dev: "Insomniac Games", mode: "Chơi Offline", steamPrice: 1290000, coin: 45, baseSold: 235 },
-  { name: "Marvel's Spider-Man: Miles Morales", appId: "1817190", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Siêu anh hùng", "Hành động"], desc: "Sức mạnh điện sinh học.", bio: "Bảo vệ khu Harlem mùa tuyết.", dev: "Insomniac Games", mode: "Chơi Offline", steamPrice: 990000, coin: 40, baseSold: 150 },
-  { name: "The Last of Us Part I", appId: "1888930", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Sinh tồn", "Cốt truyện"], desc: "Hành trình Joel và Ellie.", bio: "Siêu phẩm sinh tồn hậu tận thế.", dev: "Naughty Dog", mode: "Chơi Offline", steamPrice: 1290000, coin: 55, baseSold: 260 },
-  { name: "Resident Evil Village", appId: "1196590", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "FPS"], desc: "Lâu đài Dimitrescu ám ảnh.", bio: "Ethan Winters tìm con gái.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 35, baseSold: 185 },
-  { name: "Resident Evil 2", appId: "883710", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Zombie"], desc: "Remake Raccoon City kinh điển.", bio: "Sinh tồn giữa bầy xác sống.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 30, baseSold: 170 },
-  { name: "Alan Wake 2", appId: "272600", category: "kinh-di", tag: "KINH DỊ", hasVH: false, steamTags: ["Trinh thám", "Kinh dị"], desc: "Kinh dị tâm lý hai tuyến nhân vật.", bio: "Giải mã vụ án siêu nhiên.", dev: "Remedy Entertainment", mode: "Chơi Offline", steamPrice: 1190000, coin: 50, baseSold: 110 },
-  { name: "Silent Hill 2", appId: "2124490", category: "kinh-di", tag: "KINH DỊ", hasVH: false, steamTags: ["Kinh dị tâm lý", "Remake"], desc: "Bản làm lại huyền thoại.", bio: "Trở lại thị trấn sương mù.", dev: "Bloober Team", mode: "Chơi Offline", steamPrice: 1390000, coin: 60, baseSold: 130 },
-  { name: "Monster Hunter Wilds", appId: "2246340", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Săn quái", "Co-op"], desc: "Săn quái thế giới mở mới.", bio: "Hệ sinh thái biến đổi liên tục.", dev: "CAPCOM", mode: "Offline / Co-op", steamPrice: 1590000, coin: 70, baseSold: 205 },
-  { name: "Monster Hunter: World", appId: "582010", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Săn quái", "Nhập vai"], desc: "Săn rồng và quái khổng lồ.", bio: "Hàng trăm giờ build trang bị.", dev: "CAPCOM", mode: "Offline / Co-op", steamPrice: 690000, coin: 25, baseSold: 190 },
-  { name: "Dragon's Dogma 2", appId: "2054970", category: "nhap-vai", tag: "NHẬP VAI", hasVH: false, steamTags: ["Nhập vai", "Thế giới mở"], desc: "Phiêu lưu cùng hệ thống Pawn.", bio: "Chiến đấu hành động giàu chiều sâu.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 1490000, coin: 55, baseSold: 95 },
-  { name: "Persona 3 Reload", appId: "2161700", category: "nhap-vai", tag: "NHẬP VAI", hasVH: false, steamTags: ["JRPG", "Học đường"], desc: "JRPG làm lại cực mượt.", bio: "Khám phá Tartarus về đêm.", dev: "ATLUS", mode: "Chơi Offline", steamPrice: 1490000, coin: 50, baseSold: 105 },
-  { name: "Persona 5 Royal", appId: "1687950", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["JRPG", "Học đường"], desc: "Băng trộm Phantom Thieves.", bio: "Đồ họa và nhạc đỉnh cao.", dev: "ATLUS", mode: "Chơi Offline", steamPrice: 1290000, coin: 40, baseSold: 160 },
-  { name: "Metaphor: ReFantazio", appId: "2679460", category: "nhap-vai", tag: "NHẬP VAI", hasVH: false, steamTags: ["JRPG", "Giả tưởng"], desc: "Fantasy RPG từ đội ngũ Persona.", bio: "Hành trình tranh ngôi vương.", dev: "ATLUS", mode: "Chơi Offline", steamPrice: 1590000, coin: 65, baseSold: 120 },
-  { name: "Starfield", appId: "1716740", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Khoa học viễn tưởng", "RPG"], desc: "Khám phá hàng trăm hành tinh.", bio: "Tùy biến tàu vũ trụ và căn cứ.", dev: "Bethesda", mode: "Chơi Offline", steamPrice: 1490000, coin: 45, baseSold: 140 },
-  { name: "Fallout 4", appId: "377160", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Hậu tận thế", "Xây dựng"], desc: "Sinh tồn vùng Commonwealth.", bio: "Kho mod khổng lồ dễ chơi lại.", dev: "Bethesda", mode: "Chơi Offline", steamPrice: 459000, coin: 20, baseSold: 175 },
-  { name: "Skyrim Special Edition", appId: "489830", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Rồng", "Thế giới mở"], desc: "Huyền thoại Dovahkiin.", bio: "Nhập vai giả tưởng bất hủ.", dev: "Bethesda", mode: "Chơi Offline", steamPrice: 890000, coin: 25, baseSold: 230 },
-  { name: "Hades II", appId: "1145350", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Roguelike", "Thần thoại"], desc: "Roguelike chặt chém cực cuốn.", bio: "Đối đầu Chronos thần thời gian.", dev: "Supergiant Games", mode: "Chơi Offline", steamPrice: 590000, coin: 30, baseSold: 135 },
-  { name: "Hollow Knight", appId: "367520", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Metroidvania", "Indie"], desc: "Vương quốc côn trùng Hallownest.", bio: "Boss chất lượng và nhạc nền hay.", dev: "Team Cherry", mode: "Chơi Offline", steamPrice: 188000, coin: 15, baseSold: 215 },
-  { name: "Armored Core VI", appId: "1888160", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: false, steamTags: ["Mecha", "Hành động"], desc: "Điều khiển robot chiến đấu tốc độ.", bio: "Lắp ráp giáp và hỏa lực tùy ý.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 1290000, coin: 45, baseSold: 90 },
-  { name: "Days Gone", appId: "1259420", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Moto", "Zombie"], desc: "Chạy xe vượt bầy Freaker.", bio: "Thế giới mở đậm chất điện ảnh.", dev: "Bend Studio", mode: "Chơi Offline", steamPrice: 1090000, coin: 30, baseSold: 155 },
-  { name: "Detroit: Become Human", appId: "1222140", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Cốt truyện", "Tương tác"], desc: "Phim tương tác đa kết cục.", bio: "Ba nhân vật android đứng trước lựa chọn.", dev: "Quantic Dream", mode: "Chơi Offline", steamPrice: 790000, coin: 25, baseSold: 200 },
-  { name: "It Takes Two", appId: "1426210", category: "sinh-ton", tag: "CO-OP", hasVH: true, steamTags: ["Co-op", "Giải đố"], desc: "Phiêu lưu đôi cực vui.", bio: "Cơ chế đổi mới qua từng màn.", dev: "Hazelight", mode: "Co-op", steamPrice: 790000, coin: 25, baseSold: 180 },
-  { name: "Assetto Corsa Competizione", appId: "805550", category: "the-thao", tag: "ĐUA XE", hasVH: false, steamTags: ["Đua xe", "Giả lập"], desc: "Đua GT3 mô phỏng chân thực.", bio: "Vật lý lái chi tiết cho fan tốc độ.", dev: "KUNOS Simulazioni", mode: "Chơi Offline", steamPrice: 690000, coin: 25, baseSold: 85 },
-  { name: "F1 24", appId: "2488620", category: "the-thao", tag: "ĐUA XE", hasVH: false, steamTags: ["Công thức 1", "Đua xe"], desc: "Giải đua F1 chính thức.", bio: "Chế độ Career và đua đơn.", dev: "EA Sports", mode: "Chơi Offline", steamPrice: 1290000, coin: 45, baseSold: 125 },
-  { name: "Subnautica", appId: "264710", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Đại dương", "Sinh tồn"], desc: "Khám phá đáy biển hành tinh lạ.", bio: "Đóng tàu ngầm và chế đồ.", dev: "Unknown Worlds", mode: "Chơi Offline", steamPrice: 459000, coin: 20, baseSold: 160 },
-  { name: "Raft", appId: "648800", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Sinh tồn", "Co-op"], desc: "Xây bè trôi dạt giữa đại dương.", bio: "Chơi đơn hoặc rủ bạn bè.", dev: "Redbeet Interactive", mode: "Offline / Co-op", steamPrice: 260000, coin: 20, baseSold: 140 },
-  { name: "Phasmophobia", appId: "739630", category: "kinh-di", tag: "KINH DỊ", hasVH: false, steamTags: ["Săn ma", "Co-op"], desc: "Điều tra hiện tượng tâm linh.", bio: "Dùng thiết bị thu thập bằng chứng.", dev: "Kinetic Games", mode: "Co-op", steamPrice: 260000, coin: 20, baseSold: 150 },
-  { name: "Stardew Valley", appId: "413150", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Nông trại", "Thư giãn"], desc: "Làm nông trại chữa lành.", bio: "Trồng trọt, chăn nuôi và kết bạn.", dev: "ConcernedApe", mode: "Offline / Co-op", steamPrice: 188000, coin: 15, baseSold: 245 }
+  { name: "Resident Evil 4", appId: "2050650", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Sinh tồn"], desc: "Bản làm lại kinh dị sinh tồn.", bio: "Đặc vụ Leon S. Kennedy.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 40, baseSold: 275 }
 ];
-
-const extra49Games = [
-  ["Frostpunk 2", "1601580", "sinh-ton", "SINH TỒN", false, 890000, 40],
-  ["Metro Exodus", "412020", "hanh-dong", "HÀNH ĐỘNG", true, 590000, 25],
-  ["Control Ultimate Edition", "870780", "hanh-dong", "HÀNH ĐỘNG", true, 790000, 25],
-  ["Death Stranding Director's Cut", "1850570", "the-gioi-mo", "THẾ GIỚI MỞ", true, 890000, 35],
-  ["Horizon Zero Dawn Remastered", "2561580", "the-gioi-mo", "THẾ GIỚI MỞ", true, 1290000, 45],
-  ["Horizon Forbidden West", "2420110", "the-gioi-mo", "THẾ GIỚI MỞ", true, 1490000, 55],
-  ["NieR:Automata", "524220", "nhap-vai", "NHẬP VAI", true, 790000, 30],
-  ["Final Fantasy VII Remake", "1462040", "nhap-vai", "NHẬP VAI", true, 1490000, 50],
-  ["Final Fantasy XVI", "2515020", "nhap-vai", "NHẬP VAI", false, 1490000, 55],
-  ["Like a Dragon: Infinite Wealth", "2072450", "nhap-vai", "NHẬP VAI", false, 1490000, 50],
-  ["Yakuza 0", "638970", "hanh-dong", "HÀNH ĐỘNG", true, 390000, 20],
-  ["Mafia: Definitive Edition", "1030840", "the-gioi-mo", "THẾ GIỚI MỞ", true, 790000, 25],
-  ["Red Dead Redemption", "2668510", "the-gioi-mo", "THẾ GIỚI MỞ", true, 1090000, 40],
-  ["Doom Eternal", "782330", "hanh-dong", "HÀNH ĐỘNG", true, 790000, 25],
-  ["Resident Evil 3", "952060", "kinh-di", "KINH DỊ", true, 929000, 30],
-  ["Dead Space Remake", "1693980", "kinh-di", "KINH DỊ", false, 1290000, 40],
-  ["The Callisto Protocol", "1544020", "kinh-di", "KINH DỊ", false, 1290000, 30],
-  ["Outlast Trials", "1304930", "kinh-di", "KINH DỊ", false, 790000, 25],
-  ["Dying Light 2 Stay Human", "534380", "the-gioi-mo", "THẾ GIỚI MỞ", true, 1190000, 35],
-  ["Dying Light Definitive", "239140", "sinh-ton", "SINH TỒN", true, 590000, 20],
-  ["State of Decay 2", "495420", "sinh-ton", "SINH TỒN", true, 459000, 20],
-  ["Project Zomboid", "108600", "sinh-ton", "SINH TỒN", true, 260000, 20],
-  ["Valheim", "892970", "sinh-ton", "SINH TỒN", true, 260000, 20],
-  ["Terraria", "105600", "sinh-ton", "SINH TỒN", true, 142000, 15],
-  ["No Man's Sky", "275850", "the-gioi-mo", "THẾ GIỚI MỞ", true, 890000, 35],
-  ["Grounded", "962130", "sinh-ton", "SINH TỒN", true, 690000, 25],
-  ["Sons Of The Forest", "1326470", "sinh-ton", "SINH TỒN", true, 459000, 25],
-  ["Green Hell", "815370", "sinh-ton", "SINH TỒN", true, 320000, 20],
-  ["The Forest", "242760", "sinh-ton", "SINH TỒN", true, 260000, 15],
-  ["Core Keeper", "1621690", "sinh-ton", "SINH TỒN", false, 290000, 20],
-  ["Dave the Diver", "1868140", "nhap-vai", "NHẬP VAI", true, 290000, 20],
-  ["Sea of Stars", "1244090", "nhap-vai", "NHẬP VAI", true, 590000, 25],
-  ["Octopath Traveler II", "1971650", "nhap-vai", "NHẬP VAI", false, 1290000, 40],
-  ["Monster Hunter Rise", "1446780", "hanh-dong", "HÀNH ĐỘNG", true, 790000, 25],
-  ["Devil May Cry 5", "601150", "hanh-dong", "HÀNH ĐỘNG", true, 690000, 25],
-  ["Bayonetta", "460790", "hanh-dong", "HÀNH ĐỘNG", false, 365000, 20],
-  ["Hi-Fi RUSH", "1817230", "hanh-dong", "HÀNH ĐỘNG", false, 590000, 25],
-  ["Sifu", "2138710", "hanh-dong", "HÀNH ĐỘNG", true, 690000, 25],
-  ["Kena: Bridge of Spirits", "1954200", "hanh-dong", "HÀNH ĐỘNG", true, 790000, 25],
-  ["Star Wars Jedi: Survivor", "1774580", "hanh-dong", "HÀNH ĐỘNG", false, 1490000, 45],
-  ["RoboCop: Rogue City", "1681430", "hanh-dong", "HÀNH ĐỘNG", false, 990000, 30],
-  ["Assetto Corsa", "244210", "the-thao", "ĐUA XE", false, 365000, 15],
-  ["Need for Speed Unbound", "1846380", "the-thao", "ĐUA XE", false, 1290000, 35],
-  ["WRC", "1849250", "the-thao", "ĐUA XE", false, 990000, 30],
-  ["MotoGP 24", "2585030", "the-thao", "ĐUA XE", false, 990000, 30],
-  ["NBA 2K25", "2878980", "the-thao", "THỂ THAO", false, 1290000, 40],
-  ["WWE 2K24", "2315690", "the-thao", "THỂ THAO", false, 1290000, 35],
-  ["Tekken 8", "1778820", "the-thao", "ĐỐI KHÁNG", false, 1490000, 45],
-  ["Lords of the Fallen", "1501750", "nhap-vai", "NHẬP VAI", true, 1290000, 35]
-].map(([name, appId, category, tag, hasVH, steamPrice, coin], idx) => ({
-  name, appId, category, tag, hasVH,
-  steamTags: [tag, hasVH ? "Việt hóa" : "Steam OFF"],
-  desc: `${name} bản Steam Offline đầy đủ, cài nhanh.`,
-  bio: `Trải nghiệm ${name} trên nền tảng Steam Offline với mức giá tối ưu tại REDZONE GAMES.`,
-  dev: "Steam Partner Studio",
-  mode: category === "sinh-ton" ? "Offline / Co-op" : "Chơi Offline",
-  steamPrice, coin, baseSold: 60 + ((idx * 17) % 220)
-}));
-
-const games = [...baseGames, ...extra49Games];
-
-function buildUniqueGameReview(g) {
-  if (CUSTOM_REVIEWS[g.name]) return CUSTOM_REVIEWS[g.name];
-  const catMap = {
-    "kinh-di": {
-      focus: "nhịp căng thẳng, thiết kế âm thanh và quản lý tài nguyên",
-      compareHeaders: ["Tiêu chí", g.name, "Resident Evil 4", "Alan Wake 2"],
-      rows: [
-        ["Trọng tâm", g.desc, "Hành động kinh dị", "Trinh thám tâm lý"],
-        ["Chế độ", g.mode, "Chơi Offline", "Chơi Offline"],
-        ["Ngôn ngữ", g.hasVH ? "Có Việt hóa" : "Tiếng Anh", "Có Việt hóa", "Tiếng Anh"]
-      ],
-      pros: [`Không khí ${g.name} giữ nhịp tốt`, "Phù hợp chơi đêm đeo tai nghe", g.hasVH ? "Có Việt hóa hỗ trợ đọc tài liệu" : "Giá Steam Offline tiết kiệm"],
-      cons: ["Dễ giật mình nếu bật âm lượng lớn", "Kén người chơi thích giải trí nhẹ"],
-      score: "84/100",
-      faqQ: `Chơi ${g.name} chế độ Offline có cần mạng không?`,
-      faqA: `Sau khi tải xong và bật Offline Mode, ${g.name} chạy cục bộ; Local Save lưu thẳng ổ cứng máy bạn.`
-    },
-    "the-thao": {
-      focus: "cảm giác lái/điều khiển, độ mượt khung hình và chế độ đơn",
-      compareHeaders: ["Tiêu chí", g.name, "Forza Horizon 5", "EA SPORTS FC 25"],
-      rows: [
-        ["Trọng tâm", g.desc, "Đua xe thế giới mở", "Thể thao mùa giải"],
-        ["Nền tảng", g.mode, "Chơi Offline", "Chơi Offline"],
-        ["Ngôn ngữ", g.hasVH ? "Có Việt hóa" : "Tiếng Anh", "Tiếng Anh", "Tiếng Anh"]
-      ],
-      pros: ["Vào trận nhanh, hợp giải trí ngắn", "Hỗ trợ tay cầm mượt", "Tiết kiệm so với mua lẻ Steam"],
-      cons: ["Chế độ online/xếp hạng chính chủ không nằm trong gói OFF", "Cần SSD để load màn nhanh"],
-      score: "83/100",
-      faqQ: `${g.name} có dùng được tay cầm Xbox/PS không?`,
-      faqA: `Có, ${g.name} nhận tay cầm qua Steam Input khi bạn cài đặt ở bước 2.`
-    },
-    "sinh-ton": {
-      focus: "vòng lặp thu thập, xây dựng căn cứ và chia sẻ tiến trình",
-      compareHeaders: ["Tiêu chí", g.name, "Palworld", "Subnautica"],
-      rows: [
-        ["Trọng tâm", g.desc, "Thu thập & căn cứ", "Khám phá & chế tạo"],
-        ["Chế độ", g.mode, "Offline / Co-op", "Chơi Offline"],
-        ["Ngôn ngữ", g.hasVH ? "Có Việt hóa" : "Tiếng Anh", "Có Việt hóa", "Có Việt hóa"]
-      ],
-      pros: ["Hợp cày dài hơi theo từng phiên", "Tự chủ save cá nhân", "Dễ đổi gói bảo hành nếu cần"],
-      cons: ["Giai đoạn đầu hơi nhiều thao tác quản lý", "Co-op phụ thuộc gói tài khoản"],
-      score: "85/100",
-      faqQ: `Đang xây căn cứ ở ${g.name} thoát Steam có mất không?`,
-      faqA: `Không, file save của ${g.name} lưu trên máy bạn; nhớ thoát game sạch trước khi tắt PC.`
-    }
-  };
-  const base = catMap[g.category] || {
-    focus: "nhịp chiến đấu/khám phá, độ chi tiết thế giới và trải nghiệm cốt truyện",
-    compareHeaders: ["Tiêu chí", g.name, "Cyberpunk 2077", "Elden Ring"],
-    rows: [
-      ["Trọng tâm", g.desc, "RPG hành động", "Khám phá & boss"],
-      ["Nền tảng", g.mode, "Chơi Offline", "Chơi Offline"],
-      ["Ngôn ngữ", g.hasVH ? "Có Việt hóa" : "Tiếng Anh", "Có Việt hóa", "Có Việt hóa"]
-    ],
-    pros: [`${g.name} do ${g.dev} phát triển`, `Giá Steam Offline chỉ ${g.coin === 0 ? "FREE" : g.coin + " Coin"}`, g.hasVH ? "Hỗ trợ Việt hóa" : "Bản gốc đầy đủ"],
-    cons: ["Dung lượng cài đặt tương đối lớn", "Cần bật Offline Mode đúng bước"],
-    score: "86/100",
-    faqQ: `Mua ${g.name} xong có thể nâng cấp gói bảo hành không?`,
-    faqA: "Có, bạn có thể chọn gói Tài khoản có bảo hành ngay khung mua hoặc nhắn Facebook shop hỗ trợ."
-  };
-
-  return {
-    score: base.score,
-    intro: `${g.name} (${g.dev}) mang tới trải nghiệm ${g.desc.toLowerCase()} Giá tham khảo Steam ${moneyVND(g.steamPrice)}, đang có tại REDZONE GAMES.`,
-    gameplayTitle: `Lối chơi & điểm nhấn của ${g.name}`,
-    gameplay: `Tập trung vào ${base.focus}, phù hợp người chơi ${g.mode.toLowerCase()}.`,
-    audioTitle: `Trình diễn & tối ưu cho ${g.name}`,
-    audio: "Nên dùng SSD để giảm thời gian tải cảnh và cân chỉnh DLSS/FSR hoặc preset theo cấu hình máy.",
-    compareHeaders: base.compareHeaders,
-    compare: base.rows,
-    pros: base.pros,
-    cons: base.cons,
-    faqs: [
-      [base.faqQ, base.faqA],
-      [`Nếu ${g.name} báo lỗi đăng nhập lần đầu thì xử lý sao?`, "Kiểm tra mã Steam Guard tự động trên Bill/hệ thống hoặc nhắn Facebook shop kèm Mã Bill."]
-    ]
-  };
-}
 
 let sessionUser = null, profile = null, topups = [], bills = [];
 let authMode = "login", currentTransferCode = "", lastBillText = "", lastAccText = "";
-let realtimeChannel = null, pendingBuy = null, activeGameName = "", selectedEditionKey = "normal";
-let currentPage = 1, currentRoute = "store";
+let pendingBuy = null, activeGameName = "", selectedEditionKey = "normal", currentPage = 1;
 
 const moneyVND = n => Number(n || 0).toLocaleString("vi-VN") + "đ";
 const coverUrl = g => g.customCover || `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg`;
@@ -1113,13 +886,7 @@ const fmtDate = iso => iso ? new Date(iso).toLocaleString("vi-VN") : "-";
 document.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", () => closeModal(el.dataset.close)));
 function toast(msg) {
   const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toast._timer); toast._timer = setTimeout(() => t.classList.remove("show"), 2800);
-}
-
-function getSoldCount(gameName) {
-  const g = games.find(x => x.name === gameName);
-  const dbCount = bills.filter(b => b.game_name === gameName || String(b.game_name || "").startsWith(gameName + " [")).length;
-  return (g?.baseSold || 0) + dbCount;
+  clearTimeout(toast._timer); toast._timer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
 function ownedBill(gameName) {
@@ -1127,179 +894,62 @@ function ownedBill(gameName) {
   return bills.find(b => b.user_id === sessionUser.id && (b.game_name === gameName || String(b.game_name || "").startsWith(gameName + " ["))) || null;
 }
 
-function getGameSpecs(g) {
-  if (g.category === "sinh-ton") return SPEC_PRESETS.lightCoop;
-  if (g.category === "the-thao") return SPEC_PRESETS.classic;
-  return SPEC_PRESETS.aaaHeavy;
-}
-
 function getEditions(g) {
   const normalCoin = Number(g.coin || 0);
   const warrantyCoin = normalCoin === 0 ? 15 : Math.max(normalCoin + 15, Math.ceil(normalCoin * 1.35));
   const steamCoin = Math.max(1, Math.round((g.steamPrice || 0) / BANK_INFO.vndPerCoin));
   const onlineCoin = Math.max(1, Math.floor(steamCoin * 0.9));
-  const onlineDiscountPct = Math.max(10, Math.round((1 - onlineCoin / steamCoin) * 100));
-
   return [
-    { key: "normal", badge: "THƯỜNG", badgeClass: "normal", title: "Game thường (TK không bảo hành)", desc: normalCoin === 0 ? "Bản mở FREE, không kèm bảo hành tài khoản." : "Giá tiết kiệm nhất, tài khoản không bảo hành đổi/mất.", coin: normalCoin, sub: normalCoin === 0 ? "Miễn phí" : moneyVND(normalCoin * 1000) },
-    { key: "warranty", badge: "CÓ BẢO HÀNH", badgeClass: "warranty", title: "Tài khoản game có bảo hành", desc: "Cao hơn game thường • Bảo hành đổi acc / hỗ trợ đăng nhập trọn gói.", coin: warrantyCoin, sub: `${moneyVND(warrantyCoin * 1000)} (cao hơn bản thường)` },
-    { key: "online", badge: `RẺ HƠN STEAM -${onlineDiscountPct}%`, badgeClass: "online", title: "Tài khoản Online", desc: `Chơi online/co-op • Rẻ hơn giá Steam (${moneyVND(g.steamPrice)}) ít nhất 10%.`, coin: onlineCoin, sub: `${moneyVND(onlineCoin * 1000)} (Steam ~${steamCoin} Coin)` }
+    { key: "normal", badge: "THƯỜNG", badgeClass: "normal", title: "Game thường (TK không bảo hành)", desc: "Giá tiết kiệm nhất.", coin: normalCoin, sub: normalCoin === 0 ? "Miễn phí" : moneyVND(normalCoin * 1000) },
+    { key: "warranty", badge: "CÓ BẢO HÀNH", badgeClass: "warranty", title: "Tài khoản game có bảo hành", desc: "Bảo hành đổi acc / hỗ trợ đăng nhập.", coin: warrantyCoin, sub: moneyVND(warrantyCoin * 1000) },
+    { key: "online", badge: "RẺ HƠN STEAM -10%", badgeClass: "online", title: "Tài khoản Online", desc: "Rẻ hơn Steam ít nhất 10%.", coin: onlineCoin, sub: moneyVND(onlineCoin * 1000) }
   ];
 }
 
-function setActiveNav(route) {
-  document.querySelectorAll("nav a[data-route]").forEach(a => {
-    const r = a.dataset.route;
-    a.classList.toggle("nav-active", r === route || (route === "store" && r === "store"));
-  });
-}
-
-function showView(route, { scrollId = "", updateHash = true } = {}) {
-  currentRoute = route;
+function showView(route, { scrollId = "" } = {}) {
   document.getElementById("storeMain").style.display = route === "store" ? "" : "none";
   document.getElementById("gamePage").classList.toggle("active", route === "game");
   document.getElementById("topupPage").classList.toggle("active", route === "topups");
   document.getElementById("billsPage").classList.toggle("active", route === "bills");
-  setActiveNav(route);
-  if (route !== "game") activeGameName = "";
-
-  if (updateHash) {
-    if (route === "topups") location.hash = "#topups";
-    else if (route === "bills") location.hash = "#bills";
-    else if (route === "store" && location.hash.match(/^#(game\/|topups|bills)/)) {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-  }
+  document.querySelectorAll("nav a[data-route]").forEach(a => a.classList.toggle("nav-active", a.dataset.route === route || (route === "store" && a.dataset.route === "store")));
   if (scrollId && route === "store") setTimeout(() => document.getElementById(scrollId)?.scrollIntoView({ behavior: "smooth" }), 30);
   else window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-document.querySelectorAll("[data-route]").forEach(el => {
-  el.addEventListener("click", e => {
-    const target = el.dataset.route;
-    if (target === "store-contact") { e.preventDefault(); showView("store", { scrollId: "contact" }); }
-    else if (target === "store") { e.preventDefault(); showView("store", { scrollId: el.getAttribute("href") === "#games" ? "games" : "" }); }
-    else if (target === "topups" || target === "bills") { e.preventDefault(); showView(target); }
-  });
-});
+document.querySelectorAll("[data-route]").forEach(el => el.addEventListener("click", e => {
+  const r = el.dataset.route;
+  if (r === "store-contact") { e.preventDefault(); showView("store", { scrollId: "contact" }); }
+  else if (r === "store") { e.preventDefault(); showView("store", { scrollId: el.getAttribute("href") === "#games" ? "games" : "" }); }
+  else { e.preventDefault(); showView(r); }
+}));
 
-document.getElementById("pageTopupBtn").onclick = () => openTopupModal();
 document.getElementById("backToStoreBtn").onclick = () => showView("store", { scrollId: "games" });
 document.getElementById("brandHomeLink").onclick = e => { e.preventDefault(); showView("store"); };
+document.getElementById("heroGta6DetailBtn").onclick = () => openGamePage(GTA6_VODK.name);
+document.getElementById("spotDetailBtn").onclick = () => openGamePage(GTA6_VODK.name);
+document.getElementById("spotCoverWrap").onclick = () => openGamePage(GTA6_VODK.name);
 
-document.querySelectorAll(".dtab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const tab = btn.dataset.dtab;
-    document.querySelectorAll(".dtab-btn").forEach(b => b.classList.toggle("active", b === btn));
-    document.getElementById("dtab-desc").classList.toggle("active", tab === "desc");
-    document.getElementById("dtab-guide").classList.toggle("active", tab === "guide");
-    document.getElementById("dtab-reviews").classList.toggle("active", tab === "reviews");
-  });
-});
+document.querySelectorAll(".dtab-btn").forEach(btn => btn.addEventListener("click", () => {
+  const tab = btn.dataset.dtab;
+  document.querySelectorAll(".dtab-btn").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll(".dtab-pane").forEach(p => p.classList.toggle("active", p.id === "dtab-" + tab));
+}));
 
-function renderGameTabsContent(g) {
-  const rev = buildUniqueGameReview(g);
-  const compRows = rev.compare.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
-  const faqHtml = rev.faqs.map(([q, a]) => `<div class="faq-item"><div class="faq-q">❓ ${q}</div><p class="faq-a">${a}</p></div>`).join("");
-  document.getElementById("dtab-desc").innerHTML = `
-    <p>${rev.intro}</p>
-    <h3>Review ${g.name}</h3>
-    <h4>${rev.gameplayTitle}</h4>
-    <p>${rev.gameplay}</p>
-    <h4>${rev.audioTitle}</h4>
-    <p>${rev.audio}</p>
-    <h3>So sánh nhanh</h3>
-    <div class="spec-table-wrap">
-      <table class="spec-table">
-        <thead><tr>${rev.compareHeaders.map(h => `<th>${h}</th>`).join("")}</tr></thead>
-        <tbody>${compRows}</tbody>
-      </table>
-    </div>
-    <div class="pros-cons">
-      <div class="pros-box"><strong>✔️ Điểm mạnh</strong><ul>${rev.pros.map(x => `<li>${x}</li>`).join("")}</ul></div>
-      <div class="cons-box"><strong>❌ Điểm hạn chế</strong><ul>${rev.cons.map(x => `<li>${x}</li>`).join("")}</ul></div>
-    </div>
-    <div class="score-banner">
-      <div><strong>Điểm đánh giá tham khảo cho ${g.name}</strong><div style="color:#cbd5e1;font-size:13px;">Phù hợp chọn gói Offline hoặc gói có bảo hành theo nhu cầu.</div></div>
-      <div class="score-num">${rev.score}</div>
-    </div>
-    <h3>FAQ về ${g.name}</h3>
-    <div class="faq-list">${faqHtml}</div>
-  `;
-
-  document.getElementById("guideSubtitle").textContent = `Áp dụng cho ${g.name} • Giá Steam Offline: ${g.coin === 0 ? "FREE" : g.coin + " Coin"}.`;
-  document.getElementById("guideSteps").innerHTML = `
-    <div class="guide-step"><div class="num">01</div><h4>Thanh toán &amp; Nhận TK</h4><p>Chọn gói ${g.name} và nhận thông tin tài khoản ngay trong mục Game đã mua.</p></div>
-    <div class="guide-step"><div class="num">02</div><h4>Đăng nhập &amp; Tải game</h4><p>Đăng nhập Steam, tải ${g.name} về máy và kiểm tra file cài đặt.</p></div>
-    <div class="guide-step"><div class="num">03</div><h4>Bật Offline Mode</h4><p>Chuyển Steam sang chế độ ngoại tuyến (Offline Mode) trước khi chơi dài.</p></div>
-    <div class="guide-step"><div class="num">04</div><h4>Trải nghiệm game</h4><p>Mở ${g.name} và chơi với Local Save lưu riêng trên ổ cứng của bạn.</p></div>
-  `;
-  document.getElementById("guideExtras").innerHTML = `
-    <div class="guide-extra"><strong>🔐 Mã Steam Guard:</strong> Nhận mã đăng nhập trên hệ thống/Bill hoặc nhắn Facebook shop nếu cần hỗ trợ.</div>
-    <div class="guide-extra"><strong>🌐 Ngôn ngữ:</strong> ${g.hasVH ? `${g.name} có hỗ trợ Việt hóa / bản dịch tham khảo.` : `${g.name} hiện ưu tiên bản gốc tiếng Anh.`}</div>
-  `;
-
-  const sold = getSoldCount(g.name);
-  document.getElementById("dtab-reviews").innerHTML = `
-    <div class="score-banner">
-      <div><strong>${g.name} • ${sold.toLocaleString("vi-VN")} lượt đã mua</strong><div style="color:#cbd5e1;font-size:13px;">Tỷ lệ hài lòng cao với gói Steam Offline &amp; bảo hành.</div></div>
-      <div class="score-num">${rev.score}</div>
-    </div>
-    <div class="faq-list">
-      <div class="faq-item"><div class="faq-q">⭐ Minh Quân — Gói Thường (${g.name})</div><p class="faq-a">Tải xong bật Offline Mode chạy ổn định, giá mềm hơn mua lẻ Steam rất nhiều.</p></div>
-      <div class="faq-item"><div class="faq-q">⭐ Hoàng Nam — Gói Có bảo hành (${g.name})</div><p class="faq-a">Chọn bản bảo hành cho yên tâm đổi acc nếu có cập nhật Steam.</p></div>
-    </div>
-  `;
-}
-
-function renderEditionCards(g) {
-  const editions = getEditions(g);
-  if (!editions.some(e => e.key === selectedEditionKey)) selectedEditionKey = "normal";
-  const wrap = document.getElementById("gpEditions");
-  wrap.innerHTML = editions.map(ed => `
-    <button type="button" class="edition-card ${ed.key === selectedEditionKey ? "selected" : ""}" data-ed="${ed.key}">
-      <div class="edition-top">
-        <span class="edition-name">${ed.title}</span>
-        <span class="edition-badge ${ed.badgeClass}">${ed.badge}</span>
-      </div>
-      <div class="edition-desc">${ed.desc}</div>
-      <div class="edition-price-row">
-        <span class="edition-coin ${ed.coin === 0 ? "free" : ""}">${ed.coin === 0 ? "0 Coin (FREE)" : `${ed.coin} Coin`}</span>
-        <span class="edition-sub">${ed.sub}</span>
-      </div>
-    </button>
-  `).join("");
-  wrap.querySelectorAll("[data-ed]").forEach(btn => {
-    btn.onclick = () => { selectedEditionKey = btn.dataset.ed; renderEditionCards(g); syncBuyButton(g); };
-  });
-}
-
-function syncBuyButton(g) {
-  const ed = getEditions(g).find(x => x.key === selectedEditionKey) || getEditions(g)[0];
-  const buyBtn = document.getElementById("gpBuyBtn");
-  buyBtn.textContent = ed.coin === 0 ? "⚡ Nhận FREE ngay" : `🛒 Mua ${ed.badge} (${ed.coin} Coin)`;
-  buyBtn.onclick = () => openConfirmBuy(g.name, ed);
-}
-
-function openGamePage(name, updateHash = true) {
+function openGamePage(name) {
   const g = games.find(x => x.name === name);
   if (!g) return;
   activeGameName = g.name;
   selectedEditionKey = "normal";
-  showView("game", { updateHash: false });
-  if (updateHash) location.hash = `#game/${encodeURIComponent(g.name)}`;
+  showView("game");
 
-  const owned = ownedBill(g.name);
   const isFree = g.coin === 0;
   const discountPct = isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`;
-  const sp = getGameSpecs(g);
-
   const offEl = document.getElementById("gpOffPrice");
   offEl.textContent = isFree ? "FREE (0 Coin)" : `${g.coin} Coin`;
   offEl.classList.toggle("free", isFree);
   document.getElementById("gpOffVnd").textContent = isFree ? "0đ" : moneyVND(g.coin * 1000);
   document.getElementById("gpSteamRef").textContent = moneyVND(g.steamPrice);
-  document.getElementById("gpSoldCount").textContent = getSoldCount(g.name).toLocaleString("vi-VN");
+  document.getElementById("gpSoldCount").textContent = g.baseSold.toLocaleString("vi-VN");
   document.getElementById("gpMode").textContent = g.mode;
 
   const img = document.getElementById("gpCover");
@@ -1310,210 +960,96 @@ function openGamePage(name, updateHash = true) {
   document.getElementById("gpBadges").innerHTML = `<span class="tag ${g.featured ? "hot" : ""}">${g.tag}</span> <span class="badge ${isFree ? "free" : ""}">${discountPct}</span> ${g.hasVH ? `<span class="vh-badge">VIỆT HÓA</span>` : ""}`;
   document.getElementById("gpTitle").textContent = g.name;
   document.getElementById("gpDev").textContent = g.dev;
-  document.getElementById("gpLang").textContent = g.hasVH ? "Có Việt hóa / Tiếng Anh" : "Tiếng Anh";
+  document.getElementById("gpLang").textContent = g.hasVH ? "Có Việt hóa" : "Tiếng Anh";
   document.getElementById("gpBio").textContent = g.bio;
   document.getElementById("gpTags").innerHTML = g.steamTags.map(t => `<span class="steam-tag">${t}</span>`).join("");
 
-  renderEditionCards(g);
-  syncBuyButton(g);
-  renderGameTabsContent(g);
+  const eds = getEditions(g);
+  const edWrap = document.getElementById("gpEditions");
+  const drawEds = () => {
+    edWrap.innerHTML = eds.map(ed => `
+      <button type="button" class="edition-card ${ed.key === selectedEditionKey ? "selected" : ""}" data-ed="${ed.key}">
+        <div class="edition-top"><span class="edition-name">${ed.title}</span><span class="edition-badge ${ed.badgeClass}">${ed.badge}</span></div>
+        <div class="edition-desc">${ed.desc}</div>
+        <div class="edition-price-row"><span class="edition-coin ${ed.coin === 0 ? "free" : ""}">${ed.coin === 0 ? "0 Coin (FREE)" : `${ed.coin} Coin`}</span><span class="edition-sub">${ed.sub}</span></div>
+      </button>
+    `).join("");
+    edWrap.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { selectedEditionKey = b.dataset.ed; drawEds(); syncBuy(); });
+  };
+  const syncBuy = () => {
+    const ed = eds.find(x => x.key === selectedEditionKey) || eds[0];
+    const btn = document.getElementById("gpBuyBtn");
+    btn.textContent = ed.coin === 0 ? "⚡ Nhận FREE ngay" : `🛒 Mua ${ed.badge} (${ed.coin} Coin)`;
+    btn.onclick = () => openConfirmBuy(g.name, ed);
+  };
+  drawEds(); syncBuy();
 
-  const viewBillBtn = document.getElementById("gpViewBillBtn");
-  if (owned) { viewBillBtn.style.display = ""; viewBillBtn.onclick = () => showBillByCode(owned.code); }
-  else viewBillBtn.style.display = "none";
+  document.getElementById("dtab-desc").innerHTML = `<p>${g.bio}</p><p>Giá tham khảo Steam: <b>${moneyVND(g.steamPrice)}</b>.</p>`;
+  document.getElementById("guideSteps").innerHTML = [
+    ["01", "Nhận TK", "Nhận thông tin tài khoản sau khi đặt."],
+    ["02", "Tải game", "Đăng nhập Steam và tải game về máy."],
+    ["03", "Offline Mode", "Bật chế độ ngoại tuyến trước khi chơi."],
+    ["04", "Chơi game", "Lưu Local Save trực tiếp trên ổ cứng."]
+  ].map(([n, t, d]) => `<div class="guide-step"><div class="num">${n}</div><h4>${t}</h4><p>${d}</p></div>`).join("");
+  document.getElementById("guideExtras").innerHTML = `<div class="guide-extra"><b>🔐 Steam Guard:</b> Nhận mã trên hệ thống hoặc nhắn Facebook shop.</div>`;
+  document.getElementById("dtab-reviews").innerHTML = `<div class="score-banner"><div><b>${g.name}</b><div style="color:#cbd5e1;font-size:13px;">Đánh giá tích cực từ người chơi Offline.</div></div><div class="score-num">88/100</div></div>`;
+  document.getElementById("gpSpecTbody").innerHTML = `<tr><td>HĐH</td><td>Windows 10/11 x64</td><td>Windows 11 x64</td></tr><tr><td>RAM</td><td>16 GB</td><td>32 GB</td></tr><tr><td>Lưu trữ</td><td>100 GB SSD</td><td>100 GB NVMe</td></tr>`;
+}
 
-  document.getElementById("gpSpecNote").textContent = `Cấu hình tham khảo cho ${g.name} (${g.mode}).`;
-  document.getElementById("gpSpecTbody").innerHTML = `
-    <tr><td>HĐH</td><td>${sp.osMin}</td><td>${sp.osRec}</td></tr>
-    <tr><td>Bộ xử lý</td><td>${sp.cpuMin}</td><td>${sp.cpuRec}</td></tr>
-    <tr><td>Bộ nhớ</td><td>${sp.ramMin}</td><td>${sp.ramRec}</td></tr>
-    <tr><td>Đồ họa</td><td>${sp.gpuMin}</td><td>${sp.gpuRec}</td></tr>
-    <tr><td>DirectX</td><td>${sp.dxMin}</td><td>${sp.dxRec}</td></tr>
-    <tr><td>Lưu trữ</td><td>${sp.storageMin}</td><td>${sp.storageRec}</td></tr>
-    <tr><td>Card âm thanh</td><td>${sp.audioMin}</td><td>${sp.audioRec}</td></tr>
-    <tr><td>Ghi chú thêm</td><td>${sp.noteMin}</td><td>${sp.noteRec}</td></tr>
+function openConfirmBuy(gameName, ed) {
+  if (!sessionUser) { toast("Vui lòng đăng nhập trước."); return openModal("authModal"); }
+  pendingBuy = { gameName, ed };
+  document.getElementById("confirmBuyTitle").textContent = "Xác nhận mua game";
+  document.getElementById("confirmBuySub").textContent = `${gameName} • ${ed.title}`;
+  document.getElementById("confirmBuyBody").innerHTML = `
+    <div class="row"><span>Coin hiện có:</span><strong>${profile?.coin ?? 0} Coin</strong></div>
+    <div class="row total"><span>Cần thanh toán:</span><span>${ed.coin === 0 ? "FREE (0 Coin)" : `${ed.coin} Coin`}</span></div>
   `;
-}
-
-function syncSpotlight() {
-  const spotImg = document.getElementById("spotCover");
-  spotImg.onerror = () => { spotImg.onerror = null; spotImg.src = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${GTA6_VODK.appId}/header.jpg`; };
-  spotImg.src = coverUrl(GTA6_VODK);
-  document.getElementById("spotDetailBtn").onclick = () => openGamePage(GTA6_VODK.name);
-  document.getElementById("heroGta6DetailBtn").onclick = () => openGamePage(GTA6_VODK.name);
-  document.getElementById("spotCoverWrap").onclick = () => openGamePage(GTA6_VODK.name);
-}
-
-function renderHeaderAndRole() {
-  const admin = isAdmin();
-  document.getElementById("userCoin").textContent = (profile?.coin ?? 0).toLocaleString("vi-VN");
-  document.getElementById("adminBadge").style.display = admin ? "inline-block" : "none";
-  document.getElementById("adminPanel").classList.toggle("show", admin);
-  document.getElementById("topupActionCol").style.display = admin ? "" : "none";
-  document.getElementById("topupSectionTitle").textContent = admin ? "Tất cả yêu cầu nạp Coin (Admin)" : "Lịch sử nạp Coin của bạn";
-  document.getElementById("billSectionTitle").textContent = admin ? "Tất cả lịch sử mua & TK Steam (Admin)" : "Game bạn đã mua & Tài khoản Steam";
-
-  const authBtn = document.getElementById("authBtn");
-  if (sessionUser) {
-    authBtn.textContent = `${profile?.username || sessionUser.email} (Đăng xuất)`;
-    authBtn.onclick = async () => { await sb.auth.signOut(); toast("Đã đăng xuất."); };
-  } else {
-    authBtn.textContent = "Đăng nhập / Đăng ký";
-    authBtn.onclick = () => openModal("authModal");
-  }
-}
-
-async function refreshCloudData() {
-  if (!sessionUser) {
-    profile = null; topups = []; bills = [];
-    renderHeaderAndRole(); renderTopups(); renderBills(); renderGames(); syncSpotlight();
-    if (activeGameName) openGamePage(activeGameName, false);
-    return;
-  }
-  const [{ data: p }, { data: t }, { data: b }] = await Promise.all([
-    sb.from("profiles").select("*").eq("id", sessionUser.id).single(),
-    sb.from("topups").select("*").order("created_at", { ascending: false }),
-    sb.from("bills").select("*").order("created_at", { ascending: false })
-  ]);
-  profile = p || null; topups = t || []; bills = b || [];
-  renderHeaderAndRole(); renderTopups(); renderBills(); renderGames(); syncSpotlight();
-  if (activeGameName) openGamePage(activeGameName, false);
-}
-
-function subscribeRealtime() {
-  if (realtimeChannel) sb.removeChannel(realtimeChannel);
-  if (!sessionUser) return;
-  realtimeChannel = sb.channel("rz-sync")
-    .on("postgres_changes", { event: "*", schema: "public", table: "profiles" }, refreshCloudData)
-    .on("postgres_changes", { event: "*", schema: "public", table: "topups" }, refreshCloudData)
-    .on("postgres_changes", { event: "*", schema: "public", table: "bills" }, refreshCloudData)
-    .subscribe();
-}
-
-const tabLogin = document.getElementById("tabLogin");
-const tabRegister = document.getElementById("tabRegister");
-tabLogin.onclick = () => { authMode = "login"; tabLogin.classList.add("active"); tabRegister.classList.remove("active"); document.getElementById("usernameField").style.display = "none"; document.getElementById("authSubmitBtn").textContent = "Đăng nhập"; };
-tabRegister.onclick = () => { authMode = "register"; tabRegister.classList.add("active"); tabLogin.classList.remove("active"); document.getElementById("usernameField").style.display = "block"; document.getElementById("authSubmitBtn").textContent = "Tạo tài khoản"; };
-
-document.getElementById("authSubmitBtn").onclick = async () => {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPass").value.trim();
-  const username = document.getElementById("authUsername").value.trim();
-  if (!email || !password) return toast("Nhập đủ email và mật khẩu.");
-  const res = authMode === "register"
-    ? await sb.auth.signUp({ email, password, options: { data: { username } } })
-    : await sb.auth.signInWithPassword({ email, password });
-  if (res.error) return toast(res.error.message);
-  toast(authMode === "register" ? "Đăng ký xong." : "Đăng nhập thành công.");
-  closeModal("authModal");
-};
-
-document.getElementById("googleLoginBtn").onclick = async () => {
-  const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + window.location.pathname } });
-  if (error) toast(error.message);
-};
-
-function buildVietQrUrl(amountVND, memo) {
-  return `https://img.vietqr.io/image/${BANK_INFO.bankCode}-${BANK_INFO.accountNo}-compact2.png?amount=${encodeURIComponent(amountVND)}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(BANK_INFO.accountName)}`;
-}
-function setQrWithFallback(amountVND, memo) {
-  const img = document.getElementById("qrImg");
-  const vietQrUrl = buildVietQrUrl(amountVND, memo);
-  img.onerror = () => { if (img.dataset.step === "static") { img.dataset.step = "vietqr"; img.src = vietQrUrl; } else img.onerror = null; };
-  img.dataset.step = "static"; img.src = BANK_INFO.staticQr;
-}
-function updateTopupInfo() {
-  const uname = profile?.username || sessionUser?.email || "khach";
-  const coin = Number(document.getElementById("topupAmount").value || 50);
-  const vnd = coin * BANK_INFO.vndPerCoin;
-  const gameNote = document.getElementById("topupGameNote").value.trim() || "Nạp Coin REDZONE";
-  const memo = `${currentTransferCode} ${uname}`;
-  document.getElementById("qrCaption").textContent = `${BANK_INFO.bankName} • ${BANK_INFO.accountName} • ${BANK_INFO.accountNo}`;
-  document.getElementById("topupInfo").innerHTML = `
-    <div class="row"><span>Ngân hàng:</span><strong>${BANK_INFO.bankName}</strong></div>
-    <div class="row"><span>Chủ TK:</span><strong>${BANK_INFO.accountName}</strong></div>
-    <div class="row"><span>Số TK:</span><strong class="bill-code">${BANK_INFO.accountNo}</strong></div>
-    <div class="row"><span>Mã CK:</span><strong class="bill-code">${currentTransferCode}</strong></div>
-    <div class="row"><span>Nội dung CK:</span><strong class="bill-code">${memo}</strong></div>
-    <div class="row"><span>Ghi chú:</span><span class="note-chip">${gameNote}</span></div>
-    <div class="row total"><span>Thanh toán:</span><span>${moneyVND(vnd)} (${coin} Coin)</span></div>
+  document.getElementById("confirmBuyActions").innerHTML = `
+    <button class="btn btn-outline btn-sm" type="button" data-close="confirmBuyModal">Hủy</button>
+    <button class="btn btn-green btn-sm" type="button" id="doBuyBtn">Xác nhận</button>
   `;
-  setQrWithFallback(vnd, memo);
+  document.querySelector("#confirmBuyActions [data-close]").onclick = () => closeModal("confirmBuyModal");
+  document.getElementById("doBuyBtn").onclick = async () => {
+    const coin = Number(profile?.coin ?? 0);
+    if (coin < ed.coin) { closeModal("confirmBuyModal"); toast("Không đủ Coin."); return openTopupModal(gameName); }
+    const code = "BILL" + Math.floor(100000 + Math.random() * 900000);
+    const acc = `steam_off_${Math.floor(100 + Math.random() * 899)} / Pass@2026`;
+    if (ed.coin > 0) await sb.from("profiles").update({ coin: coin - ed.coin }).eq("id", sessionUser.id);
+    await sb.from("bills").insert({ code, user_id: sessionUser.id, username: profile?.username || sessionUser.email, game_name: `${gameName} [${ed.badge}]`, steam_acc: acc, coin_spent: ed.coin });
+    closeModal("confirmBuyModal"); toast("Đã tạo bill " + code); refreshCloudData();
+  };
+  openModal("confirmBuyModal");
 }
-function openTopupModal(prefillGame = "") {
-  if (!sessionUser) { toast("Vui lòng đăng nhập trước khi nạp Coin."); return openModal("authModal"); }
-  currentTransferCode = "NAP" + Math.floor(100000 + Math.random() * 900000);
-  if (prefillGame) document.getElementById("topupGameNote").value = prefillGame;
-  updateTopupInfo(); openModal("topupModal");
-}
-document.getElementById("openTopupBtn").onclick = () => openTopupModal();
-document.getElementById("topupAmount").onchange = updateTopupInfo;
-document.getElementById("topupGameNote").oninput = updateTopupInfo;
-document.getElementById("copyTransferBtn").onclick = async () => { await navigator.clipboard?.writeText(currentTransferCode); toast("Đã copy Mã CK."); };
-document.getElementById("createTopupReqBtn").onclick = async () => {
-  if (!sessionUser) return openModal("authModal");
-  const coin = Number(document.getElementById("topupAmount").value || 50);
-  const gameNote = document.getElementById("topupGameNote").value.trim() || "Nạp Coin REDZONE";
-  const { error } = await sb.from("topups").insert({ code: currentTransferCode, user_id: sessionUser.id, username: profile?.username || sessionUser.email, coin, note: gameNote, status: "pending" });
-  if (error) return toast("Lỗi tạo yêu cầu: " + error.message);
-  toast("Đã tạo yêu cầu nạp " + currentTransferCode); closeModal("topupModal"); refreshCloudData();
-};
 
-function filteredGames() {
+function renderGames() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   const cat = document.getElementById("category").value;
   const vh = document.getElementById("vhFilter").value;
   const sort = document.getElementById("sortPrice").value;
+
   let list = games.filter(g => {
-    const matchQ = !q || g.name.toLowerCase().includes(q) || g.tag.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q);
-    const matchCat = cat === "all" || g.category === cat;
-    const matchVh = vh === "all" || (vh === "vi" ? g.hasVH : !g.hasVH);
-    return matchQ && matchCat && matchVh;
+    if (q && !g.name.toLowerCase().includes(q) && !g.desc.toLowerCase().includes(q)) return false;
+    if (cat !== "all" && g.category !== cat) return false;
+    if (vh === "vi" && !g.hasVH) return false;
+    if (vh === "en" && g.hasVH) return false;
+    return true;
   });
   if (sort === "asc") list = [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.coin - b.coin);
-  else if (sort === "desc") list = [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.coin - a.coin);
-  return list;
-}
+  if (sort === "desc") list = [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.coin - a.coin);
 
-function renderPagination(totalItems, totalPages) {
-  const pag = document.getElementById("pagination");
-  if (totalItems <= GAMES_PER_PAGE) { pag.innerHTML = ""; return; }
-  let html = `<button type="button" class="page-btn" data-pg="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>← Trước</button>`;
-  for (let p = 1; p <= totalPages; p++) {
-    html += `<button type="button" class="page-btn ${p === currentPage ? "active" : ""}" data-pg="${p}">${p}</button>`;
-  }
-  const endIdx = Math.min(currentPage * GAMES_PER_PAGE, totalItems);
-  html += `<button type="button" class="page-btn" data-pg="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>Tiếp theo →</button>`;
-  html += `<span class="page-info">Hiển thị ${(currentPage - 1) * GAMES_PER_PAGE + 1}–${endIdx} / ${totalItems} game</span>`;
-  pag.innerHTML = html;
-  pag.querySelectorAll("[data-pg]").forEach(btn => {
-    btn.onclick = () => {
-      if (btn.disabled) return;
-      currentPage = Number(btn.dataset.pg);
-      renderGames();
-      document.getElementById("games")?.scrollIntoView({ behavior: "smooth" });
-    };
-  });
-}
-
-function renderGames() {
-  const list = filteredGames();
   const totalPages = Math.max(1, Math.ceil(list.length / GAMES_PER_PAGE));
-  if (currentPage > totalPages) currentPage = totalPages;
-  if (currentPage < 1) currentPage = 1;
-  const start = (currentPage - 1) * GAMES_PER_PAGE;
-  const pageItems = list.slice(start, start + GAMES_PER_PAGE);
+  if (currentPage > totalPages) currentPage = 1;
+  const slice = list.slice((currentPage - 1) * GAMES_PER_PAGE, currentPage * GAMES_PER_PAGE);
 
   document.getElementById("gameCount").textContent = `${list.length} game • Trang ${currentPage}/${totalPages}`;
-  const grid = document.getElementById("gameGrid");
-  grid.innerHTML = pageItems.map(g => {
+  document.getElementById("gameGrid").innerHTML = slice.map(g => {
     const owned = ownedBill(g.name);
     const isFree = g.coin === 0;
     const discountPct = isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`;
-    const sold = getSoldCount(g.name).toLocaleString("vi-VN");
+    const offText = isFree ? "FREE (0 Coin / 0đ)" : `${g.coin} Coin • ${moneyVND(g.coin * 1000)}`;
     return `
-      <article class="game ${g.featured ? "featured-top" : ""} ${g.gta6Snow ? "gta6-snow" : ""}">
-        ${g.gta6Snow ? `<div class="snow-fx-layer"></div>` : ""}
+      <article class="game ${g.featured ? "featured-top" : ""}">
         <div class="cover-wrap" data-detail="${g.name}">
           <img src="${coverUrl(g)}" alt="${g.name}" loading="lazy" onerror="this.onerror=null;this.src='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg';">
           <div class="media-badges">
@@ -1522,190 +1058,119 @@ function renderGames() {
           </div>
         </div>
         <div class="game-body">
-          <div class="meta-row">
-            <span class="tag ${g.featured ? "hot" : ""}">${g.tag}</span>
-            <span class="mode">${g.mode}</span>
-          </div>
+          <div class="meta-row"><span class="tag ${g.featured ? "hot" : ""}">${g.tag}</span><span>${g.mode}</span></div>
           <h3 data-detail="${g.name}">${g.name}</h3>
           <p>${g.desc}</p>
-          <div class="steam-tags">${g.steamTags.map(t => `<span class="steam-tag">${t}</span>`).join("")}</div>
+          <div class="off-price-box">
+            <span class="off-price-label">Giá OFF:</span>
+            <span class="off-price-value ${isFree ? "free" : ""}">${offText}</span>
+          </div>
           <div class="price-row">
-            <div class="sales-stat">
-              <span>Đã mua: <strong>${sold}</strong> lượt</span>
-              ${owned ? `<span class="owned-pill">✓ Đã mua</span>` : ""}
-            </div>
-            <button class="btn btn-outline btn-sm" type="button" data-detail="${g.name}">Chi tiết</button>
+            <span class="sales-stat">Đã mua: <b>${g.baseSold.toLocaleString("vi-VN")}</b> ${owned ? `<span class="owned-pill">✓ Đã mua</span>` : ""}</span>
+            <button class="btn btn-sm btn-outline" type="button" data-detail="${g.name}">Chi tiết</button>
           </div>
         </div>
       </article>
     `;
   }).join("");
 
-  grid.querySelectorAll(".game.gta6-snow").forEach(card => {
-    card.addEventListener("mousemove", e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
-      card.style.setProperty("--my", `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
-    });
-    card.addEventListener("mouseleave", () => { card.style.removeProperty("--mx"); card.style.removeProperty("--my"); });
-  });
-  grid.querySelectorAll("[data-detail]").forEach(el => { el.onclick = () => openGamePage(el.dataset.detail); });
-  renderPagination(list.length, totalPages);
-}
-
-["search", "category", "vhFilter", "sortPrice"].forEach(id => {
-  const el = document.getElementById(id);
-  el.addEventListener("input", () => { currentPage = 1; renderGames(); });
-  el.addEventListener("change", () => { currentPage = 1; renderGames(); });
-});
-
-function openConfirmBuy(name, edition) {
-  const g = games.find(x => x.name === name);
-  if (!g || !edition) return;
-  if (!sessionUser) { toast("Vui lòng đăng nhập trước khi mua."); return openModal("authModal"); }
-  pendingBuy = { game: g, edition };
-  const currentCoin = profile?.coin ?? 0;
-  const enough = currentCoin >= edition.coin;
-  document.getElementById("confirmBuyTitle").textContent = `Xác nhận • ${edition.badge}`;
-  document.getElementById("confirmBuySub").textContent = edition.desc;
-  document.getElementById("confirmBuyBody").innerHTML = `
-    <div class="row"><span>Game:</span><strong>${g.name}</strong></div>
-    <div class="row"><span>Gói chọn:</span><strong>${edition.title}</strong></div>
-    <div class="row"><span>Coin hiện có:</span><strong>${currentCoin} Coin</strong></div>
-    <div class="row total"><span>Thanh toán:</span><span>${edition.coin === 0 ? "FREE" : `${edition.coin} Coin`}</span></div>
-  `;
-  const actions = document.getElementById("confirmBuyActions");
-  actions.innerHTML = `<button class="btn btn-outline btn-sm" type="button" data-close="confirmBuyModal">Hủy</button>`;
-  actions.querySelector("[data-close]").onclick = () => closeModal("confirmBuyModal");
-
-  if (!enough) {
-    const needTopup = document.createElement("button");
-    needTopup.className = "btn btn-amber btn-sm";
-    needTopup.textContent = "🪙 Nạp thêm Coin";
-    needTopup.onclick = () => { closeModal("confirmBuyModal"); openTopupModal(`${g.name} (${edition.badge})`); };
-    actions.appendChild(needTopup);
-  } else {
-    const okBtn = document.createElement("button");
-    okBtn.className = "btn btn-green btn-sm";
-    okBtn.textContent = edition.coin === 0 ? "Nhận FREE ngay" : "Xác nhận mua";
-    okBtn.onclick = executeBuy;
-    actions.appendChild(okBtn);
-  }
-  openModal("confirmBuyModal");
-}
-
-async function executeBuy() {
-  if (!pendingBuy) return;
-  const { game: g, edition: ed } = pendingBuy;
-  const billCode = "RZ" + Math.floor(100000 + Math.random() * 900000);
-  const res = await sb.rpc("buy_game_secure", { p_game_name: g.name, p_bill_code: billCode, p_package_type: ed.key });
-  if (res.error) return toast("Thao tác thất bại: " + res.error.message);
-  closeModal("confirmBuyModal");
-  toast("Thành công! Bill: " + billCode);
-  await refreshCloudData();
-  const row = Array.isArray(res.data) ? res.data[0] : res.data;
-  if (row) showBillObject({
-    code: row.code || billCode,
-    username: profile?.username || sessionUser.email,
-    game_name: row.game_name || `${g.name} [${ed.badge}]`,
-    coin: row.coin ?? ed.coin,
-    steam_user: row.steam_user,
-    steam_pass: row.steam_pass,
-    created_at: new Date().toISOString()
-  });
+  document.querySelectorAll("#gameGrid [data-detail]").forEach(el => el.onclick = () => openGamePage(el.dataset.detail));
+  document.getElementById("pagination").innerHTML = totalPages <= 1 ? "" : Array.from({ length: totalPages }, (_, i) => i + 1)
+    .map(p => `<button class="page-btn ${p === currentPage ? "active" : ""}" type="button" data-pg="${p}">${p}</button>`).join("");
+  document.querySelectorAll("#pagination [data-pg]").forEach(b => b.onclick = () => { currentPage = Number(b.dataset.pg); renderGames(); });
 }
 
 function renderTopups() {
-  const tbody = document.getElementById("topupTbody");
-  const q = (document.getElementById("adminSearchInput")?.value || "").trim().toLowerCase();
-  const admin = isAdmin();
-  const list = topups.filter(t => !q || `${t.code} ${t.username} ${t.note}`.toLowerCase().includes(q));
-  if (!list.length) { tbody.innerHTML = `<tr><td colspan="${admin ? 7 : 6}" style="color:var(--muted);">Chưa có yêu cầu nạp Coin.</td></tr>`; return; }
-  tbody.innerHTML = list.map(t => `
+  const tb = document.getElementById("topupTbody");
+  if (!sessionUser) { tb.innerHTML = `<tr><td colspan="6">Đăng nhập để xem lịch sử nạp.</td></tr>`; return; }
+  tb.innerHTML = topups.length ? topups.map(t => `
     <tr>
       <td class="bill-code">${t.code}</td><td>${t.username || "-"}</td><td><span class="note-chip">${t.note || "-"}</span></td>
-      <td><strong>${t.coin} Coin</strong></td>
-      <td class="${t.status === "approved" ? "status-ok" : "status-wait"}">${t.status === "approved" ? "Đã duyệt" : "Chờ duyệt"}</td>
-      <td>${fmtDate(t.created_at)}</td>
-      ${admin ? `<td>${t.status === "pending" ? `<button class="btn btn-green btn-sm" type="button" data-approve="${t.code}">Duyệt</button>` : "-"}</td>` : ""}
+      <td><b>${t.coin} Coin</b></td><td class="${t.status === "approved" ? "status-ok" : "status-wait"}">${t.status === "approved" ? "✓ Đã duyệt" : "⏳ Chờ duyệt"}</td><td>${fmtDate(t.created_at)}</td>
     </tr>
-  `).join("");
-  tbody.querySelectorAll("[data-approve]").forEach(btn => { btn.onclick = () => approveTopupCode(btn.dataset.approve); });
+  `).join("") : `<tr><td colspan="6">Chưa có yêu cầu nạp.</td></tr>`;
 }
 
 function renderBills() {
-  const tbody = document.getElementById("billTbody");
-  const q = (document.getElementById("adminSearchInput")?.value || "").trim().toLowerCase();
-  const list = bills.filter(b => !q || `${b.code} ${b.username} ${b.game_name} ${b.note}`.toLowerCase().includes(q));
-  if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Chưa có game đã mua.</td></tr>`; return; }
-  tbody.innerHTML = list.map(b => `
+  const tb = document.getElementById("billTbody");
+  if (!sessionUser) { tb.innerHTML = `<tr><td colspan="7">Đăng nhập để xem game đã mua.</td></tr>`; return; }
+  tb.innerHTML = bills.length ? bills.map(b => `
     <tr>
-      <td class="bill-code">${b.code}</td><td>${b.username || "-"}</td><td><span class="note-chip">${b.note || b.game_name}</span></td>
-      <td><span class="acc-chip">${b.steam_user || "-"} / ${b.steam_pass || "-"}</span></td>
-      <td><strong>${b.coin === 0 ? "FREE" : `${b.coin} Coin`}</strong></td>
-      <td>${fmtDate(b.created_at)}</td>
-      <td><button class="btn btn-outline btn-sm" type="button" data-showbill="${b.code}">Xem Bill</button></td>
+      <td class="bill-code">${b.code}</td><td>${b.username || "-"}</td><td>${b.game_name}</td>
+      <td><span class="acc-chip">${b.steam_acc || "-"}</span></td><td><b>${b.coin_spent} Coin</b></td><td>${fmtDate(b.created_at)}</td>
+      <td><button class="btn btn-sm btn-outline" type="button" data-bill="${b.code}">Xem</button></td>
     </tr>
-  `).join("");
-  tbody.querySelectorAll("[data-showbill]").forEach(btn => { btn.onclick = () => showBillByCode(btn.dataset.showbill); });
+  `).join("") : `<tr><td colspan="7">Chưa mua game nào.</td></tr>`;
+  tb.querySelectorAll("[data-bill]").forEach(btn => btn.onclick = () => {
+    const b = bills.find(x => x.code === btn.dataset.bill);
+    if (!b) return;
+    lastBillText = `${b.code} - ${b.game_name} - ${b.coin_spent} Coin`;
+    lastAccText = b.steam_acc || "";
+    document.getElementById("billDetail").innerHTML = `<div class="row"><span>Mã Bill:</span><strong class="bill-code">${b.code}</strong></div><div class="row"><span>Game:</span><strong>${b.game_name}</strong></div><div class="row"><span>TK / MK:</span><strong>${b.steam_acc || "-"}</strong></div>`;
+    openModal("billModal");
+  });
 }
 
-function showBillByCode(code) { const b = bills.find(x => x.code === code); if (b) showBillObject(b); }
-function extractZaloLink(text = "") { const m = String(text).match(/(?:0|\+?84)\d{8,10}/); return m ? `https://zalo.me/${m[0].replace(/^\+/, "")}` : ""; }
-function showBillObject(b) {
-  const accInfo = b.steam_user || "-", passOrNote = b.steam_pass || "-", zaloUrl = extractZaloLink(`${accInfo} ${passOrNote}`);
-  lastAccText = `TK/Liên hệ: ${accInfo} | MK/Ghi chú: ${passOrNote}`;
-  lastBillText = `Bill ${b.code} | ${b.game_name} | ${b.coin === 0 ? "FREE" : `${b.coin} Coin`} | ${lastAccText}`;
-  document.getElementById("billDetail").innerHTML = `
-    <div class="row"><span>Mã Bill:</span><strong class="bill-code">${b.code}</strong></div>
-    <div class="row"><span>Tài khoản:</span><strong>${b.username || "-"}</strong></div>
-    <div class="row"><span>Game:</span><strong>${b.game_name}</strong></div>
-    <div class="row"><span>Thanh toán:</span><strong>${b.coin === 0 ? "FREE" : `${b.coin} Coin`}</strong></div>
-    <div class="row"><span>Thời gian:</span><span>${fmtDate(b.created_at)}</span></div>
-    <div class="acc-box">
-      <div><strong>Tài khoản / Thông tin truy cập:</strong> <code>${accInfo}</code></div>
-      <div><strong>Mật khẩu / Ghi chú:</strong> <code>${passOrNote}</code></div>
-      ${zaloUrl ? `<div style="margin-top:8px;"><a class="btn btn-outline btn-sm" href="${zaloUrl}" target="_blank" rel="noopener">💬 Mở Zalo hỗ trợ</a></div>` : ""}
-    </div>
-  `;
-  openModal("billModal");
-}
+document.getElementById("copyAccBtn").onclick = async () => { await navigator.clipboard?.writeText(lastAccText); toast("Đã copy TK/MK."); };
+document.getElementById("copyBillBtn").onclick = async () => { await navigator.clipboard?.writeText(lastBillText); toast("Đã copy Bill."); };
 
-document.getElementById("copyAccBtn").onclick = async () => { await navigator.clipboard?.writeText(lastAccText); toast("Đã copy TK / MK."); };
-document.getElementById("copyBillBtn").onclick = async () => { await navigator.clipboard?.writeText(lastBillText); toast("Đã copy thông tin Bill."); };
-
-async function approveTopupCode(code) {
-  const clean = (code || "").trim().toUpperCase();
-  if (!clean) return toast("Nhập Mã CK cần duyệt.");
-  const { error } = await sb.rpc("approve_topup", { p_code: clean });
-  if (error) return toast("Lỗi duyệt: " + error.message);
-  toast("Đã duyệt & cộng Coin cho " + clean); refreshCloudData();
+function openTopupModal(prefill = "") {
+  if (!sessionUser) { toast("Vui lòng đăng nhập."); return openModal("authModal"); }
+  currentTransferCode = "NAP" + Math.floor(100000 + Math.random() * 900000);
+  if (prefill) document.getElementById("topupGameNote").value = prefill;
+  const coin = Number(document.getElementById("topupAmount").value || 50);
+  document.getElementById("topupInfo").innerHTML = `<div class="row"><span>Mã CK:</span><strong class="bill-code">${currentTransferCode}</strong></div><div class="row total"><span>Thanh toán:</span><span>${moneyVND(coin * 1000)} (${coin} Coin)</span></div>`;
+  openModal("topupModal");
 }
-document.getElementById("approveByCodeBtn").onclick = () => approveTopupCode(document.getElementById("approveCodeInput").value);
-document.getElementById("directAddCoinBtn").onclick = async () => {
-  const username = document.getElementById("directUserInput").value.trim(), coin = Number(document.getElementById("directCoinInput").value);
-  if (!username || !coin || coin <= 0) return toast("Nhập username và số Coin hợp lệ.");
-  const { error } = await sb.rpc("admin_add_coin", { p_username: username, p_coin: coin });
-  if (error) return toast("Lỗi cộng Coin: " + error.message);
-  toast(`Đã cộng ${coin} Coin cho ${username}`); refreshCloudData();
+document.getElementById("openTopupBtn").onclick = () => openTopupModal();
+document.getElementById("pageTopupBtn").onclick = () => openTopupModal();
+document.getElementById("copyTransferBtn").onclick = async () => { await navigator.clipboard?.writeText(currentTransferCode); toast("Đã copy Mã CK."); };
+document.getElementById("createTopupReqBtn").onclick = async () => {
+  const coin = Number(document.getElementById("topupAmount").value || 50);
+  const note = document.getElementById("topupGameNote").value.trim() || "Nạp Coin REDZONE";
+  await sb.from("topups").insert({ code: currentTransferCode, user_id: sessionUser.id, username: profile?.username || sessionUser.email, coin, note, status: "pending" });
+  closeModal("topupModal"); toast("Đã tạo yêu cầu nạp."); refreshCloudData();
 };
-document.getElementById("adminSearchInput").addEventListener("input", () => { renderTopups(); renderBills(); });
 
-function checkHashRoute() {
-  if (location.hash === "#topups") showView("topups", { updateHash: false });
-  else if (location.hash === "#bills") showView("bills", { updateHash: false });
-  else if (location.hash.startsWith("#game/")) {
-    const decoded = decodeURIComponent(location.hash.slice(6));
-    if (games.some(g => g.name === decoded)) openGamePage(decoded, false);
+document.getElementById("tabLogin").onclick = () => { authMode = "login"; document.getElementById("usernameField").style.display = "none"; document.getElementById("authSubmitBtn").textContent = "Đăng nhập"; };
+document.getElementById("tabRegister").onclick = () => { authMode = "register"; document.getElementById("usernameField").style.display = "block"; document.getElementById("authSubmitBtn").textContent = "Tạo tài khoản"; };
+document.getElementById("authSubmitBtn").onclick = async () => {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPass").value.trim();
+  const username = document.getElementById("authUsername").value.trim();
+  const res = authMode === "register" ? await sb.auth.signUp({ email, password, options: { data: { username } } }) : await sb.auth.signInWithPassword({ email, password });
+  if (res.error) return toast(res.error.message);
+  closeModal("authModal"); toast("Thành công.");
+};
+document.getElementById("googleLoginBtn").onclick = async () => { await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + window.location.pathname } }); };
+
+async function refreshCloudData() {
+  document.getElementById("userCoin").textContent = (profile?.coin ?? 0).toLocaleString("vi-VN");
+  const authBtn = document.getElementById("authBtn");
+  if (sessionUser) {
+    authBtn.textContent = `${profile?.username || sessionUser.email} (Đăng xuất)`;
+    authBtn.onclick = async () => { await sb.auth.signOut(); toast("Đã đăng xuất."); };
+    const [{ data: p }, { data: t }, { data: b }] = await Promise.all([
+      sb.from("profiles").select("*").eq("id", sessionUser.id).single(),
+      sb.from("topups").select("*").order("created_at", { ascending: false }),
+      sb.from("bills").select("*").order("created_at", { ascending: false })
+    ]);
+    profile = p || profile; topups = t || []; bills = b || [];
+    document.getElementById("userCoin").textContent = (profile?.coin ?? 0).toLocaleString("vi-VN");
+    document.getElementById("adminBadge").style.display = isAdmin() ? "inline-block" : "none";
+    document.getElementById("adminPanel").classList.toggle("show", isAdmin());
+    document.getElementById("topupActionCol").style.display = isAdmin() ? "" : "none";
+  } else {
+    profile = null; topups = []; bills = [];
+    authBtn.textContent = "Đăng nhập / Đăng ký";
+    authBtn.onclick = () => openModal("authModal");
   }
+  renderGames(); renderTopups(); renderBills();
 }
-window.addEventListener("hashchange", checkHashRoute);
 
-syncSpotlight(); renderGames(); checkHashRoute();
-const { data: { session } } = await sb.auth.getSession();
-sessionUser = session?.user || null;
-await refreshCloudData(); subscribeRealtime();
-sb.auth.onAuthStateChange(async (_event, newSession) => { sessionUser = newSession?.user || null; await refreshCloudData(); subscribeRealtime(); });
+["search", "category", "vhFilter", "sortPrice"].forEach(id => document.getElementById(id).addEventListener("input", () => { currentPage = 1; renderGames(); }));
+sb.auth.onAuthStateChange((_, s) => { sessionUser = s?.user || null; refreshCloudData(); });
+sb.auth.getSession().then(({ data }) => { sessionUser = data?.session?.user || null; refreshCloudData(); });
 </script>
 </body>
 </html>
