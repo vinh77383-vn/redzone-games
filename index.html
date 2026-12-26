@@ -15,7 +15,6 @@
       --green: #16a34a;
       --green-2: #22c55e;
       --amber: #f59e0b;
-      --blue: #2563eb;
       --radius: 14px;
     }
 
@@ -29,7 +28,6 @@
       overflow-x: hidden;
     }
 
-    /* Canvas nền núi tuyết + ngày/đêm + ông già Noel */
     #snowSceneCanvas {
       position: fixed;
       inset: 0;
@@ -42,7 +40,7 @@
     }
     #snowSceneCanvas.off { opacity: 0; }
 
-    /* 1. Dải đèn màu nằm trên cùng nhất */
+    /* 1. Dải đèn màu trên cùng nhất */
     .holiday-lights {
       position: sticky;
       top: 0;
@@ -73,7 +71,6 @@
 
     .wrap { width: min(1180px, 92vw); margin: 0 auto; }
 
-    /* Header nằm ngay dưới dải đèn */
     header {
       position: sticky;
       top: 28px;
@@ -91,25 +88,44 @@
       flex-wrap: wrap;
     }
 
-    /* 2. Chữ REDZONE GAMES đổi màu + phát sáng */
+    /* 2. Logo phát sáng kiểu mẫu: REDZONE đỏ glow, GAMES trắng glow */
     header a.brand,
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-weight: 900;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       text-decoration: none;
-      font-size: 19px;
-      background: linear-gradient(90deg, #ff4d4d, #fde047, #22c55e, #38bdf8, #e879f9, #ff4d4d);
-      background-size: 260% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.7)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.6));
-      animation: brandShift 3s linear infinite;
+      font-size: 20px;
+      line-height: 1;
     }
-    @keyframes brandShift {
-      0% { background-position: 0% center; }
-      100% { background-position: 260% center; }
+    .brand-red {
+      color: #ff3b3b;
+      text-shadow:
+        0 0 8px rgba(255, 59, 59, 0.9),
+        0 0 18px rgba(239, 68, 68, 0.72),
+        0 0 32px rgba(220, 38, 38, 0.48);
+      animation: redGlowPulse 2.4s ease-in-out infinite alternate;
+    }
+    .brand-white {
+      color: #ffffff;
+      text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(226, 232, 240, 0.42);
+    }
+    @keyframes redGlowPulse {
+      from {
+        text-shadow:
+          0 0 6px rgba(255, 59, 59, 0.75),
+          0 0 14px rgba(239, 68, 68, 0.55);
+      }
+      to {
+        text-shadow:
+          0 0 11px rgba(255, 77, 77, 1),
+          0 0 24px rgba(239, 68, 68, 0.85),
+          0 0 38px rgba(220, 38, 38, 0.62);
+      }
     }
 
     main, section, footer, .float-controls, .floating-fb, .modal-bg, .toast {
@@ -147,7 +163,6 @@
       font-weight: 700;
     }
 
-    /* Nút + bông tuyết */
     .btn, .page-btn, .float-pill, .floating-fb, .tab-btn, .dtab-btn {
       position: relative;
       overflow: hidden;
@@ -203,7 +218,7 @@
     .breadcrumb { color: var(--muted); font-size: 13px; }
     .count-pill { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #e0f2fe; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 
-    /* 3. Badge FREE & VIỆT HÓA đậm, rõ nét, không bị nhạt */
+    /* 3. Badge FREE & VIỆT HÓA đậm rõ, không bị nhạt */
     .tag, .badge, .vh-badge, .steam-tag, .owned-pill, .free-pill {
       display: inline-flex;
       align-items: center;
@@ -232,7 +247,6 @@
     .owned-pill { background: #166534; color: #dcfce7; border: 1px solid #4ade80; }
     .steam-tag { background: rgba(15, 23, 42, 0.9); color: #e2e8f0; border: 1px solid var(--line); }
 
-    /* Chi tiết game */
     .game-page-grid { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; margin-bottom: 24px; }
     @media (max-width: 900px) { .game-page-grid { grid-template-columns: 1fr; } }
     .game-media-card, .edition-panel, .detail-tabs-card, .specs-card, .spotlight-card, .contact-box, .bill-table-wrap, .modal, .admin-panel {
@@ -284,16 +298,9 @@
     .guide-step .num { font-weight: 900; color: #38bdf8; }
     .guide-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
     .guide-extra { background: rgba(2, 6, 23, 0.45); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 13px; }
-    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
-    @media (max-width: 640px) { .pros-cons { grid-template-columns: 1fr; } }
-    .pros-box, .cons-box { background: rgba(2, 6, 23, 0.55); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
     .score-banner { display: flex; justify-content: space-between; align-items: center; padding: 14px; border-radius: 12px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); margin: 14px 0; }
     .score-num { font-size: 24px; font-weight: 900; color: #38bdf8; }
-    .faq-item { background: rgba(2, 6, 23, 0.5); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-    .faq-q { font-weight: 700; margin-bottom: 4px; }
-    .faq-a { margin: 0; color: var(--muted); font-size: 13px; }
 
-    /* Hero & Catalog */
     .hero { padding: 36px 0 22px; }
     .hero-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 24px; align-items: center; }
     @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
@@ -345,7 +352,6 @@
     .game-body h3 { margin: 0; font-size: 15px; cursor: pointer; }
     .game-body p { margin: 0; font-size: 12px; color: var(--muted); }
 
-    /* Hộp Giá Game Offline ngay ngoài kho game */
     .off-price-box {
       display: flex;
       align-items: center;
@@ -417,7 +423,7 @@
 
 <header>
   <div class="wrap nav-wrap">
-    <a class="brand" id="brandHomeLink" href="#store">🎅 REDZONE GAMES</a>
+    <a class="brand" id="brandHomeLink" href="#store">🎅 <span class="brand-red">REDZONE</span> <span class="brand-white">GAMES</span></a>
     <nav>
       <a href="#games" data-route="store" class="nav-active">Kho game</a>
       <a href="#topups" data-route="topups">Lịch sử nạp</a>
@@ -571,7 +577,7 @@
       <div>
         <div class="eyebrow">🎅 ĐỨNG ĐẦU MÙA LỄ • GTA VI (V.O.D.K) ĐANG MỞ FREE</div>
         <h1>GTA VI <span style="color:#fcd34d">V.O.D.K</span><br>NHẬN <span style="color:#22c55e">FREE</span> NGAY HÔM NAY.</h1>
-        <p>Kho game Steam Offline • Đèn màu trên đỉnh, chữ REDZONE GAMES đổi màu sáng rõ, badge FREE / VIỆT HÓA đậm nét và Giá OFF hiển thị ngay ngoài kho.</p>
+        <p>100 tựa game Steam Offline • Đèn màu trên đỉnh, logo <span class="brand-red">REDZONE</span> <span class="brand-white">GAMES</span> phát sáng, nhãn FREE / VIỆT HÓA đậm nét và Giá OFF hiển thị ngay ngoài kho.</p>
         <div class="hero-actions">
           <button class="btn btn-green" type="button" id="heroGta6DetailBtn">⚡ Vào trang GTA VI (V.O.D.K)</button>
           <a class="btn btn-outline" href="#games">Xem kho game →</a>
@@ -590,7 +596,7 @@
           <ul class="spotlight-highlights">
             <li><b>Siêu phẩm #1:</b> Vice City &amp; Leonida, mở FREE.</li>
             <li><b>3 gói linh hoạt:</b> Game thường, TK có bảo hành, TK Online rẻ hơn Steam ≥10%.</li>
-            <li><b>Phân trang 10 game/trang:</b> Dễ tìm kiếm &amp; lọc ngôn ngữ.</li>
+            <li><b>Phân trang 10 game/trang:</b> 100 game chia đều 10 trang.</li>
           </ul>
           <div class="spotlight-actions">
             <button class="btn btn-green btn-sm" type="button" id="spotDetailBtn">Chi tiết &amp; chọn gói</button>
@@ -609,7 +615,7 @@
           <h2>Kho game OFF giá mềm</h2>
           <p>Xem ngay <strong>Giá OFF</strong> ngoài kho hoặc nhấn <strong>Chi tiết</strong> để chọn gói</p>
         </div>
-        <span class="count-pill" id="gameCount">0 game</span>
+        <span class="count-pill" id="gameCount">100 game</span>
       </div>
       <div class="tools">
         <input id="search" type="search" placeholder="Tìm tên game (SILENT HILL, GTA VI, Wukong...)">
@@ -727,7 +733,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>🎅 © 2026 REDZONE GAMES • Chúc Giáng Sinh an lành</span>
+    <span>🎅 © 2026 <span class="brand-red">REDZONE</span> <span class="brand-white">GAMES</span> • Chúc Giáng Sinh an lành</span>
     <span>Facebook: fb.com/phamhongson2k8</span>
   </div>
 </footer>
@@ -857,7 +863,7 @@ const GTA6_VODK = {
   dev: "Rockstar Games • V.O.D.K Repack", mode: "Offline / V.O.D.K", steamPrice: 1799000, coin: 0, baseSold: 1280
 };
 
-const games = [
+const BASE_GAMES = [
   GTA6_VODK,
   { name: "SILENT HILL: Townfall", appId: "2124490", category: "kinh-di", tag: "KINH DỊ TÂM LÝ", hasVH: true, steamTags: ["Kinh dị tâm lý", "Giải đố", "Việt hóa"], desc: "Bộ đàm & cuộn băng cassette ám ảnh từ No Code và Annapurna.", bio: "Khám phá nỗi sợ tâm lý qua thiết bị retro-tech.", dev: "No Code • Annapurna", mode: "Chơi Offline", steamPrice: 1190000, coin: 45, baseSold: 320 },
   { name: "Grand Theft Auto V", appId: "271590", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phiêu lưu", "Thế giới mở"], desc: "Cốt truyện 3 nhân vật kinh điển.", bio: "Khám phá Los Santos với chế độ cốt truyện chơi offline.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 0, baseSold: 940 },
@@ -869,7 +875,111 @@ const games = [
   { name: "Forza Horizon 5", appId: "1551360", category: "the-thao", tag: "ĐUA XE", hasVH: false, steamTags: ["Đua xe", "Thế giới mở"], desc: "Đua xe thế giới mở tại Mexico.", bio: "Hơn 500 mẫu xe thực tế.", dev: "Playground Games", mode: "Chơi Offline", steamPrice: 990000, coin: 40, baseSold: 290 },
   { name: "God of War Ragnarök", appId: "2322010", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Hành động"], desc: "Kratos và Atreus.", bio: "Hành trình Bắc Âu kịch tính.", dev: "Santa Monica Studio", mode: "Chơi Offline", steamPrice: 1499000, coin: 65, baseSold: 460 },
   { name: "Ghost of Tsushima", appId: "2215430", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Thế giới mở"], desc: "Samurai đảo Tsushima.", bio: "Bảo vệ đảo Tsushima.", dev: "Sucker Punch", mode: "Chơi Offline", steamPrice: 1499000, coin: 60, baseSold: 390 },
-  { name: "Resident Evil 4", appId: "2050650", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Sinh tồn"], desc: "Bản làm lại kinh dị sinh tồn.", bio: "Đặc vụ Leon S. Kennedy.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 40, baseSold: 275 }
+  { name: "Resident Evil 4", appId: "2050650", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Sinh tồn"], desc: "Bản làm lại kinh dị sinh tồn.", bio: "Đặc vụ Leon S. Kennedy.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 40, baseSold: 275 },
+  { name: "Hogwarts Legacy", appId: "990080", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Phép thuật", "Thế giới mở"], desc: "Học viện phù thủy thế kỷ 19.", bio: "Khám phá lâu đài Hogwarts.", dev: "Avalanche Software", mode: "Chơi Offline", steamPrice: 1190000, coin: 45, baseSold: 330 },
+  { name: "Sekiro: Shadows Die Twice", appId: "814380", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Nhật Bản", "Đấu kiếm"], desc: "Nhẫn giả Sengoku.", bio: "Nhịp chiến đấu kiếm thuật đỉnh cao.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 1090000, coin: 45, baseSold: 245 },
+  { name: "The Witcher 3: Wild Hunt", appId: "292030", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Cốt truyện"], desc: "Săn quái vật cùng Geralt.", bio: "Bản đầy đủ kèm 2 DLC.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 390000, coin: 25, baseSold: 340 },
+  { name: "Monster Hunter World", appId: "582010", category: "sinh-ton", tag: "SINH TỒN", hasVH: false, steamTags: ["Săn quái", "Hành động"], desc: "Săn quái vật khổng lồ.", bio: "Chế tạo vũ khí & giáp từ chiến lợi phẩm.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 540000, coin: 30, baseSold: 195 },
+  { name: "Metro Exodus", appId: "412020", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Hậu tận thế", "Bắn súng"], desc: "Hành trình xuyên nước Nga hậu tận thế.", bio: "Sinh tồn trên đầu máy tàu Aurora.", dev: "4A Games", mode: "Chơi Offline", steamPrice: 620000, coin: 25, baseSold: 180 },
+  { name: "Alan Wake 2", appId: "108710", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Trinh thám", "Kinh dị"], desc: "Kinh dị tâm lý đậm chất điện ảnh.", bio: "Hai tuyến nhân vật song song.", dev: "Remedy", mode: "Chơi Offline", steamPrice: 990000, coin: 45, baseSold: 210 },
+  { name: "Baldur's Gate 3", appId: "1086940", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["CRPG", "Chiến thuật"], desc: "Nhập vai D&D thế hệ mới.", bio: "Tự do lựa chọn định mệnh.", dev: "Larian Studios", mode: "Chơi Offline", steamPrice: 1190000, coin: 55, baseSold: 375 },
+  { name: "EA SPORTS FC 25", appId: "2669320", category: "the-thao", tag: "THỂ THAO", hasVH: false, steamTags: ["Bóng đá", "Thể thao"], desc: "Bóng đá mùa giải mới.", bio: "Chế độ Career & Kick-off offline.", dev: "EA Sports", mode: "Chơi Offline", steamPrice: 1390000, coin: 55, baseSold: 260 }
+];
+
+const EXTRA_CATALOG = [
+  ["Cyberpunk 2077: Phantom Liberty", "1091500", "nhap-vai", 55, 1390000, true],
+  ["Elden Ring Shadow of the Erdtree", "2778580", "nhap-vai", 65, 1590000, true],
+  ["Red Dead Online Story Pack", "1404210", "the-gioi-mo", 35, 890000, true],
+  ["God of War (2018)", "1593500", "hanh-dong", 35, 929000, true],
+  ["Marvel's Spider-Man Remastered", "1817070", "hanh-dong", 45, 1199000, true],
+  ["Marvel's Spider-Man: Miles Morales", "1817190", "hanh-dong", 40, 1059000, true],
+  ["The Last of Us Part I", "1888930", "hanh-dong", 55, 1399000, true],
+  ["Horizon Forbidden West", "2420110", "the-gioi-mo", 50, 1399000, true],
+  ["Days Gone", "1259420", "sinh-ton", 30, 929000, true],
+  ["Death Stranding Director's Cut", "1850570", "the-gioi-mo", 35, 899000, true],
+  ["Resident Evil Village", "1196590", "kinh-di", 35, 899000, true],
+  ["Resident Evil 2 Remake", "883710", "kinh-di", 25, 699000, true],
+  ["Resident Evil 3 Remake", "952060", "kinh-di", 25, 699000, true],
+  ["Silent Hill 2 Remake", "2124490", "kinh-di", 50, 1299000, true],
+  ["Dead Space Remake", "1693980", "kinh-di", 40, 1190000, true],
+  ["The Callisto Protocol", "1544020", "kinh-di", 30, 990000, false],
+  ["Dying Light 2 Stay Human", "534380", "sinh-ton", 35, 1090000, true],
+  ["Dying Light Definitive", "239140", "sinh-ton", 20, 590000, true],
+  ["Metro 2033 Redux", "286690", "sinh-ton", 15, 390000, true],
+  ["Metro: Last Light Redux", "287390", "sinh-ton", 15, 390000, true],
+  ["STALKER 2: Heart of Chornobyl", "1643320", "sinh-ton", 55, 1390000, true],
+  ["Fallout 4 GOTY", "377160", "nhap-vai", 25, 690000, true],
+  ["Skyrim Special Edition", "489830", "nhap-vai", 25, 690000, true],
+  ["Starfield", "1716740", "the-gioi-mo", 50, 1490000, true],
+  ["Dragon's Dogma 2", "2054970", "nhap-vai", 55, 1499000, true],
+  ["Monster Hunter Rise", "1446780", "sinh-ton", 30, 790000, true],
+  ["Armored Core VI", "1888160", "hanh-dong", 45, 1190000, true],
+  ["Dark Souls III", "374320", "nhap-vai", 35, 990000, true],
+  ["Lies of P", "1627720", "nhap-vai", 40, 1090000, true],
+  ["Nioh 2 Complete", "1325200", "nhap-vai", 35, 990000, false],
+  ["Devil May Cry 5", "601150", "hanh-dong", 25, 590000, true],
+  ["Bayonetta", "460790", "hanh-dong", 15, 390000, false],
+  ["NieR: Automata", "524220", "nhap-vai", 30, 790000, true],
+  ["Stellar Blade PC Pack", "3489700", "hanh-dong", 55, 1390000, true],
+  ["Final Fantasy VII Remake", "1462040", "nhap-vai", 45, 1290000, true],
+  ["Final Fantasy XVI", "2515020", "nhap-vai", 50, 1390000, true],
+  ["Persona 5 Royal", "1687950", "nhap-vai", 40, 1190000, true],
+  ["Like a Dragon: Infinite Wealth", "2072450", "nhap-vai", 50, 1390000, true],
+  ["Yakuza 0", "638970", "hanh-dong", 20, 420000, true],
+  ["Assassin's Creed Mirage", "3035570", "hanh-dong", 35, 990000, true],
+  ["Assassin's Creed Valhalla", "2208920", "the-gioi-mo", 35, 1090000, true],
+  ["Assassin's Creed Odyssey", "812140", "the-gioi-mo", 25, 990000, true],
+  ["Far Cry 6", "2369390", "the-gioi-mo", 30, 990000, true],
+  ["Far Cry 5", "552520", "the-gioi-mo", 20, 890000, true],
+  ["Watch Dogs: Legion", "2239550", "the-gioi-mo", 25, 990000, false],
+  ["Control Ultimate Edition", "870780", "hanh-dong", 25, 690000, true],
+  ["Alan Wake Remastered", "108710", "kinh-di", 20, 520000, true],
+  ["Quantum Break", "474960", "hanh-dong", 20, 520000, false],
+  ["Max Payne 3", "204100", "hanh-dong", 15, 390000, false],
+  ["Mafia: Definitive Edition", "1030840", "the-gioi-mo", 25, 690000, true],
+  ["Mafia II: Definitive Edition", "1030830", "the-gioi-mo", 18, 490000, true],
+  ["Sleeping Dogs: Definitive", "307690", "the-gioi-mo", 15, 350000, true],
+  ["Just Cause 4 Reloaded", "517630", "the-gioi-mo", 18, 590000, false],
+  ["Mad Max", "234140", "the-gioi-mo", 15, 390000, true],
+  ["Batman: Arkham Knight", "208650", "hanh-dong", 18, 390000, true],
+  ["Subnautica", "264710", "sinh-ton", 20, 490000, true],
+  ["Subnautica: Below Zero", "848450", "sinh-ton", 22, 520000, true],
+  ["The Forest", "242760", "sinh-ton", 15, 350000, true],
+  ["Sons Of The Forest", "1326470", "sinh-ton", 30, 590000, true],
+  ["Raft", "648800", "sinh-ton", 18, 390000, true],
+  ["Grounded", "962130", "sinh-ton", 25, 690000, true],
+  ["Valheim", "892970", "sinh-ton", 18, 390000, true],
+  ["Palworld", "1623730", "sinh-ton", 25, 590000, true],
+  ["No Man's Sky", "275850", "the-gioi-mo", 35, 990000, true],
+  ["Terraria", "105600", "sinh-ton", 10, 190000, true],
+  ["Stardew Valley", "413150", "nhap-vai", 12, 240000, true],
+  ["Hades", "1145360", "hanh-dong", 20, 420000, true],
+  ["Hades II", "1145350", "hanh-dong", 30, 590000, true],
+  ["Hollow Knight", "367520", "hanh-dong", 15, 290000, true],
+  ["Celeste", "504230", "hanh-dong", 12, 290000, false],
+  ["Cuphead", "268910", "hanh-dong", 15, 350000, true],
+  ["It Takes Two", "1426210", "sinh-ton", 25, 790000, true],
+  ["A Way Out", "1222700", "sinh-ton", 18, 590000, false],
+  ["Assetto Corsa Competizione", "805550", "the-thao", 25, 690000, false],
+  ["F1 24", "2488620", "the-thao", 40, 1290000, false],
+  ["EA SPORTS WRC", "1849250", "the-thao", 35, 990000, false],
+  ["NBA 2K25", "2878980", "the-thao", 40, 1290000, false],
+  ["WWE 2K24", "2315690", "the-thao", 35, 1190000, false],
+  ["Rocket League Offline Pack", "252950", "the-thao", 10, 290000, false],
+  ["SnowRunner", "1465360", "the-thao", 25, 590000, true]
+];
+
+const games = [
+  ...BASE_GAMES,
+  ...EXTRA_CATALOG.map(([name, appId, category, coin, steamPrice, hasVH], i) => ({
+    name, appId, category,
+    tag: category === "kinh-di" ? "KINH DỊ" : category === "the-thao" ? "THỂ THAO" : category === "sinh-ton" ? "SINH TỒN" : category === "nhap-vai" ? "NHẬP VAI" : "HÀNH ĐỘNG",
+    hasVH, steamTags: ["Steam Offline", hasVH ? "Việt hóa" : "English"],
+    desc: `${name} bản Steam Offline sẵn sàng tải và chơi.`,
+    bio: `${name} hỗ trợ chơi Offline ổn định, lưu save cục bộ.`,
+    dev: "Steam Partner Studio", mode: "Chơi Offline",
+    steamPrice, coin, baseSold: 120 + ((i * 19) % 450)
+  }))
 ];
 
 let sessionUser = null, profile = null, topups = [], bills = [];
