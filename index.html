@@ -190,7 +190,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
-<audio id="xmasAudio" src="./xmas.mp3" loop preload="auto"></audio>
+<audio id="xmasAudio" loop preload="auto">
+  <source src="./xmas.mp3.m4a" type="audio/mp4">
+  <source src="./xmas.mp3" type="audio/mpeg">
+</audio>
 
 <header>
   <div class="xmas-lights" aria-hidden="true">
@@ -516,10 +519,11 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   tick();
 })();
 
-// Nhạc Noel từ file ./xmas.mp3 trong repo (All I Want for Christmas Is You)
+// Nhạc Noel từ file ./xmas.mp3.m4a (fallback ./xmas.mp3) trong repo
 (() => {
   const audio = document.getElementById("xmasAudio");
   const btn = document.getElementById("musicToggleBtn");
+  if (!audio || !btn) return;
   audio.volume = 0.35;
 
   function syncBtn() {
@@ -538,13 +542,16 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
       await audio.play();
       syncBtn();
     } catch (_) {
-      btn.textContent = "🎵 Thiếu ./xmas.mp3";
+      btn.textContent = "🎵 Thiếu ./xmas.mp3.m4a";
     }
   });
 
   audio.addEventListener("play", syncBtn);
   audio.addEventListener("pause", syncBtn);
-  audio.addEventListener("error", () => { btn.textContent = "🎵 Thiếu ./xmas.mp3"; });
+  audio.addEventListener("error", () => {
+    if (!audio.paused) return;
+    btn.textContent = "🎵 Thiếu ./xmas.mp3.m4a";
+  });
   syncBtn();
 })();
 </script>
