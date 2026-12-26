@@ -1096,6 +1096,24 @@ async function assignSteamAccount(gameName, editionBadge, billCode) {
   return `RZ_OFF_${editionBadge}_${Math.floor(100 + Math.random() * 899)} / Pass@2026`;
 }
 
+async function insertBillSafe(payload) {
+  const candidates = [
+    payload,
+    (() => { const { coin_spent, ...rest } = payload; return { ...rest, coin: coin_spent }; })(),
+    (() => { const { coin_spent, ...rest } = payload; return { ...rest, price_coin: coin_spent }; })(),
+    (() => { const { coin_spent, steam_acc, ...rest } = payload; return { ...rest, coin: coin_spent, steam_account: steam_acc }; })()
+  ];
+  let lastError = null;
+  for (const body of candidates) {
+    const res = await sb.from("bills").insert(body);
+    if (!res.error) return { error: null };
+    lastError = res.error;
+    const msg = String(res.error.message || "");
+    if (!msg.includes("schema cache") && !msg.includes("column")) break;
+  }
+  return { error: lastError };
+}
+
 function openConfirmBuy(gameName, ed) {
   if (!sessionUser) { toast("Vui lòng đăng nhập trước."); return openModal("authModal"); }
   pendingBuy = { gameName, ed };
@@ -1118,7 +1136,6 @@ function openConfirmBuy(gameName, ed) {
     const username = profile?.username || sessionUser.email;
     const fullGameName = `${gameName} [${ed.badge}]`;
 
-    // Ưu tiên RPC giao dịch nguyên tử nếu đã tạo trên Supabase
     const rpcRes = await sb.rpc("buy_game_with_coin", {
       p_code: code,
       p_game_name: fullGameName,
@@ -1131,7 +1148,7 @@ function openConfirmBuy(gameName, ed) {
         const up = await sb.from("profiles").update({ coin: coin - ed.coin }).eq("id", sessionUser.id);
         if (up.error) return toast("Lỗi trừ Coin: " + up.error.message);
       }
-      const ins = await sb.from("bills").insert({
+      const ins = await insertBillSafe({
         code,
         user_id: sessionUser.id,
         username,
