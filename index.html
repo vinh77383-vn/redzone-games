@@ -9,7 +9,7 @@
   --bg: #09090d; --panel: #14141b; --panel2: #1c1c26; --red: #f04444; --red2: #bd202b;
   --green: #22c55e; --amber: #f59e0b; --fb: #1877f2; --muted: #a6a6b3; --line: #292934; --white: #f7f7fb;
 }
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--white); font-family: 'Segoe UI', Inter, Arial, sans-serif; }
 a { color: inherit; text-decoration: none; }
@@ -95,8 +95,8 @@ th { color: var(--muted); font-size: 12px; text-transform: uppercase; background
 .detail-specs { background: #0d0d13; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.8; margin-bottom: 14px; }
 .detail-specs .row, .bill-receipt .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .qr-wrap { background: #fff; border-radius: 12px; padding: 12px; text-align: center; margin: 12px auto; width: fit-content; }
-.qr-wrap img { width: 220px; height: 220px; object-fit: contain; display: block; border-radius: 8px; }
-.qr-caption { color: #111827; font-size: 12px; font-weight: 800; margin-top: 8px; }
+.qr-wrap img { width: 220px; height: 220px; object-fit: contain; display: block; border-radius: 8px; margin: auto; }
+.qr-caption { color: #111827; font-size: 12px; font-weight: 800; margin-top: 8px; line-height: 1.45; }
 .bill-receipt { background: #0d0d13; border: 1px dashed #6b2a32; border-radius: 12px; padding: 14px 16px; margin: 12px 0; font-size: 13px; line-height: 1.85; }
 .acc-box { margin-top: 10px; padding: 12px; border-radius: 10px; background: #0f2419; border: 1px solid #22c55e66; color: #dcfce7; }
 .total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; font-size: 15px; font-weight: 900; color: #fcd34d; }
@@ -333,8 +333,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
       <input id="topupGameNote" type="text" placeholder="Ví dụ: Grand Theft Auto V">
     </div>
     <div class="qr-wrap">
-      <img id="qrImg" src="./qr-vpbank.png" alt="Mã QR">
-      <div class="qr-caption" id="qrCaption">Quét mã nạp Coin</div>
+      <img id="qrImg" src="./qr-vpbank.png" alt="Mã QR VPBank PHAM HONG SON">
+      <div class="qr-caption" id="qrCaption">VPBank • PHAM HONG SON • 0378722915</div>
     </div>
     <div class="bill-receipt" id="topupInfo"></div>
     <div class="modal-actions">
@@ -367,10 +367,17 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// Đã điền sẵn URL và Publishable key của dự án (không dùng secret key)
 const SUPABASE_URL = "https://jnrlroqneudgzotrwdip.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_L-8fotmIhuKDNdPHcOmzqw_Bxwrx2FJ";
-const QR_IMAGE_URL = "./qr-vpbank.png";
+
+const BANK_INFO = {
+  bankCode: "VPB",
+  bankName: "VPBank",
+  accountNo: "0378722915",
+  accountName: "PHAM HONG SON",
+  staticQr: "./qr-vpbank.png",
+  vndPerCoin: 1000
+};
 
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -404,11 +411,14 @@ let currentTransferCode = "";
 let lastBillText = "";
 let lastAccText = "";
 let realtimeChannel = null;
+let pendingBuyGame = null;
 
 const moneyVND = n => Number(n || 0).toLocaleString("vi-VN") + "đ";
+const coverUrl = appId => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
 const isAdmin = () => profile?.role === "admin";
 const openModal = id => document.getElementById(id).classList.add("open");
 const closeModal = id => document.getElementById(id).classList.remove("open");
+const fmtDate = iso => iso ? new Date(iso).toLocaleString("vi-VN") : "-";
 
 document.querySelectorAll("[data-close]").forEach(el => {
   el.addEventListener("click", () => closeModal(el.dataset.close));
@@ -418,7 +428,8 @@ function toast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg;
   t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2800);
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => t.classList.remove("show"), 2800);
 }
 
 function ownedBill(gameName) {
@@ -496,252 +507,370 @@ document.getElementById("googleLoginBtn").onclick = async () => {
   if (error) toast(error.message);
 };
 
-// Topup
-function setQrWithFallback(noteText, amountVND) {
+// Topup & QR VPBank
+function buildVietQrUrl(amountVND, memo) {
+  return `https://img.vietqr.io/image/${BANK_INFO.bankCode}-${BANK_INFO.accountNo}-compact2.png`
+    + `?amount=${encodeURIComponent(amountVND)}`
+    + `&addInfo=${encodeURIComponent(memo)}`
+    + `&accountName=${encodeURIComponent(BANK_INFO.accountName)}`;
+}
+
+function setQrWithFallback(amountVND, memo) {
   const img = document.getElementById("qrImg");
-  const fallback = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(`REDZONE|${currentTransferCode}|${amountVND}|${noteText}`)}`;
-  img.onerror = () => { img.onerror = null; img.src = fallback; };
-  img.src = QR_IMAGE_URL;
+  const vietQrUrl = buildVietQrUrl(amountVND, memo);
+  img.onerror = () => {
+    if (img.dataset.step === "static") {
+      img.dataset.step = "vietqr";
+      img.src = vietQrUrl;
+    } else {
+      img.onerror = null;
+    }
+  };
+  img.dataset.step = "static";
+  img.src = BANK_INFO.staticQr;
 }
+
 function updateTopupInfo() {
-  const uname = profile?.username || "khach";
-  const coin = Number(document.getElementById("topupAmount").value);
-  const gameNote = document.getElementById("topupGameNote").value.trim() || "Nap Coin";
-  const vnd = coin * 1000;
-  currentTransferCode = "NAP" + Math.floor(100000 + Math.random() * 899999);
-  const note = `${gameNote} | TK: ${uname} | ${coin} Coin`;
-  setQrWithFallback(note, vnd);
-  document.getElementById("qrCaption").textContent = `Quét mã ${moneyVND(vnd)} (${currentTransferCode})`;
+  const uname = profile?.username || sessionUser?.email || "khach";
+  const coin = Number(document.getElementById("topupAmount").value || 50);
+  const vnd = coin * BANK_INFO.vndPerCoin;
+  const gameNote = document.getElementById("topupGameNote").value.trim() || "Nạp Coin REDZONE";
+  const memo = `${currentTransferCode} ${uname}`;
+
+  document.getElementById("qrCaption").textContent =
+    `${BANK_INFO.bankName} • ${BANK_INFO.accountName} • ${BANK_INFO.accountNo}`;
+
   document.getElementById("topupInfo").innerHTML = `
-    <div class="row"><span>Tài khoản:</span><b>${uname}</b></div>
-    <div class="row"><span>Số tiền:</span><b style="color:var(--green)">${moneyVND(vnd)} (${coin} Coin)</b></div>
-    <div class="row"><span>Mã CK:</span><b class="bill-code">${currentTransferCode}</b></div>
-    <div class="row"><span>Ghi chú:</span><span class="note-chip">${note}</span></div>`;
+    <div class="row"><span>Ngân hàng:</span><strong>${BANK_INFO.bankName} (VietQR / Napas 247)</strong></div>
+    <div class="row"><span>Chủ tài khoản:</span><strong>${BANK_INFO.accountName}</strong></div>
+    <div class="row"><span>Số tài khoản:</span><strong class="bill-code">${BANK_INFO.accountNo}</strong></div>
+    <div class="row"><span>Mã CK:</span><strong class="bill-code">${currentTransferCode}</strong></div>
+    <div class="row"><span>Nội dung CK:</span><strong class="bill-code">${memo}</strong></div>
+    <div class="row"><span>Ghi chú game:</span><span class="note-chip">${gameNote}</span></div>
+    <div class="row total"><span>Số tiền cần chuyển:</span><span>${moneyVND(vnd)} (${coin} Coin)</span></div>
+  `;
+  setQrWithFallback(vnd, memo);
 }
-function openTopup(prefillGame = "", prefillCoin = null) {
-  if (!sessionUser) return openModal("authModal");
-  if (prefillGame) document.getElementById("topupGameNote").value = prefillGame;
-  if (prefillCoin && prefillCoin > 0) {
-    const sel = document.getElementById("topupAmount");
-    const m = [...sel.options].find(o => Number(o.value) >= prefillCoin);
-    if (m) sel.value = m.value;
+
+function openTopupModal(prefillGame = "") {
+  if (!sessionUser) {
+    toast("Vui lòng đăng nhập trước khi nạp Coin.");
+    return openModal("authModal");
   }
+  currentTransferCode = "NAP" + Math.floor(100000 + Math.random() * 900000);
+  if (prefillGame) document.getElementById("topupGameNote").value = prefillGame;
   updateTopupInfo();
   openModal("topupModal");
 }
-document.getElementById("openTopupBtn").onclick = () => openTopup();
-document.getElementById("heroTopupBtn").onclick = () => openTopup();
+
+document.getElementById("openTopupBtn").onclick = () => openTopupModal();
+document.getElementById("heroTopupBtn").onclick = () => openTopupModal();
 document.getElementById("topupAmount").onchange = updateTopupInfo;
 document.getElementById("topupGameNote").oninput = updateTopupInfo;
 
 document.getElementById("copyTransferBtn").onclick = async () => {
-  await navigator.clipboard.writeText(currentTransferCode);
+  await navigator.clipboard?.writeText(currentTransferCode);
   toast("Đã copy Mã CK: " + currentTransferCode);
 };
+
 document.getElementById("createTopupReqBtn").onclick = async () => {
   if (!sessionUser) return openModal("authModal");
-  const coin = Number(document.getElementById("topupAmount").value);
-  const gameNote = document.getElementById("topupGameNote").value.trim() || "Nạp Coin";
-  const uname = profile?.username || sessionUser.email;
+  const coin = Number(document.getElementById("topupAmount").value || 50);
+  const gameNote = document.getElementById("topupGameNote").value.trim() || "Nạp Coin REDZONE";
   const { error } = await sb.from("topups").insert({
-    code: currentTransferCode, user_id: sessionUser.id, username: uname,
-    game_note: gameNote, note: `${gameNote} | TK: ${uname} | ${coin} Coin`, coin, status: "pending"
+    code: currentTransferCode,
+    user_id: sessionUser.id,
+    username: profile?.username || sessionUser.email,
+    coin,
+    note: gameNote,
+    status: "pending"
   });
-  if (error) return toast(error.message);
+  if (error) return toast("Lỗi tạo yêu cầu: " + error.message);
+  toast("Đã tạo yêu cầu nạp " + currentTransferCode);
   closeModal("topupModal");
-  toast("Đã gửi yêu cầu nạp " + currentTransferCode);
   refreshCloudData();
 };
 
-// Admin RPC
-async function approveTopup(code) {
-  const { error } = await sb.rpc("approve_topup", { p_code: code.trim().toUpperCase() });
-  if (error) return toast(error.message);
-  toast("Đã duyệt và cộng Coin cho " + code);
-  refreshCloudData();
-}
-document.getElementById("approveByCodeBtn").onclick = () => {
-  const v = document.getElementById("approveCodeInput").value;
-  if (!v.trim()) return toast("Nhập Mã CK.");
-  approveTopup(v);
-  document.getElementById("approveCodeInput").value = "";
-};
-document.getElementById("directAddCoinBtn").onclick = async () => {
-  const u = document.getElementById("directUserInput").value.trim();
-  const c = Number(document.getElementById("directCoinInput").value);
-  if (!u || !c) return toast("Nhập đủ username và Coin.");
-  const { error } = await sb.rpc("admin_add_coin", { p_username: u, p_coin: c });
-  if (error) return toast(error.message);
-  document.getElementById("directUserInput").value = "";
-  document.getElementById("directCoinInput").value = "";
-  toast(`Đã cộng +${c} Coin cho ${u}`);
-  refreshCloudData();
-};
-document.getElementById("adminSearchInput").oninput = () => { renderTopups(); renderBills(); };
+// Games render & filter
+function filteredGames() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const cat = document.getElementById("category").value;
+  const vh = document.getElementById("vhFilter").value;
+  const sort = document.getElementById("sortPrice").value;
 
-function renderTopups() {
-  const tbody = document.getElementById("topupTbody");
-  const admin = isAdmin();
-  if (!sessionUser) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Đăng nhập để xem.</td></tr>'; return; }
-  const kw = admin ? document.getElementById("adminSearchInput").value.toLowerCase().trim() : "";
-  const rows = topups.filter(t => !kw || `${t.code} ${t.username} ${t.note}`.toLowerCase().includes(kw));
-  if (!rows.length) { tbody.innerHTML = `<tr><td colspan="${admin ? 7 : 6}" style="text-align:center;color:var(--muted);padding:20px;">Chưa có dữ liệu.</td></tr>`; return; }
-  tbody.innerHTML = rows.map(t => `
-    <tr>
-      <td><span class="bill-code">${t.code}</span></td>
-      <td>${t.username}</td>
-      <td><span class="note-chip">${t.note}</span></td>
-      <td><b>${t.coin} Coin</b></td>
-      <td class="${t.status === "approved" ? "status-ok" : "status-wait"}">${t.status === "approved" ? "Đã cộng Coin" : "Chờ duyệt"}</td>
-      <td>${new Date(t.created_at).toLocaleString("vi-VN")}</td>
-      ${admin ? `<td>${t.status === "approved" ? "Hoàn tất" : `<button class="btn btn-green btn-sm" data-approve="${t.code}">Duyệt</button>`}</td>` : ""}
-    </tr>`).join("");
-  tbody.querySelectorAll("[data-approve]").forEach(b => b.onclick = () => approveTopup(b.dataset.approve));
-}
-
-function showBill(b) {
-  lastAccText = `TK Steam: ${b.steam_user} | MK Steam: ${b.steam_pass}`;
-  lastBillText = `BILL ${b.code} | ${b.note} | ${lastAccText}`;
-  document.getElementById("billDetail").innerHTML = `
-    <div class="row"><span>Mã Bill:</span><b class="bill-code">${b.code}</b></div>
-    <div class="row"><span>Ghi chú:</span><span class="note-chip">${b.note}</span></div>
-    <div class="acc-box"><div><b>Tài khoản:</b> ${b.steam_user}</div><div><b>Mật khẩu:</b> ${b.steam_pass}</div></div>
-    <div class="row total"><span>Thanh toán:</span><span>${b.coin === 0 ? "FREE" : b.coin + " Coin"}</span></div>`;
-  openModal("billModal");
-}
-document.getElementById("copyAccBtn").onclick = async () => { await navigator.clipboard.writeText(lastAccText); toast("Đã copy TK/MK Steam."); };
-document.getElementById("copyBillBtn").onclick = async () => { await navigator.clipboard.writeText(lastBillText); toast("Đã copy Bill."); };
-
-function renderBills() {
-  const tbody = document.getElementById("billTbody");
-  const admin = isAdmin();
-  if (!sessionUser) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Đăng nhập để xem.</td></tr>'; return; }
-  const kw = admin ? document.getElementById("adminSearchInput").value.toLowerCase().trim() : "";
-  const rows = bills.filter(b => !kw || `${b.code} ${b.username} ${b.game_name} ${b.note}`.toLowerCase().includes(kw));
-  if (!rows.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Chưa có game đã mua.</td></tr>'; return; }
-  tbody.innerHTML = rows.map(b => `
-    <tr>
-      <td><span class="bill-code">${b.code}</span></td>
-      <td>${b.username}</td>
-      <td><span class="note-chip">${b.note}</span></td>
-      <td><span class="acc-chip">${b.steam_user} / ${b.steam_pass}</span></td>
-      <td class="status-ok">${b.coin === 0 ? "FREE" : b.coin + " Coin"}</td>
-      <td>${new Date(b.created_at).toLocaleString("vi-VN")}</td>
-      <td><button class="btn btn-outline btn-sm" data-bill="${b.code}">Xem Bill</button></td>
-    </tr>`).join("");
-  tbody.querySelectorAll("[data-bill]").forEach(btn => {
-    const item = bills.find(x => x.code === btn.dataset.bill);
-    btn.onclick = () => showBill(item);
+  let list = games.filter(g => {
+    const matchQ = !q || g.name.toLowerCase().includes(q) || g.tag.toLowerCase().includes(q);
+    const matchCat = cat === "all" || g.category === cat;
+    const matchVh = vh === "all" || (vh === "vi" ? g.hasVH : !g.hasVH);
+    return matchQ && matchCat && matchVh;
   });
-}
-
-function handleBuyClick(g) {
-  if (!sessionUser) return openModal("authModal");
-  const own = ownedBill(g.name);
-  if (own) return showBill(own);
-  const currentCoin = profile?.coin ?? 0;
-  if (currentCoin < g.coin) {
-    document.getElementById("confirmBuyTitle").textContent = "🪙 Không có đủ Coin";
-    document.getElementById("confirmBuySub").textContent = "Nạp thêm Coin để mua game này.";
-    document.getElementById("confirmBuyBody").innerHTML = `
-      <div class="row"><span>Game:</span><b>${g.name}</b></div>
-      <div class="row"><span>Giá:</span><b>${g.coin} Coin</b></div>
-      <div class="row total"><span>Còn thiếu:</span><span>${g.coin - currentCoin} Coin</span></div>`;
-    document.getElementById("confirmBuyActions").innerHTML = `
-      <button class="btn btn-outline btn-sm" data-close="confirmBuyModal">Hủy</button>
-      <button class="btn btn-amber btn-sm" id="goTopupBtn">Nạp Coin ngay</button>`;
-    document.querySelector('#confirmBuyActions [data-close]').onclick = () => closeModal("confirmBuyModal");
-    document.getElementById("goTopupBtn").onclick = () => { closeModal("confirmBuyModal"); openTopup(g.name, g.coin); };
-    return openModal("confirmBuyModal");
-  }
-  document.getElementById("confirmBuyTitle").textContent = "Xác nhận mua game";
-  document.getElementById("confirmBuySub").textContent = "Chỉ mua được 1 lần cho mỗi tài khoản.";
-  document.getElementById("confirmBuyBody").innerHTML = `
-    <div class="row"><span>Game:</span><b>${g.name}</b></div>
-    <div class="row"><span>Coin hiện có:</span><b>${currentCoin} Coin</b></div>
-    <div class="row total"><span>Thanh toán:</span><span>${g.coin === 0 ? "FREE" : g.coin + " Coin"}</span></div>`;
-  document.getElementById("confirmBuyActions").innerHTML = `
-    <button class="btn btn-outline btn-sm" data-close="confirmBuyModal">Hủy</button>
-    <button class="btn btn-green btn-sm" id="doBuyBtn">Mua ngay</button>`;
-  document.querySelector('#confirmBuyActions [data-close]').onclick = () => closeModal("confirmBuyModal");
-  document.getElementById("doBuyBtn").onclick = async () => {
-    closeModal("confirmBuyModal");
-    const billCode = "RZ-" + Math.floor(100000 + Math.random() * 899999);
-    const { data, error } = await sb.rpc("buy_game_secure", { p_game_name: g.name, p_bill_code: billCode });
-    if (error) return toast(error.message);
-    await refreshCloudData();
-    const created = bills.find(x => x.code === billCode) || (data && data[0]);
-    if (created) showBill(created);
-  };
-  openModal("confirmBuyModal");
-}
-
-function openDetail(g) {
-  const own = ownedBill(g.name);
-  document.getElementById("detailImg").src = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg`;
-  document.getElementById("detailTitle").textContent = g.name;
-  document.getElementById("detailBio").textContent = g.bio;
-  document.getElementById("detailBadges").innerHTML = `<span class="tag">${g.tag}</span> <span class="steam-tag">${g.hasVH ? "🇻🇳 Việt hóa" : "🇬🇧 EN"}</span>`;
-  document.getElementById("detailSpecs").innerHTML = `
-    <div class="row"><span>Nhà phát triển:</span><b>${g.dev}</b></div>
-    <div class="row"><span>Chế độ:</span><b>${g.mode}</b></div>
-    <div class="row"><span>Giá shop:</span><b>${g.coin === 0 ? "FREE" : g.coin + " Coin"}</b></div>`;
-  const btn = document.getElementById("detailBuyBtn");
-  if (own) { btn.className = "btn btn-owned btn-sm"; btn.textContent = "✓ Đã mua — Xem TK Steam"; btn.onclick = () => { closeModal("detailModal"); showBill(own); }; }
-  else { btn.className = "btn btn-sm"; btn.textContent = g.coin === 0 ? "Nhận ngay" : `Mua ${g.coin} Coin`; btn.onclick = () => { closeModal("detailModal"); handleBuyClick(g); }; }
-  openModal("detailModal");
+  if (sort === "asc") list = [...list].sort((a, b) => a.coin - b.coin);
+  if (sort === "desc") list = [...list].sort((a, b) => b.coin - a.coin);
+  return list;
 }
 
 function renderGames() {
-  const q = document.getElementById("search").value.toLowerCase().trim();
-  const c = document.getElementById("category").value;
-  const vh = document.getElementById("vhFilter").value;
-  const s = document.getElementById("sortPrice").value;
-  let list = games.filter(g => g.name.toLowerCase().includes(q) && (c === "all" || g.category === c) && (vh === "all" || (vh === "vi" ? g.hasVH : !g.hasVH)));
-  if (s === "asc") list.sort((a, b) => a.coin - b.coin);
-  if (s === "desc") list.sort((a, b) => b.coin - a.coin);
+  const list = filteredGames();
   document.getElementById("gameCount").textContent = `${list.length} game`;
   const grid = document.getElementById("gameGrid");
-  grid.innerHTML = list.map((g, i) => {
-    const owned = Boolean(ownedBill(g.name));
+  grid.innerHTML = list.map(g => {
+    const owned = ownedBill(g.name);
+    const isFree = g.coin === 0;
     return `
       <article class="game">
-        <div class="cover-wrap" data-detail="${i}">
-          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg" alt="${g.name}" loading="lazy">
-          <span class="badge ${g.coin === 0 ? "free" : ""}">${g.coin === 0 ? "FREE" : "OFFLINE"}</span>
-          ${g.hasVH ? '<span class="vh-badge">🇻🇳 Việt hóa</span>' : ""}
+        <div class="cover-wrap" data-detail="${g.name}">
+          <img src="${coverUrl(g.appId)}" alt="${g.name}" loading="lazy">
+          <span class="badge ${isFree ? "free" : ""}">${isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`}</span>
+          ${g.hasVH ? `<span class="vh-badge">VIỆT HÓA</span>` : ""}
         </div>
         <div class="game-body">
-          <div class="meta-row"><span class="tag">${g.tag}</span><span class="mode">${g.mode}</span></div>
-          <h3 data-detail="${i}">${g.name}</h3>
+          <div class="meta-row">
+            <span class="tag">${g.tag}</span>
+            <span class="mode">${g.mode}</span>
+          </div>
+          <h3 data-detail="${g.name}">${g.name}</h3>
           <p>${g.desc}</p>
-          <div class="steam-tags">${g.steamTags.map(st => `<span class="steam-tag">${st}</span>`).join("")}</div>
+          <div class="steam-tags">${g.steamTags.map(t => `<span class="steam-tag">${t}</span>`).join("")}</div>
           <div class="price-row">
-            <div><span class="old-price">Steam: ${moneyVND(g.steamPrice)}</span><span class="new-price ${g.coin === 0 ? "free" : ""}">${g.coin === 0 ? "0 Coin" : "🪙 " + g.coin + " Coin"}</span></div>
+            <div>
+              <span class="old-price">${moneyVND(g.steamPrice)}</span>
+              <span class="new-price ${isFree ? "free" : ""}">${isFree ? "0 Coin" : `${g.coin} Coin`}</span>
+              <span class="vnd-sub">${isFree ? "Miễn phí" : moneyVND(g.coin * 1000)}</span>
+            </div>
             <div class="card-actions">
-              <button class="btn btn-outline btn-sm" data-detail="${i}">Chi tiết</button>
-              ${owned ? `<button class="btn btn-owned btn-sm" data-detail="${i}">✓ Đã mua</button>` : `<button class="btn btn-sm" data-buy="${i}">${g.coin === 0 ? "Nhận" : "Mua"}</button>`}
+              <button class="btn btn-outline btn-sm" type="button" data-detail="${g.name}">Chi tiết</button>
+              ${owned
+                ? `<button class="btn btn-owned btn-sm" type="button" data-bill="${owned.code}">✓ Xem Bill</button>`
+                : `<button class="btn btn-sm" type="button" data-buy="${g.name}">${isFree ? "Nhận FREE" : "Mua"}</button>`}
             </div>
           </div>
         </div>
-      </article>`;
+      </article>
+    `;
   }).join("");
-  grid.querySelectorAll("[data-detail]").forEach(el => el.onclick = () => openDetail(list[Number(el.dataset.detail)]));
-  grid.querySelectorAll("[data-buy]").forEach(el => el.onclick = () => handleBuyClick(list[Number(el.dataset.buy)]));
+
+  grid.querySelectorAll("[data-detail]").forEach(el => {
+    el.onclick = () => showGameDetail(el.dataset.detail);
+  });
+  grid.querySelectorAll("[data-buy]").forEach(el => {
+    el.onclick = () => openConfirmBuy(el.dataset.buy);
+  });
+  grid.querySelectorAll("[data-bill]").forEach(el => {
+    el.onclick = () => showBillByCode(el.dataset.bill);
+  });
 }
 
-["search", "category", "vhFilter", "sortPrice"].forEach(id => document.getElementById(id).addEventListener("input", renderGames));
-
-sb.auth.onAuthStateChange(async (_event, session) => {
-  sessionUser = session?.user || null;
-  await refreshCloudData();
-  subscribeRealtime();
+["search", "category", "vhFilter", "sortPrice"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderGames);
+  document.getElementById(id).addEventListener("change", renderGames);
 });
 
+function showGameDetail(name) {
+  const g = games.find(x => x.name === name);
+  if (!g) return;
+  const owned = ownedBill(g.name);
+  document.getElementById("detailImg").src = coverUrl(g.appId);
+  document.getElementById("detailBadges").innerHTML = `<span class="tag">${g.tag}</span> ${g.hasVH ? `<span class="vh-badge" style="position:static;display:inline-block;">VIỆT HÓA</span>` : ""}`;
+  document.getElementById("detailTitle").textContent = g.name;
+  document.getElementById("detailBio").textContent = g.bio;
+  document.getElementById("detailSpecs").innerHTML = `
+    <div class="row"><span>Nhà phát triển:</span><strong>${g.dev}</strong></div>
+    <div class="row"><span>Chế độ:</span><strong>${g.mode}</strong></div>
+    <div class="row"><span>Giá Steam tham khảo:</span><span>${moneyVND(g.steamPrice)}</span></div>
+    <div class="row"><span>Giá Shop:</span><strong style="color:#fcd34d;">${g.coin === 0 ? "FREE" : `${g.coin} Coin`}</strong></div>
+  `;
+  const buyBtn = document.getElementById("detailBuyBtn");
+  if (owned) {
+    buyBtn.textContent = "✓ Xem Bill đã mua";
+    buyBtn.onclick = () => { closeModal("detailModal"); showBillByCode(owned.code); };
+  } else {
+    buyBtn.textContent = g.coin === 0 ? "Nhận FREE" : `Mua (${g.coin} Coin)`;
+    buyBtn.onclick = () => { closeModal("detailModal"); openConfirmBuy(g.name); };
+  }
+  openModal("detailModal");
+}
+
+function openConfirmBuy(name) {
+  const g = games.find(x => x.name === name);
+  if (!g) return;
+  if (!sessionUser) {
+    toast("Vui lòng đăng nhập trước khi mua game.");
+    return openModal("authModal");
+  }
+  pendingBuyGame = g;
+  const currentCoin = profile?.coin ?? 0;
+  const enough = currentCoin >= g.coin;
+  document.getElementById("confirmBuyTitle").textContent = `Xác nhận mua ${g.name}`;
+  document.getElementById("confirmBuySub").textContent = "Tài khoản Steam OFF sẽ được cấp ngay sau khi hoàn tất.";
+  document.getElementById("confirmBuyBody").innerHTML = `
+    <div class="row"><span>Game:</span><strong>${g.name}</strong></div>
+    <div class="row"><span>Số Coin hiện có:</span><strong>${currentCoin} Coin</strong></div>
+    <div class="row total"><span>Giá thanh toán:</span><span>${g.coin === 0 ? "FREE" : `${g.coin} Coin`}</span></div>
+  `;
+  const actions = document.getElementById("confirmBuyActions");
+  actions.innerHTML = `<button class="btn btn-outline btn-sm" type="button" data-close="confirmBuyModal">Hủy</button>`;
+  actions.querySelector("[data-close]").onclick = () => closeModal("confirmBuyModal");
+
+  if (!enough) {
+    const needTopup = document.createElement("button");
+    needTopup.className = "btn btn-amber btn-sm";
+    needTopup.textContent = "🪙 Nạp thêm Coin";
+    needTopup.onclick = () => { closeModal("confirmBuyModal"); openTopupModal(g.name); };
+    actions.appendChild(needTopup);
+  } else {
+    const okBtn = document.createElement("button");
+    okBtn.className = "btn btn-green btn-sm";
+    okBtn.textContent = "Xác nhận mua";
+    okBtn.onclick = executeBuy;
+    actions.appendChild(okBtn);
+  }
+  openModal("confirmBuyModal");
+}
+
+async function executeBuy() {
+  if (!pendingBuyGame) return;
+  const billCode = "RZ" + Math.floor(100000 + Math.random() * 900000);
+  const { data, error } = await sb.rpc("buy_game_secure", {
+    p_game_name: pendingBuyGame.name,
+    p_bill_code: billCode
+  });
+  if (error) return toast("Mua thất bại: " + error.message);
+  closeModal("confirmBuyModal");
+  toast("Mua thành công! Bill: " + billCode);
+  await refreshCloudData();
+  const row = Array.isArray(data) ? data[0] : data;
+  if (row) showBillObject({
+    code: row.code || billCode,
+    username: profile?.username || sessionUser.email,
+    game_name: row.game_name || pendingBuyGame.name,
+    coin: row.coin ?? pendingBuyGame.coin,
+    steam_user: row.steam_user,
+    steam_pass: row.steam_pass,
+    created_at: new Date().toISOString()
+  });
+}
+
+// Topups & Bills table
+function renderTopups() {
+  const tbody = document.getElementById("topupTbody");
+  const q = (document.getElementById("adminSearchInput")?.value || "").trim().toLowerCase();
+  const admin = isAdmin();
+  const list = topups.filter(t => !q || `${t.code} ${t.username} ${t.note}`.toLowerCase().includes(q));
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="${admin ? 7 : 6}" style="color:var(--muted);">Chưa có yêu cầu nạp Coin.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(t => `
+    <tr>
+      <td class="bill-code">${t.code}</td>
+      <td>${t.username || "-"}</td>
+      <td><span class="note-chip">${t.note || "-"}</span></td>
+      <td><strong>${t.coin} Coin</strong></td>
+      <td class="${t.status === "approved" ? "status-ok" : "status-wait"}">${t.status === "approved" ? "Đã duyệt" : "Chờ duyệt"}</td>
+      <td>${fmtDate(t.created_at)}</td>
+      ${admin ? `<td>${t.status === "pending" ? `<button class="btn btn-green btn-sm" type="button" data-approve="${t.code}">Duyệt</button>` : "-"}</td>` : ""}
+    </tr>
+  `).join("");
+  tbody.querySelectorAll("[data-approve]").forEach(btn => {
+    btn.onclick = () => approveTopupCode(btn.dataset.approve);
+  });
+}
+
+function renderBills() {
+  const tbody = document.getElementById("billTbody");
+  const q = (document.getElementById("adminSearchInput")?.value || "").trim().toLowerCase();
+  const list = bills.filter(b => !q || `${b.code} ${b.username} ${b.game_name} ${b.note}`.toLowerCase().includes(q));
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Chưa có game đã mua.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(b => `
+    <tr>
+      <td class="bill-code">${b.code}</td>
+      <td>${b.username || "-"}</td>
+      <td><span class="note-chip">${b.note || b.game_name}</span></td>
+      <td><span class="acc-chip">${b.steam_user || "-"} / ${b.steam_pass || "-"}</span></td>
+      <td><strong>${b.coin === 0 ? "FREE" : `${b.coin} Coin`}</strong></td>
+      <td>${fmtDate(b.created_at)}</td>
+      <td><button class="btn btn-outline btn-sm" type="button" data-showbill="${b.code}">Xem Bill</button></td>
+    </tr>
+  `).join("");
+  tbody.querySelectorAll("[data-showbill]").forEach(btn => {
+    btn.onclick = () => showBillByCode(btn.dataset.showbill);
+  });
+}
+
+function showBillByCode(code) {
+  const b = bills.find(x => x.code === code);
+  if (b) showBillObject(b);
+}
+
+function showBillObject(b) {
+  lastAccText = `TK: ${b.steam_user || ""} | MK: ${b.steam_pass || ""}`;
+  lastBillText = `Bill ${b.code} | ${b.game_name} | ${b.coin} Coin | ${lastAccText}`;
+  document.getElementById("billDetail").innerHTML = `
+    <div class="row"><span>Mã Bill:</span><strong class="bill-code">${b.code}</strong></div>
+    <div class="row"><span>Tài khoản:</span><strong>${b.username || "-"}</strong></div>
+    <div class="row"><span>Game:</span><strong>${b.game_name}</strong></div>
+    <div class="row"><span>Thanh toán:</span><strong>${b.coin === 0 ? "FREE" : `${b.coin} Coin`}</strong></div>
+    <div class="row"><span>Thời gian:</span><span>${fmtDate(b.created_at)}</span></div>
+    <div class="acc-box">
+      <div><strong>Tài khoản Steam OFF:</strong> <code>${b.steam_user || "-"}</code></div>
+      <div><strong>Mật khẩu Steam OFF:</strong> <code>${b.steam_pass || "-"}</code></div>
+    </div>
+  `;
+  openModal("billModal");
+}
+
+document.getElementById("copyAccBtn").onclick = async () => {
+  await navigator.clipboard?.writeText(lastAccText);
+  toast("Đã copy TK / MK Steam.");
+};
+document.getElementById("copyBillBtn").onclick = async () => {
+  await navigator.clipboard?.writeText(lastBillText);
+  toast("Đã copy thông tin Bill.");
+};
+
+// Admin RPCs
+async function approveTopupCode(code) {
+  const clean = (code || "").trim().toUpperCase();
+  if (!clean) return toast("Nhập Mã CK cần duyệt.");
+  const { error } = await sb.rpc("approve_topup", { p_code: clean });
+  if (error) return toast("Lỗi duyệt: " + error.message);
+  toast("Đã duyệt & cộng Coin cho " + clean);
+  refreshCloudData();
+}
+
+document.getElementById("approveByCodeBtn").onclick = () => {
+  approveTopupCode(document.getElementById("approveCodeInput").value);
+};
+
+document.getElementById("directAddCoinBtn").onclick = async () => {
+  const username = document.getElementById("directUserInput").value.trim();
+  const coin = Number(document.getElementById("directCoinInput").value);
+  if (!username || !coin || coin <= 0) return toast("Nhập username và số Coin hợp lệ.");
+  const { error } = await sb.rpc("admin_add_coin", { p_username: username, p_coin: coin });
+  if (error) return toast("Lỗi cộng Coin: " + error.message);
+  toast(`Đã cộng ${coin} Coin cho ${username}`);
+  refreshCloudData();
+};
+
+document.getElementById("adminSearchInput").addEventListener("input", () => {
+  renderTopups();
+  renderBills();
+});
+
+// Init session
 const { data: { session } } = await sb.auth.getSession();
 sessionUser = session?.user || null;
 await refreshCloudData();
 subscribeRealtime();
+
+sb.auth.onAuthStateChange(async (_event, newSession) => {
+  sessionUser = newSession?.user || null;
+  await refreshCloudData();
+  subscribeRealtime();
+});
 </script>
 </body>
 </html>
