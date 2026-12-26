@@ -46,10 +46,7 @@ button, input, select { font-family: inherit; }
   box-shadow: 0 0 22px rgba(255,255,255,.95), 0 0 38px rgba(125,211,252,.8);
   opacity: 0; transform: translate(0, 0) scale(.65);
 }
-.snowball-proj.fly {
-  opacity: 1;
-  animation: throwSnowball .46s cubic-bezier(.2,.75,.35,1) forwards;
-}
+.snowball-proj.fly { opacity: 1; animation: throwSnowball .46s cubic-bezier(.2,.75,.35,1) forwards; }
 @keyframes throwSnowball {
   0%   { opacity: 1; transform: translate(0, 0) scale(.65); }
   55%  { opacity: 1; transform: translate(-34vw, -26vh) scale(1.35); }
@@ -239,6 +236,52 @@ section { padding: 40px 0; position: relative; z-index: 2; }
 .edition-coin.free { color: var(--green); }
 .edition-sub { font-size: 12px; color: var(--muted); }
 
+/* Tabs Mô tả chi tiết / Hướng dẫn / Đánh giá */
+.detail-tabs-card { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.detail-tabs { display: flex; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 20px; }
+.dtab-btn {
+  background: var(--panel2); border: 1px solid var(--line); color: #cbd5e1;
+  font-weight: 800; font-size: 13px; padding: 10px 16px; border-radius: 10px; cursor: pointer;
+}
+.dtab-btn.active { background: linear-gradient(135deg, #2563eb, #0284c7); border-color: #7dd3fc; color: #fff; }
+.dtab-pane { display: none; }
+.dtab-pane.active { display: block; }
+.review-prose h3 { margin: 20px 0 8px; font-size: 19px; color: #f8fafc; }
+.review-prose h4 { margin: 14px 0 6px; font-size: 15px; color: #86efac; }
+.review-prose p { margin: 0 0 12px; color: #dcdce8; font-size: 14.5px; line-height: 1.75; }
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+.pros-box, .cons-box { background: #0f131c; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.pros-box { border-color: #22c55e55; }
+.cons-box { border-color: #f0444455; }
+.pros-box ul, .cons-box ul { margin: 8px 0 0; padding-left: 18px; color: #e2e8f0; font-size: 13.5px; line-height: 1.7; }
+.score-banner {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: #101726; border: 1px solid #38bdf855; border-radius: 14px; padding: 16px 20px; margin: 18px 0;
+}
+.score-num { font-size: 32px; font-weight: 900; color: #fcd34d; }
+.faq-list { display: grid; gap: 12px; margin-top: 12px; }
+.faq-item { background: #0f121a; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.faq-q { font-weight: 800; color: #bae6fd; margin-bottom: 6px; font-size: 14px; }
+.faq-a { color: #cbd5e1; font-size: 13.5px; line-height: 1.65; margin: 0; }
+
+/* Hướng dẫn 4 bước kiểu Steam Offline */
+.guide-hero {
+  background: linear-gradient(135deg, #0f2942, #111827 65%, #162e26);
+  border: 1px solid #38bdf855; border-radius: 16px; padding: 22px; text-align: center; margin-bottom: 18px;
+}
+.guide-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.guide-step {
+  background: #0f1420; border: 1px solid #2b3f56; border-radius: 14px; padding: 16px; position: relative;
+}
+.guide-step .num {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+  border-radius: 999px; background: #2563eb; color: #fff; font-weight: 900; font-size: 13px; margin-bottom: 10px;
+}
+.guide-step h4 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+.guide-step p { margin: 0; color: #cbd5e1; font-size: 13px; line-height: 1.55; }
+.guide-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.guide-extra { background: #101826; border: 1px solid #2c435c; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: #dbeafe; line-height: 1.6; }
+
 .specs-card { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
 .specs-card h2 { margin: 0 0 6px; font-size: 24px; }
 .specs-card p.sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
@@ -290,14 +333,13 @@ th { color: var(--muted); font-size: 12px; text-transform: uppercase; background
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; margin-top: 20px; }
 .foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-@media (max-width: 960px) { .hero-grid, .game-hero-box { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { nav { display: none; } .grid { grid-template-columns: 1fr; } .float-controls { bottom: 72px; } .snowman-thrower { width: 104px; height: 132px; } }
+@media (max-width: 960px) { .hero-grid, .game-hero-box, .pros-cons, .guide-extras { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, 1fr); } .guide-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { nav { display: none; } .grid, .guide-steps { grid-template-columns: 1fr; } .float-controls { bottom: 72px; } .snowman-thrower { width: 104px; height: 132px; } }
 </style>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-<!-- Lớp hiệu ứng Người Tuyết ném cục tuyết vào màn hình -->
 <div id="snowmanFxLayer" aria-hidden="true">
   <div class="snowball-splat" id="snowballSplat"></div>
   <div class="snowball-proj" id="snowballProj"></div>
@@ -385,6 +427,29 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
         <button class="btn btn-outline btn-sm" type="button" id="gpViewBillBtn" style="display:none;">✓ Xem Bill đã sở hữu</button>
         <a class="btn btn-fb btn-sm" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 Nhắn Facebook hỗ trợ</a>
       </div>
+    </div>
+
+    <!-- Tab Mô tả chi tiết / Hướng dẫn / Đánh giá riêng từng game -->
+    <div class="detail-tabs-card">
+      <div class="detail-tabs" role="tablist">
+        <button type="button" class="dtab-btn active" data-dtab="desc">MÔ TẢ CHI TIẾT</button>
+        <button type="button" class="dtab-btn" data-dtab="guide">HƯỚNG DẪN</button>
+        <button type="button" class="dtab-btn" data-dtab="reviews">ĐÁNH GIÁ KHÁCH HÀNG</button>
+      </div>
+
+      <div id="dtab-desc" class="dtab-pane active review-prose"></div>
+
+      <div id="dtab-guide" class="dtab-pane">
+        <div class="guide-hero">
+          <div class="eyebrow">HƯỚNG DẪN CHƠI GAME</div>
+          <h3 style="margin:6px 0;font-size:26px;">STEAM <span style="color:#38bdf8;">OFFLINE</span></h3>
+          <p style="margin:0;color:#cbd5e1;font-size:14px;" id="guideSubtitle">Chỉ với 4 bước đơn giản để bắt đầu trải nghiệm.</p>
+        </div>
+        <div class="guide-steps" id="guideSteps"></div>
+        <div class="guide-extras" id="guideExtras"></div>
+      </div>
+
+      <div id="dtab-reviews" class="dtab-pane" id="reviewsPane"></div>
     </div>
 
     <div class="specs-card">
@@ -477,7 +542,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
       <div>
         <div class="eyebrow">⛄ ĐỨNG ĐẦU MÙA LỄ • GTA VI (V.O.D.K) ĐANG MỞ FREE</div>
         <h1>GTA VI <span style="color:#fcd34d">V.O.D.K</span><br>NHẬN <span style="color:#22c55e">FREE</span> NGAY HÔM NAY.</h1>
-        <p>100 tựa game Steam Offline • Chuyển trang nào là có người tuyết ném cục tuyết vào màn hình. Nhấn <b>Chi tiết</b> để xem giá Steam Offline đầu trang, cấu hình và 3 gói mua.</p>
+        <p>100 tựa game Steam Offline • Chuyển trang nào là có người tuyết ném cục tuyết vào màn hình. Mỗi game có mô tả, so sánh, FAQ và hướng dẫn riêng.</p>
         <div class="hero-actions">
           <button class="btn btn-green" type="button" id="heroGta6DetailBtn">⚡ Vào trang GTA VI (V.O.D.K)</button>
           <a class="btn btn-outline" href="#games">Xem kho game →</a>
@@ -513,12 +578,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
         <div>
           <div class="eyebrow">GAME CATALOG</div>
           <h2>Kho game OFF giá mềm</h2>
-          <p>Nhấn <strong>Chi tiết</strong> để xem giá Steam Offline đầu trang, cấu hình và chọn gói</p>
+          <p>Nhấn <strong>Chi tiết</strong> để xem giá Steam Offline đầu trang, mô tả riêng, hướng dẫn và chọn gói</p>
         </div>
         <span class="count-pill" id="gameCount">100 game</span>
       </div>
       <div class="tools">
-        <input id="search" type="search" placeholder="Tìm tên game (GTA VI, V.O.D.K, Wukong, Metro...)">
+        <input id="search" type="search" placeholder="Tìm tên game (SILENT HILL, GTA VI, Wukong, Metro...)">
         <select id="category">
           <option value="all">Tất cả thể loại</option>
           <option value="hanh-dong">Hành động / Phiêu lưu</option>
@@ -604,7 +669,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
         <option value="500">500 Coin — 500.000đ</option>
       </select>
     </div>
-    <div class="field"><label for="topupGameNote">Game dự định mua</label><input id="topupGameNote" type="text" placeholder="Ví dụ: Black Myth: Wukong"></div>
+    <div class="field"><label for="topupGameNote">Game dự định mua</label><input id="topupGameNote" type="text" placeholder="Ví dụ: SILENT HILL: Townfall"></div>
     <div class="qr-wrap">
       <img id="qrImg" src="./qr-vpbank.png" alt="Mã QR VPBank PHAM HONG SON">
       <div class="qr-caption" id="qrCaption">VPBank • PHAM HONG SON • 0378722915</div>
@@ -663,7 +728,6 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   }
   toggleBtn.addEventListener("click", () => { enabled = !enabled; syncBtn(); });
 
-  // Người tuyết ném cục tuyết vào màn hình khi chuyển trang
   window.triggerSnowmanThrow = function triggerSnowmanThrow() {
     if (!enabled || !thrower || !proj || !splat) return;
     clearTimeout(fxTimer1); clearTimeout(fxTimer2); clearTimeout(fxTimer3);
@@ -730,13 +794,28 @@ const SPEC_PRESETS = {
   lightCoop: { osMin: "Windows 10 x64", osRec: "Windows 10/11 x64", cpuMin: "i5-4460 / Ryzen 3 1200", cpuRec: "i5-8400 / Ryzen 5 2600", ramMin: "8 GB RAM", ramRec: "16 GB RAM", gpuMin: "GTX 750 Ti / RX 550", gpuRec: "GTX 1650 / RX 580", dxMin: "Phiên bản 11", dxRec: "Phiên bản 12", storageMin: "15 GB", storageRec: "25 GB SSD", audioMin: "Tương thích Windows", audioRec: "Tương thích Windows", noteMin: "PC văn phòng / laptop 1080p.", noteRec: "FPS cao ổn định." }
 };
 
-const CUSTOM_SPECS = {
-  "Grand Theft Auto VI (V.O.D.K)": SPEC_PRESETS.gta6,
-  "Grand Theft Auto V": { ...SPEC_PRESETS.classic, storageMin: "110 GB", storageRec: "110 GB SSD" },
-  "Grand Theft Auto IV: The Complete Edition": { ...SPEC_PRESETS.classic, storageMin: "35 GB", storageRec: "35 GB SSD" },
-  "Cyberpunk 2077": { ...SPEC_PRESETS.aaaHeavy, storageMin: "70 GB SSD", storageRec: "70 GB NVMe SSD" },
-  "Red Dead Redemption 2": { ...SPEC_PRESETS.aaaHeavy, storageMin: "120 GB", storageRec: "120 GB SSD" },
-  "Black Myth: Wukong": { ...SPEC_PRESETS.aaaHeavy, storageMin: "130 GB SSD", storageRec: "130 GB NVMe SSD" }
+const CUSTOM_REVIEWS = {
+  "SILENT HILL: Townfall": {
+    score: "88/100",
+    intro: "SILENT HILL: Townfall là luồng gió mới rùng rợn do No Code & Annapurna Interactive đồng phát triển, xoay quanh bộ đàm bỏ túi và cuộn băng cassette nhuốm màu tâm lý.",
+    gameplayTitle: "Giải Đố Băng Tần & Kinh Dị Tâm Lý",
+    gameplay: "Không đặt nặng xả súng, Townfall bắt bạn dò tần số CRT, tua băng ghi âm và giải mã ký ức nhiễu sóng.",
+    audioTitle: "Đồ Họa Cổ Điển & Âm Thanh Thao Túng",
+    audio: "Film grain 90s kết hợp sương mù, tiếng rè radio và âm thanh vòm 3D tạo áp lực tâm lý liên tục.",
+    compare: [
+      ["Trọng tâm lối chơi", "Giải đố thiết bị cổ điển, kinh dị tâm lý", "Hành động sinh tồn, góc nhìn 3", "Giải đố qua văn bản & máy móc"],
+      ["Môi trường", "Khám phá giới hạn, tập trung âm thanh", "Thị trấn rộng lớn, đối đầu quái", "Màn hình máy tính cổ, bối cảnh tĩnh"],
+      ["Bầu không khí", "Ám ảnh qua sóng radio & băng", "U buồn, tuyệt vọng, bạo lực", "Căng thẳng, thao túng thực tại"],
+      ["Ngôn ngữ", "Việt hóa chuẩn xác", "Đã có Việt hóa", "Chủ yếu tiếng Anh"]
+    ],
+    compareHeaders: ["Đặc điểm", "SILENT HILL: Townfall", "Silent Hill 2 Remake", "Stories Untold"],
+    pros: ["Hướng đi mới lạ cho thương hiệu Silent Hill", "Âm thanh 3D thao túng tâm lý xuất sắc", "Câu đố suy luận thông minh", "Việt hóa dễ đọc tài liệu mã hóa"],
+    cons: ["Nhịp độ chậm, kén người thích xả súng", "Ít pha hành động trực diện"],
+    faqs: [
+      ["Laptop văn phòng không card rời chơi được không?", "Tập trung giải đố không gian hẹp nên cấu hình khá nhẹ, máy văn phòng hạ preset vẫn chạy được."],
+      ["Chơi Steam Offline thoát ra có mất băng đang giải mã không?", "Lưu Local Save trực tiếp trên ổ cứng máy cá nhân, lần sau mở lại vẫn giữ tiến trình."]
+    ]
+  }
 };
 
 const GTA6_VODK = {
@@ -751,6 +830,7 @@ const GTA6_VODK = {
 
 const baseGames = [
   GTA6_VODK,
+  { name: "SILENT HILL: Townfall", appId: "2124490", category: "kinh-di", tag: "KINH DỊ TÂM LÝ", hasVH: true, steamTags: ["Kinh dị tâm lý", "Giải đố", "Việt hóa"], desc: "Bộ đàm & cuộn băng cassette ám ảnh từ No Code và Annapurna.", bio: "Khám phá nỗi sợ tâm lý qua thiết bị retro-tech, sóng radio và tài liệu Việt hóa.", dev: "No Code • Annapurna", mode: "Chơi Offline", steamPrice: 1190000, coin: 45, baseSold: 320 },
   { name: "Grand Theft Auto V", appId: "271590", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phiêu lưu", "Thế giới mở"], desc: "Cốt truyện 3 nhân vật kinh điển.", bio: "Khám phá Los Santos với chế độ cốt truyện chơi offline.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 0, baseSold: 940 },
   { name: "Grand Theft Auto IV: The Complete Edition", appId: "12210", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Cốt truyện", "Thế giới mở"], desc: "GTA IV cùng 2 bản mở rộng.", bio: "Hành trình Niko Bellic tại Liberty City.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 25, baseSold: 312 },
   { name: "Cyberpunk 2077", appId: "1091500", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Tương lai"], desc: "Nhập vai thế giới mở Night City.", bio: "Hóa thân thành lính đánh thuê V.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 990000, coin: 45, baseSold: 520 },
@@ -798,11 +878,11 @@ const baseGames = [
   { name: "Subnautica", appId: "264710", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Đại dương", "Sinh tồn"], desc: "Khám phá đáy biển hành tinh lạ.", bio: "Đóng tàu ngầm và chế đồ.", dev: "Unknown Worlds", mode: "Chơi Offline", steamPrice: 459000, coin: 20, baseSold: 160 },
   { name: "Raft", appId: "648800", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Sinh tồn", "Co-op"], desc: "Xây bè trôi dạt giữa đại dương.", bio: "Chơi đơn hoặc rủ bạn bè.", dev: "Redbeet Interactive", mode: "Offline / Co-op", steamPrice: 260000, coin: 20, baseSold: 140 },
   { name: "Phasmophobia", appId: "739630", category: "kinh-di", tag: "KINH DỊ", hasVH: false, steamTags: ["Săn ma", "Co-op"], desc: "Điều tra hiện tượng tâm linh.", bio: "Dùng thiết bị thu thập bằng chứng.", dev: "Kinetic Games", mode: "Co-op", steamPrice: 260000, coin: 20, baseSold: 150 },
-  { name: "Stardew Valley", appId: "413150", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Nông trại", "Thư giãn"], desc: "Làm nông trại chữa lành.", bio: "Trồng trọt, chăn nuôi và kết bạn.", dev: "ConcernedApe", mode: "Offline / Co-op", steamPrice: 188000, coin: 15, baseSold: 245 },
-  { name: "Frostpunk 2", appId: "1601580", category: "sinh-ton", tag: "SINH TỒN", hasVH: false, steamTags: ["Chiến thuật", "Sinh tồn"], desc: "Lãnh đạo thành phố giữa băng giá.", bio: "Cân bằng tài nguyên và lòng dân.", dev: "11 bit studios", mode: "Chơi Offline", steamPrice: 890000, coin: 40, baseSold: 100 }
+  { name: "Stardew Valley", appId: "413150", category: "sinh-ton", tag: "SINH TỒN", hasVH: true, steamTags: ["Nông trại", "Thư giãn"], desc: "Làm nông trại chữa lành.", bio: "Trồng trọt, chăn nuôi và kết bạn.", dev: "ConcernedApe", mode: "Offline / Co-op", steamPrice: 188000, coin: 15, baseSold: 245 }
 ];
 
-const extra50Games = [
+const extra49Games = [
+  ["Frostpunk 2", "1601580", "sinh-ton", "SINH TỒN", false, 890000, 40],
   ["Metro Exodus", "412020", "hanh-dong", "HÀNH ĐỘNG", true, 590000, 25],
   ["Control Ultimate Edition", "870780", "hanh-dong", "HÀNH ĐỘNG", true, 790000, 25],
   ["Death Stranding Director's Cut", "1850570", "the-gioi-mo", "THẾ GIỚI MỞ", true, 890000, 35],
@@ -850,9 +930,7 @@ const extra50Games = [
   ["NBA 2K25", "2878980", "the-thao", "THỂ THAO", false, 1290000, 40],
   ["WWE 2K24", "2315690", "the-thao", "THỂ THAO", false, 1290000, 35],
   ["Tekken 8", "1778820", "the-thao", "ĐỐI KHÁNG", false, 1490000, 45],
-  ["Street Fighter 6", "1364780", "the-thao", "ĐỐI KHÁNG", false, 1290000, 40],
-  ["Lords of the Fallen", "1501750", "nhap-vai", "NHẬP VAI", true, 1290000, 35],
-  ["Remnant II", "1282100", "hanh-dong", "HÀNH ĐỘNG", true, 990000, 35]
+  ["Lords of the Fallen", "1501750", "nhap-vai", "NHẬP VAI", true, 1290000, 35]
 ].map(([name, appId, category, tag, hasVH, steamPrice, coin], idx) => ({
   name, appId, category, tag, hasVH,
   steamTags: [tag, hasVH ? "Việt hóa" : "Steam OFF"],
@@ -863,7 +941,86 @@ const extra50Games = [
   steamPrice, coin, baseSold: 60 + ((idx * 17) % 220)
 }));
 
-const games = [...baseGames, ...extra50Games];
+const games = [...baseGames, ...extra49Games];
+
+function buildUniqueGameReview(g) {
+  if (CUSTOM_REVIEWS[g.name]) return CUSTOM_REVIEWS[g.name];
+  const catMap = {
+    "kinh-di": {
+      focus: "nhịp căng thẳng, thiết kế âm thanh và quản lý tài nguyên",
+      compareHeaders: ["Tiêu chí", g.name, "Resident Evil 4", "Alan Wake 2"],
+      rows: [
+        ["Trọng tâm", g.desc, "Hành động kinh dị", "Trinh thám tâm lý"],
+        ["Chế độ", g.mode, "Chơi Offline", "Chơi Offline"],
+        ["Ngôn ngữ", g.hasVH ? "Có Việt hóa" : "Tiếng Anh", "Có Việt hóa", "Tiếng Anh"]
+      ],
+      pros: [`Không khí ${g.name} giữ nhịp tốt`, `Phù hợp chơi đêm đeo tai nghe`, g.hasVH ? "Có Việt hóa hỗ trợ đọc tài liệu" : "Giá Steam Offline tiết kiệm"],
+      cons: ["Dễ giật mình nếu bật âm lượng lớn", "Kén người chơi thích giải trí nhẹ"],
+      score: "84/100",
+      faqQ: `Chơi ${g.name} chế độ Offline có cần mạng không?`,
+      faqA: `Sau khi tải xong và bật Offline Mode, ${g.name} chạy cục bộ; Local Save lưu thẳng ổ cứng máy bạn.`
+    },
+    "the-thao": {
+      focus: "cảm giác lái/điều khiển, độ mượt khung hình và chế độ đơn",
+      compareHeaders: ["Tiêu chí", g.name, "Forza Horizon 5", "EA SPORTS FC 25"],
+      rows: [
+        ["Trọng tâm", g.desc, "Đua xe thế giới mở", "Thể thao mùa giải"],
+        ["Nền tảng", g.mode, "Chơi Offline", "Chơi Offline"],
+        ["Ngôn ngữ", g.hasVH ? "Có Việt hóa" : "Tiếng Anh", "Tiếng Anh", "Tiếng Anh"]
+      ],
+      pros: [`Vào trận nhanh, hợp giải trí ngắn`, `Hỗ trợ tay cầm mượt`, `Tiết kiệm so với mua lẻ Steam`],
+      cons: ["Chế độ online/xếp hạng chính chủ không nằm trong gói OFF", "Cần SSD để load màn nhanh"],
+      score: "83/100",
+      faqQ: `${g.name} có dùng được tay cầm Xbox/PS không?`,
+      faqA: `Có, ${g.name} nhận tay cầm qua Steam Input khi bạn cài đặt ở bước 2.`
+    },
+    "sinh-ton": {
+      focus: "vòng lặp thu thập, xây dựng căn cứ và chia sẻ tiến trình",
+      compareHeaders: ["Tiêu chí", g.name, "Palworld", "Subnautica"],
+      rows: [
+        ["Trọng tâm", g.desc, "Thu thập & căn cứ", "Khám phá & chế tạo"],
+        ["Chế độ", g.mode, "Offline / Co-op", "Chơi Offline"],
+        ["Ngôn ngữ", g.hasVH ? "Có Việt hóa" : "Tiếng Anh", "Có Việt hóa", "Có Việt hóa"]
+      ],
+      pros: [`Hợp cày dài hơi theo từng phiên`, `Tự chủ save cá nhân`, `Dễ đổi gói bảo hành nếu cần`],
+      cons: ["Giai đoạn đầu hơi nhiều thao tác quản lý", "Co-op phụ thuộc gói tài khoản"],
+      score: "85/100",
+      faqQ: `Đang xây căn cứ ở ${g.name} thoát Steam có mất không?`,
+      faqA: `Không, file save của ${g.name} lưu trên máy bạn; nhớ thoát game sạch trước khi tắt PC.`
+    }
+  };
+  const base = catMap[g.category] || {
+    focus: "nhịp chiến đấu/khám phá, độ chi tiết thế giới và trải nghiệm cốt truyện",
+    compareHeaders: ["Tiêu chí", g.name, "Cyberpunk 2077", "Elden Ring"],
+    rows: [
+      ["Trọng tâm", g.desc, "RPG hành động", "Khám phá & boss"],
+      ["Nền tảng", g.mode, "Chơi Offline", "Chơi Offline"],
+      ["Ngôn ngữ", g.hasVH ? "Có Việt hóa" : "Tiếng Anh", "Có Việt hóa", "Có Việt hóa"]
+    ],
+    pros: [`${g.name} do ${g.dev} phát triển`, `Giá Steam Offline chỉ ${g.coin === 0 ? "FREE" : g.coin + " Coin"}`, g.hasVH ? "Hỗ trợ Việt hóa" : "Bản gốc đầy đủ"],
+    cons: ["Dung lượng cài đặt tương đối lớn", "Cần bật Offline Mode đúng bước"],
+    score: "86/100",
+    faqQ: `Mua ${g.name} xong có thể nâng cấp gói bảo hành không?`,
+    faqA: `Có, bạn có thể chọn gói Tài khoản có bảo hành ngay khung mua hoặc nhắn Facebook shop hỗ trợ.`
+  };
+
+  return {
+    score: base.score,
+    intro: `${g.name} (${g.dev}) mang tới trải nghiệm ${g.desc.toLowerCase()} Giá tham khảo Steam ${moneyVND(g.steamPrice)}, đang có tại REDZONE GAMES.`,
+    gameplayTitle: `Lối chơi & điểm nhấn của ${g.name}`,
+    gameplay: `Tập trung vào ${base.focus}, phù hợp người chơi ${g.mode.toLowerCase()}.`,
+    audioTitle: `Trình diễn & tối ưu cho ${g.name}`,
+    audio: `Nên dùng SSD để giảm thời gian tải cảnh và cân chỉnh DLSS/FSR hoặc preset theo cấu hình máy.`,
+    compareHeaders: base.compareHeaders,
+    compare: base.rows,
+    pros: base.pros,
+    cons: base.cons,
+    faqs: [
+      [base.faqQ, base.faqA],
+      [`Nếu ${g.name} báo lỗi đăng nhập lần đầu thì xử lý sao?`, "Kiểm tra mã Steam Guard tự động trên Bill/hệ thống hoặc nhắn Facebook shop kèm Mã Bill."]
+    ]
+  };
+}
 
 let sessionUser = null, profile = null, topups = [], bills = [];
 let authMode = "login", currentTransferCode = "", lastBillText = "", lastAccText = "";
@@ -895,7 +1052,6 @@ function ownedBill(gameName) {
 }
 
 function getGameSpecs(g) {
-  if (CUSTOM_SPECS[g.name]) return CUSTOM_SPECS[g.name];
   if (g.category === "sinh-ton") return SPEC_PRESETS.lightCoop;
   if (g.category === "the-thao") return SPEC_PRESETS.classic;
   return SPEC_PRESETS.aaaHeavy;
@@ -958,6 +1114,76 @@ document.getElementById("pageTopupBtn").onclick = () => openTopupModal();
 document.getElementById("backToStoreBtn").onclick = () => showView("store", { scrollId: "games" });
 document.getElementById("brandHomeLink").onclick = e => { e.preventDefault(); showView("store"); };
 
+// Chuyển tab trong trang chi tiết game
+document.querySelectorAll(".dtab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.dtab;
+    document.querySelectorAll(".dtab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.getElementById("dtab-desc").classList.toggle("active", tab === "desc");
+    document.getElementById("dtab-guide").classList.toggle("active", tab === "guide");
+    document.getElementById("dtab-reviews").classList.toggle("active", tab === "reviews");
+  });
+});
+
+function renderGameTabsContent(g) {
+  const rev = buildUniqueGameReview(g);
+
+  // Tab Mô tả chi tiết
+  const compRows = rev.compare.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+  const faqHtml = rev.faqs.map(([q, a]) => `<div class="faq-item"><div class="faq-q">❓ ${q}</div><p class="faq-a">${a}</p></div>`).join("");
+  document.getElementById("dtab-desc").innerHTML = `
+    <p>${rev.intro}</p>
+    <h3>Review ${g.name}</h3>
+    <h4>${rev.gameplayTitle}</h4>
+    <p>${rev.gameplay}</p>
+    <h4>${rev.audioTitle}</h4>
+    <p>${rev.audio}</p>
+    <h3>So sánh nhanh</h3>
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead><tr>${rev.compareHeaders.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${compRows}</tbody>
+      </table>
+    </div>
+    <div class="pros-cons">
+      <div class="pros-box"><strong>✔️ Điểm mạnh</strong><ul>${rev.pros.map(x => `<li>${x}</li>`).join("")}</ul></div>
+      <div class="cons-box"><strong>❌ Điểm hạn chế</strong><ul>${rev.cons.map(x => `<li>${x}</li>`).join("")}</ul></div>
+    </div>
+    <div class="score-banner">
+      <div><strong>Điểm đánh giá tham khảo cho ${g.name}</strong><div style="color:#cbd5e1;font-size:13px;">Phù hợp chọn gói Offline hoặc gói có bảo hành theo nhu cầu.</div></div>
+      <div class="score-num">${rev.score}</div>
+    </div>
+    <h3>FAQ về ${g.name}</h3>
+    <div class="faq-list">${faqHtml}</div>
+  `;
+
+  // Tab Hướng dẫn (4 bước Steam Offline)
+  document.getElementById("guideSubtitle").textContent = `Áp dụng cho ${g.name} • Giá Steam Offline: ${g.coin === 0 ? "FREE" : g.coin + " Coin"}.`;
+  document.getElementById("guideSteps").innerHTML = `
+    <div class="guide-step"><div class="num">01</div><h4>Thanh toán &amp; Nhận TK</h4><p>Chọn gói ${g.name} và nhận thông tin tài khoản ngay trong mục Game đã mua.</p></div>
+    <div class="guide-step"><div class="num">02</div><h4>Đăng nhập &amp; Tải game</h4><p>Đăng nhập Steam, tải ${g.name} về máy và kiểm tra file cài đặt.</p></div>
+    <div class="guide-step"><div class="num">03</div><h4>Bật Offline Mode</h4><p>Chuyển Steam sang chế độ ngoại tuyến (Offline Mode) trước khi chơi dài.</p></div>
+    <div class="guide-step"><div class="num">04</div><h4>Trải nghiệm game</h4><p>Mở ${g.name} và chơi với Local Save lưu riêng trên ổ cứng của bạn.</p></div>
+  `;
+  document.getElementById("guideExtras").innerHTML = `
+    <div class="guide-extra"><strong>🔐 Mã Steam Guard:</strong> Nhận mã đăng nhập trên hệ thống/Bill hoặc nhắn Facebook shop nếu cần hỗ trợ.</div>
+    <div class="guide-extra"><strong>🌐 Ngôn ngữ:</strong> ${g.hasVH ? `${g.name} có hỗ trợ Việt hóa / bản dịch tham khảo.` : `${g.name} hiện ưu tiên bản gốc tiếng Anh.`}</div>
+  `;
+
+  // Tab Đánh giá khách hàng
+  const sold = getSoldCount(g.name);
+  document.getElementById("dtab-reviews").innerHTML = `
+    <div class="score-banner">
+      <div><strong>${g.name} • ${sold.toLocaleString("vi-VN")} lượt đã mua</strong><div style="color:#cbd5e1;font-size:13px;">Tỷ lệ hài lòng cao với gói Steam Offline &amp; bảo hành.</div></div>
+      <div class="score-num">${rev.score}</div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">⭐ Minh Quân — Gói Thường (${g.name})</div><p class="faq-a">Tải xong bật Offline Mode chạy ổn định, giá mềm hơn mua lẻ Steam rất nhiều.</p></div>
+      <div class="faq-item"><div class="faq-q">⭐ Hoàng Nam — Gói Có bảo hành (${g.name})</div><p class="faq-a">Chọn bản bảo hành cho yên tâm đổi acc nếu có cập nhật Steam.</p></div>
+    </div>
+  `;
+}
+
 function renderEditionCards(g) {
   const editions = getEditions(g);
   if (!editions.some(e => e.key === selectedEditionKey)) selectedEditionKey = "normal";
@@ -1001,7 +1227,6 @@ function openGamePage(name, updateHash = true) {
   const discountPct = isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`;
   const sp = getGameSpecs(g);
 
-  // Giá Steam Offline ngay đầu trang
   const offEl = document.getElementById("gpOffPrice");
   offEl.textContent = isFree ? "FREE (0 Coin)" : `${g.coin} Coin`;
   offEl.classList.toggle("free", isFree);
@@ -1024,6 +1249,7 @@ function openGamePage(name, updateHash = true) {
 
   renderEditionCards(g);
   syncBuyButton(g);
+  renderGameTabsContent(g);
 
   const viewBillBtn = document.getElementById("gpViewBillBtn");
   if (owned) { viewBillBtn.style.display = ""; viewBillBtn.onclick = () => showBillByCode(owned.code); }
