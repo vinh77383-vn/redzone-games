@@ -40,6 +40,7 @@ header { position: sticky; top: 0; z-index: 60; background: #0b0b10ed; border-bo
 .brand b { color: var(--red); }
 .xmas-tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #132a1d; border: 1px solid #22c55e77; color: #86efac; letter-spacing: .4px; }
 nav { display: flex; gap: 20px; color: #d1d1d9; font-size: 14px; font-weight: 500; }
+nav a.nav-active { color: #fcd34d; font-weight: 800; }
 .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .coin-pill { background: #231e10; border: 1px solid #6b5315; color: #fcd34d; padding: 7px 12px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; }
 .admin-badge { background: #3b1218; border: 1px solid #f04444; color: #ff9292; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
@@ -52,6 +53,9 @@ nav { display: flex; gap: 20px; color: #d1d1d9; font-size: 14px; font-weight: 50
 .btn-outline { background: transparent; border: 1px solid var(--line); color: var(--white); }
 .btn-sm { padding: 8px 12px; font-size: 12px; }
 .btn-lg { padding: 14px 24px; font-size: 15px; font-weight: 900; border-radius: 11px; letter-spacing: .2px; }
+
+.page-view { display: none; padding: 28px 0 56px; position: relative; z-index: 2; }
+.page-view.active { display: block; }
 
 .hero {
   position: relative; padding: 44px 0 34px;
@@ -151,9 +155,15 @@ section { padding: 40px 0; position: relative; z-index: 2; }
 .sales-stat strong { color: #fcd34d; font-size: 14px; }
 .owned-pill { background: #102a1d; border: 1px solid #22c55e77; color: #86efac; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
 
+/* Phân trang 10 game / trang */
+.pagination { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 26px; }
+.page-btn { min-width: 40px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--white); font-weight: 700; font-size: 13px; cursor: pointer; transition: border-color .18s, background .18s; }
+.page-btn:hover:not(:disabled) { border-color: #7dd3fc99; background: var(--panel2); }
+.page-btn.active { background: linear-gradient(135deg, var(--red), var(--red2)); border-color: var(--red); color: #fff; }
+.page-btn:disabled { opacity: .4; cursor: not-allowed; }
+.page-info { font-size: 13px; color: var(--muted); margin: 0 6px; }
+
 /* Trang chi tiết game rộng rãi */
-#gamePage { display: none; padding: 28px 0 56px; position: relative; z-index: 2; }
-#gamePage.active { display: block; }
 .page-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
 .game-hero-box {
   display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start;
@@ -188,7 +198,6 @@ section { padding: 40px 0; position: relative; z-index: 2; }
 .edition-coin { font-size: 18px; font-weight: 900; color: #fcd34d; }
 .edition-coin.free { color: var(--green); }
 .edition-sub { font-size: 12px; color: var(--muted); }
-.old-price { font-size: 12px; color: #8c8c9e; text-decoration: line-through; }
 
 .specs-card { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
 .specs-card h2 { margin: 0 0 6px; font-size: 24px; }
@@ -260,12 +269,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
     <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
   </div>
   <div class="wrap nav">
-    <a class="brand" href="#home" id="brandHomeLink">🎄 <b>REDZONE</b> GAMES <span class="xmas-tag">NOEL</span></a>
+    <a class="brand" href="#games" id="brandHomeLink">🎄 <b>REDZONE</b> GAMES <span class="xmas-tag">NOEL</span></a>
     <nav>
-      <a href="#games" class="nav-home-link">Kho game</a>
-      <a href="#topup-history" class="nav-home-link">Lịch sử nạp Coin</a>
-      <a href="#bills" class="nav-home-link">Game đã mua</a>
-      <a href="#contact" class="nav-home-link">Liên hệ</a>
+      <a href="#games" data-route="store" class="nav-active">Kho game</a>
+      <a href="#topups" data-route="topups">Lịch sử nạp Coin</a>
+      <a href="#bills" data-route="bills">Game đã mua</a>
+      <a href="#contact" data-route="store-contact">Liên hệ</a>
     </nav>
     <div class="nav-right">
       <span id="adminBadge" class="admin-badge" style="display:none;">ADMIN</span>
@@ -275,8 +284,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   </div>
 </header>
 
-<!-- Trang chi tiết game rộng rãi -->
-<section id="gamePage" aria-live="polite">
+<!-- TRANG RIÊNG: CHI TIẾT GAME -->
+<section id="gamePage" class="page-view" aria-live="polite">
   <div class="wrap">
     <div class="page-top">
       <button class="btn btn-outline" type="button" id="backToStoreBtn">← Quay lại kho game</button>
@@ -313,11 +322,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
       <div class="spec-table-wrap">
         <table class="spec-table">
           <thead>
-            <tr>
-              <th>Thông số</th>
-              <th>Tối thiểu</th>
-              <th>Đề nghị</th>
-            </tr>
+            <tr><th>Thông số</th><th>Tối thiểu</th><th>Đề nghị</th></tr>
           </thead>
           <tbody id="gpSpecTbody"></tbody>
         </table>
@@ -326,6 +331,76 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   </div>
 </section>
 
+<!-- TRANG RIÊNG: LỊCH SỬ NẠP COIN -->
+<section id="topupPage" class="page-view" aria-live="polite">
+  <div class="wrap">
+    <div class="page-top">
+      <button class="btn btn-outline" type="button" data-route="store">← Quay lại kho game</button>
+      <span class="count-pill">Lịch sử nạp Coin</span>
+    </div>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">TOP-UP HISTORY</div>
+        <h2 id="topupSectionTitle">Lịch sử nạp Coin của bạn</h2>
+        <p id="topupSectionDesc">Đăng nhập để xem lịch sử nạp Coin.</p>
+      </div>
+      <button class="btn btn-amber btn-sm" type="button" id="pageTopupBtn">+ Nạp thêm Coin</button>
+    </div>
+    <div class="admin-panel" id="adminPanel">
+      <strong style="color:#ff9292;">👑 Bảng điều khiển Admin</strong>
+      <div class="admin-bar"><input id="adminSearchInput" type="text" placeholder="Tìm theo tên game, tài khoản hoặc Mã CK..."></div>
+      <div class="admin-bar">
+        <input id="approveCodeInput" type="text" placeholder="Nhập Mã CK (vd: NAP123456)">
+        <button class="btn btn-green" type="button" id="approveByCodeBtn">✓ Duyệt &amp; Cộng Coin</button>
+      </div>
+      <div class="admin-bar">
+        <input id="directUserInput" type="text" placeholder="Username khách">
+        <input id="directCoinInput" type="number" min="1" placeholder="Số Coin">
+        <button class="btn btn-amber" type="button" id="directAddCoinBtn">+ Cộng Coin trực tiếp</button>
+      </div>
+    </div>
+    <div class="bill-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã CK</th><th>Tài khoản</th><th>Ghi chú</th><th>Số Coin</th><th>Trạng thái</th><th>Thời gian</th>
+            <th id="topupActionCol" style="display:none;">Xử lý</th>
+          </tr>
+        </thead>
+        <tbody id="topupTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TRANG RIÊNG: GAME ĐÃ MUA -->
+<section id="billsPage" class="page-view" aria-live="polite">
+  <div class="wrap">
+    <div class="page-top">
+      <button class="btn btn-outline" type="button" data-route="store">← Quay lại kho game</button>
+      <span class="count-pill">Game đã mua</span>
+    </div>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">PURCHASE HISTORY</div>
+        <h2 id="billSectionTitle">Game bạn đã mua &amp; Tài khoản Steam</h2>
+        <p id="billSectionDesc">Chỉ tài khoản của bạn mới thấy game đã mua.</p>
+      </div>
+    </div>
+    <div class="bill-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã Bill</th><th>Tài khoản</th><th>Ghi chú</th><th>TK / MK Steam</th><th>Thanh toán</th><th>Thời gian</th><th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="billTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TRANG CHÍNH: KHO GAME -->
 <main id="storeMain">
   <section class="hero">
     <div class="wrap hero-grid">
@@ -351,7 +426,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
           <ul class="spotlight-highlights">
             <li><b>Siêu phẩm #1:</b> Thế giới Vice City &amp; Leonida rực rỡ, cốt truyện hai nhân vật được kỳ vọng nhất lịch sử.</li>
             <li><b>3 gói linh hoạt:</b> Game thường (không bảo hành), TK có bảo hành, hoặc TK Online rẻ hơn Steam ≥10%.</li>
-            <li><b>Lượt mua minh bạch:</b> Hiển thị số lượt đã mua ngay trên từng thẻ game.</li>
+            <li><b>Phân trang 10 game/trang:</b> Dễ xem, bấm Tiếp theo để chuyển trang.</li>
           </ul>
           <div class="spotlight-actions">
             <button class="btn btn-green btn-sm" type="button" id="spotDetailBtn">Chi tiết &amp; chọn gói</button>
@@ -395,64 +470,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
         </select>
       </div>
       <div class="grid" id="gameGrid"></div>
-    </div>
-  </section>
-
-  <section id="topup-history">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">TOP-UP HISTORY</div>
-          <h2 id="topupSectionTitle">Lịch sử nạp Coin của bạn</h2>
-          <p id="topupSectionDesc">Đăng nhập để xem lịch sử nạp Coin.</p>
-        </div>
-      </div>
-      <div class="admin-panel" id="adminPanel">
-        <strong style="color:#ff9292;">👑 Bảng điều khiển Admin</strong>
-        <div class="admin-bar"><input id="adminSearchInput" type="text" placeholder="Tìm theo tên game, tài khoản hoặc Mã CK..."></div>
-        <div class="admin-bar">
-          <input id="approveCodeInput" type="text" placeholder="Nhập Mã CK (vd: NAP123456)">
-          <button class="btn btn-green" type="button" id="approveByCodeBtn">✓ Duyệt &amp; Cộng Coin</button>
-        </div>
-        <div class="admin-bar">
-          <input id="directUserInput" type="text" placeholder="Username khách">
-          <input id="directCoinInput" type="number" min="1" placeholder="Số Coin">
-          <button class="btn btn-amber" type="button" id="directAddCoinBtn">+ Cộng Coin trực tiếp</button>
-        </div>
-      </div>
-      <div class="bill-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Mã CK</th><th>Tài khoản</th><th>Ghi chú</th><th>Số Coin</th><th>Trạng thái</th><th>Thời gian</th>
-              <th id="topupActionCol" style="display:none;">Xử lý</th>
-            </tr>
-          </thead>
-          <tbody id="topupTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="bills">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">PURCHASE HISTORY</div>
-          <h2 id="billSectionTitle">Game bạn đã mua &amp; Tài khoản Steam</h2>
-          <p id="billSectionDesc">Chỉ tài khoản của bạn mới thấy game đã mua.</p>
-        </div>
-      </div>
-      <div class="bill-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Mã Bill</th><th>Tài khoản</th><th>Ghi chú</th><th>TK / MK Steam</th><th>Thanh toán</th><th>Thời gian</th><th>Hành động</th>
-            </tr>
-          </thead>
-          <tbody id="billTbody"></tbody>
-        </table>
-      </div>
+      <div class="pagination" id="pagination"></div>
     </div>
   </section>
 
@@ -609,6 +627,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const SUPABASE_URL = "https://jnrlroqneudgzotrwdip.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_L-8fotmIhuKDNdPHcOmzqw_Bxwrx2FJ";
 const BANK_INFO = { bankCode: "VPB", bankName: "VPBank", accountNo: "0378722915", accountName: "PHAM HONG SON", staticQr: "./qr-vpbank.png", vndPerCoin: 1000 };
+const GAMES_PER_PAGE = 10;
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const SPEC_PRESETS = {
@@ -736,6 +755,7 @@ const games = [
 let sessionUser = null, profile = null, topups = [], bills = [];
 let authMode = "login", currentTransferCode = "", lastBillText = "", lastAccText = "";
 let realtimeChannel = null, pendingBuy = null, activeGameName = "", selectedEditionKey = "normal";
+let currentPage = 1, currentRoute = "store";
 
 const moneyVND = n => Number(n || 0).toLocaleString("vi-VN") + "đ";
 const coverUrl = g => g.customCover || `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg`;
@@ -752,13 +772,13 @@ function toast(msg) {
 
 function getSoldCount(gameName) {
   const g = games.find(x => x.name === gameName);
-  const dbCount = bills.filter(b => b.game_name === gameName).length;
+  const dbCount = bills.filter(b => b.game_name === gameName || String(b.game_name || "").startsWith(gameName + " [")).length;
   return (g?.baseSold || 0) + dbCount;
 }
 
 function ownedBill(gameName) {
   if (!sessionUser) return null;
-  return bills.find(b => b.user_id === sessionUser.id && b.game_name === gameName) || null;
+  return bills.find(b => b.user_id === sessionUser.id && (b.game_name === gameName || String(b.game_name || "").startsWith(gameName + " ["))) || null;
 }
 
 function getGameSpecs(g) {
@@ -772,48 +792,55 @@ function getEditions(g) {
   const normalCoin = Number(g.coin || 0);
   const warrantyCoin = normalCoin === 0 ? 15 : Math.max(normalCoin + 15, Math.ceil(normalCoin * 1.35));
   const steamCoin = Math.max(1, Math.round((g.steamPrice || 0) / BANK_INFO.vndPerCoin));
-  const onlineCoin = Math.max(1, Math.floor(steamCoin * 0.9)); // rẻ hơn Steam >= 10%
+  const onlineCoin = Math.max(1, Math.floor(steamCoin * 0.9));
   const onlineDiscountPct = Math.max(10, Math.round((1 - onlineCoin / steamCoin) * 100));
 
   return [
-    {
-      key: "normal",
-      badge: "THƯỜNG",
-      badgeClass: "normal",
-      title: "Game thường (TK không bảo hành)",
-      desc: normalCoin === 0 ? "Bản mở FREE, không kèm bảo hành tài khoản." : "Giá tiết kiệm nhất, tài khoản không bảo hành đổi/mất.",
-      coin: normalCoin,
-      sub: normalCoin === 0 ? "Miễn phí" : moneyVND(normalCoin * 1000)
-    },
-    {
-      key: "warranty",
-      badge: "CÓ BẢO HÀNH",
-      badgeClass: "warranty",
-      title: "Tài khoản game có bảo hành",
-      desc: "Cao hơn game thường • Bảo hành đổi acc / hỗ trợ đăng nhập trọn gói.",
-      coin: warrantyCoin,
-      sub: `${moneyVND(warrantyCoin * 1000)} (cao hơn bản thường)`
-    },
-    {
-      key: "online",
-      badge: `RẺ HƠN STEAM -${onlineDiscountPct}%`,
-      badgeClass: "online",
-      title: "Tài khoản Online",
-      desc: `Chơi online/co-op • Rẻ hơn giá Steam (${moneyVND(g.steamPrice)}) ít nhất 10%.`,
-      coin: onlineCoin,
-      sub: `${moneyVND(onlineCoin * 1000)} (Steam ~${steamCoin} Coin)`
-    }
+    { key: "normal", badge: "THƯỜNG", badgeClass: "normal", title: "Game thường (TK không bảo hành)", desc: normalCoin === 0 ? "Bản mở FREE, không kèm bảo hành tài khoản." : "Giá tiết kiệm nhất, tài khoản không bảo hành đổi/mất.", coin: normalCoin, sub: normalCoin === 0 ? "Miễn phí" : moneyVND(normalCoin * 1000) },
+    { key: "warranty", badge: "CÓ BẢO HÀNH", badgeClass: "warranty", title: "Tài khoản game có bảo hành", desc: "Cao hơn game thường • Bảo hành đổi acc / hỗ trợ đăng nhập trọn gói.", coin: warrantyCoin, sub: `${moneyVND(warrantyCoin * 1000)} (cao hơn bản thường)` },
+    { key: "online", badge: `RẺ HƠN STEAM -${onlineDiscountPct}%`, badgeClass: "online", title: "Tài khoản Online", desc: `Chơi online/co-op • Rẻ hơn giá Steam (${moneyVND(g.steamPrice)}) ít nhất 10%.`, coin: onlineCoin, sub: `${moneyVND(onlineCoin * 1000)} (Steam ~${steamCoin} Coin)` }
   ];
 }
 
-function showStoreHome(scrollTargetId = "") {
-  activeGameName = "";
-  document.getElementById("gamePage").classList.remove("active");
-  document.getElementById("storeMain").style.display = "";
-  if (location.hash.startsWith("#game/")) history.replaceState(null, "", location.pathname + location.search);
-  if (scrollTargetId) document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: "smooth" });
+function setActiveNav(route) {
+  document.querySelectorAll("nav a[data-route]").forEach(a => {
+    const r = a.dataset.route;
+    a.classList.toggle("nav-active", r === route || (route === "store" && r === "store"));
+  });
+}
+
+function showView(route, { scrollId = "", updateHash = true } = {}) {
+  currentRoute = route;
+  document.getElementById("storeMain").style.display = route === "store" ? "" : "none";
+  document.getElementById("gamePage").classList.toggle("active", route === "game");
+  document.getElementById("topupPage").classList.toggle("active", route === "topups");
+  document.getElementById("billsPage").classList.toggle("active", route === "bills");
+  setActiveNav(route);
+  if (route !== "game") activeGameName = "";
+
+  if (updateHash) {
+    if (route === "topups") location.hash = "#topups";
+    else if (route === "bills") location.hash = "#bills";
+    else if (route === "store" && location.hash.match(/^#(game\/|topups|bills)/)) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+  if (scrollId && route === "store") setTimeout(() => document.getElementById(scrollId)?.scrollIntoView({ behavior: "smooth" }), 30);
   else window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+document.querySelectorAll("[data-route]").forEach(el => {
+  el.addEventListener("click", e => {
+    const target = el.dataset.route;
+    if (target === "store-contact") { e.preventDefault(); showView("store", { scrollId: "contact" }); }
+    else if (target === "store") { e.preventDefault(); showView("store", { scrollId: el.getAttribute("href") === "#games" ? "games" : "" }); }
+    else if (target === "topups" || target === "bills") { e.preventDefault(); showView(target); }
+  });
+});
+
+document.getElementById("pageTopupBtn").onclick = () => openTopupModal();
+document.getElementById("backToStoreBtn").onclick = () => showView("store", { scrollId: "games" });
+document.getElementById("brandHomeLink").onclick = e => { e.preventDefault(); showView("store"); };
 
 function renderEditionCards(g) {
   const editions = getEditions(g);
@@ -832,7 +859,6 @@ function renderEditionCards(g) {
       </div>
     </button>
   `).join("");
-
   wrap.querySelectorAll("[data-ed]").forEach(btn => {
     btn.onclick = () => { selectedEditionKey = btn.dataset.ed; renderEditionCards(g); syncBuyButton(g); };
   });
@@ -850,9 +876,8 @@ function openGamePage(name, updateHash = true) {
   if (!g) return;
   activeGameName = g.name;
   selectedEditionKey = "normal";
-
-  document.getElementById("storeMain").style.display = "none";
-  document.getElementById("gamePage").classList.add("active");
+  showView("game", { updateHash: false });
+  if (updateHash) location.hash = `#game/${encodeURIComponent(g.name)}`;
 
   const owned = ownedBill(g.name);
   const isFree = g.coin === 0;
@@ -864,11 +889,7 @@ function openGamePage(name, updateHash = true) {
   img.src = coverUrl(g);
 
   document.getElementById("gamePageBreadcrumb").textContent = `Kho game / ${g.name}`;
-  document.getElementById("gpBadges").innerHTML = `
-    <span class="tag ${g.featured ? "hot" : ""}">${g.tag}</span>
-    <span class="badge ${isFree ? "free" : ""}">${discountPct}</span>
-    ${g.hasVH ? `<span class="vh-badge">VIỆT HÓA</span>` : ""}
-  `;
+  document.getElementById("gpBadges").innerHTML = `<span class="tag ${g.featured ? "hot" : ""}">${g.tag}</span> <span class="badge ${isFree ? "free" : ""}">${discountPct}</span> ${g.hasVH ? `<span class="vh-badge">VIỆT HÓA</span>` : ""}`;
   document.getElementById("gpTitle").textContent = g.name;
   document.getElementById("gpSoldCount").textContent = getSoldCount(g.name).toLocaleString("vi-VN");
   document.getElementById("gpDev").textContent = g.dev;
@@ -880,12 +901,8 @@ function openGamePage(name, updateHash = true) {
   syncBuyButton(g);
 
   const viewBillBtn = document.getElementById("gpViewBillBtn");
-  if (owned) {
-    viewBillBtn.style.display = "";
-    viewBillBtn.onclick = () => showBillByCode(owned.code);
-  } else {
-    viewBillBtn.style.display = "none";
-  }
+  if (owned) { viewBillBtn.style.display = ""; viewBillBtn.onclick = () => showBillByCode(owned.code); }
+  else viewBillBtn.style.display = "none";
 
   document.getElementById("gpSpecNote").textContent = `Cấu hình tham khảo cho ${g.name} (${g.mode}).`;
   document.getElementById("gpSpecTbody").innerHTML = `
@@ -898,19 +915,7 @@ function openGamePage(name, updateHash = true) {
     <tr><td>Card âm thanh</td><td>${sp.audioMin}</td><td>${sp.audioRec}</td></tr>
     <tr><td>Ghi chú thêm</td><td>${sp.noteMin}</td><td>${sp.noteRec}</td></tr>
   `;
-
-  if (updateHash) location.hash = `#game/${encodeURIComponent(g.name)}`;
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
-document.getElementById("backToStoreBtn").onclick = () => showStoreHome("games");
-document.getElementById("brandHomeLink").onclick = e => { e.preventDefault(); showStoreHome(); };
-document.querySelectorAll(".nav-home-link").forEach(a => {
-  a.addEventListener("click", e => {
-    const id = a.getAttribute("href")?.replace("#", "");
-    if (document.getElementById("gamePage").classList.contains("active")) { e.preventDefault(); showStoreHome(id); }
-  });
-});
 
 function syncSpotlight() {
   const spotImg = document.getElementById("spotCover");
@@ -967,7 +972,6 @@ function subscribeRealtime() {
     .subscribe();
 }
 
-// Auth
 const tabLogin = document.getElementById("tabLogin");
 const tabRegister = document.getElementById("tabRegister");
 tabLogin.onclick = () => { authMode = "login"; tabLogin.classList.add("active"); tabRegister.classList.remove("active"); document.getElementById("usernameField").style.display = "none"; document.getElementById("authSubmitBtn").textContent = "Đăng nhập"; };
@@ -991,7 +995,6 @@ document.getElementById("googleLoginBtn").onclick = async () => {
   if (error) toast(error.message);
 };
 
-// Topup
 function buildVietQrUrl(amountVND, memo) {
   return `https://img.vietqr.io/image/${BANK_INFO.bankCode}-${BANK_INFO.accountNo}-compact2.png?amount=${encodeURIComponent(amountVND)}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(BANK_INFO.accountName)}`;
 }
@@ -1038,7 +1041,6 @@ document.getElementById("createTopupReqBtn").onclick = async () => {
   toast("Đã tạo yêu cầu nạp " + currentTransferCode); closeModal("topupModal"); refreshCloudData();
 };
 
-// Catalog (bỏ nút mua ngoài, chỉ để Chi tiết + lượt đã mua)
 function filteredGames() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   const cat = document.getElementById("category").value;
@@ -1055,11 +1057,38 @@ function filteredGames() {
   return list;
 }
 
+function renderPagination(totalItems, totalPages) {
+  const pag = document.getElementById("pagination");
+  if (totalItems <= GAMES_PER_PAGE) { pag.innerHTML = ""; return; }
+  let html = `<button type="button" class="page-btn" data-pg="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>← Trước</button>`;
+  for (let p = 1; p <= totalPages; p++) {
+    html += `<button type="button" class="page-btn ${p === currentPage ? "active" : ""}" data-pg="${p}">${p}</button>`;
+  }
+  const endIdx = Math.min(currentPage * GAMES_PER_PAGE, totalItems);
+  html += `<button type="button" class="page-btn" data-pg="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>Tiếp theo →</button>`;
+  html += `<span class="page-info">Hiển thị ${(currentPage - 1) * GAMES_PER_PAGE + 1}–${endIdx} / ${totalItems} game</span>`;
+  pag.innerHTML = html;
+  pag.querySelectorAll("[data-pg]").forEach(btn => {
+    btn.onclick = () => {
+      if (btn.disabled) return;
+      currentPage = Number(btn.dataset.pg);
+      renderGames();
+      document.getElementById("games")?.scrollIntoView({ behavior: "smooth" });
+    };
+  });
+}
+
 function renderGames() {
   const list = filteredGames();
-  document.getElementById("gameCount").textContent = `${list.length} game`;
+  const totalPages = Math.max(1, Math.ceil(list.length / GAMES_PER_PAGE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+  const start = (currentPage - 1) * GAMES_PER_PAGE;
+  const pageItems = list.slice(start, start + GAMES_PER_PAGE);
+
+  document.getElementById("gameCount").textContent = `${list.length} game • Trang ${currentPage}/${totalPages}`;
   const grid = document.getElementById("gameGrid");
-  grid.innerHTML = list.map(g => {
+  grid.innerHTML = pageItems.map(g => {
     const owned = ownedBill(g.name);
     const isFree = g.coin === 0;
     const discountPct = isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`;
@@ -1103,11 +1132,13 @@ function renderGames() {
     card.addEventListener("mouseleave", () => { card.style.removeProperty("--mx"); card.style.removeProperty("--my"); });
   });
   grid.querySelectorAll("[data-detail]").forEach(el => { el.onclick = () => openGamePage(el.dataset.detail); });
+  renderPagination(list.length, totalPages);
 }
 
 ["search", "category", "vhFilter", "sortPrice"].forEach(id => {
-  document.getElementById(id).addEventListener("input", renderGames);
-  document.getElementById(id).addEventListener("change", renderGames);
+  const el = document.getElementById(id);
+  el.addEventListener("input", () => { currentPage = 1; renderGames(); });
+  el.addEventListener("change", () => { currentPage = 1; renderGames(); });
 });
 
 function openConfirmBuy(name, edition) {
@@ -1149,13 +1180,8 @@ async function executeBuy() {
   if (!pendingBuy) return;
   const { game: g, edition: ed } = pendingBuy;
   const billCode = "RZ" + Math.floor(100000 + Math.random() * 900000);
-
-  let res = await sb.rpc("buy_game_secure", { p_game_name: g.name, p_bill_code: billCode, p_package_type: ed.key });
-  if (res.error && /function buy_game_secure/i.test(res.error.message)) {
-    res = await sb.rpc("buy_game_secure", { p_game_name: g.name, p_bill_code: billCode });
-  }
+  const res = await sb.rpc("buy_game_secure", { p_game_name: g.name, p_bill_code: billCode, p_package_type: ed.key });
   if (res.error) return toast("Thao tác thất bại: " + res.error.message);
-
   closeModal("confirmBuyModal");
   toast("Thành công! Bill: " + billCode);
   await refreshCloudData();
@@ -1163,7 +1189,7 @@ async function executeBuy() {
   if (row) showBillObject({
     code: row.code || billCode,
     username: profile?.username || sessionUser.email,
-    game_name: `${row.game_name || g.name} [${ed.badge}]`,
+    game_name: row.game_name || `${g.name} [${ed.badge}]`,
     coin: row.coin ?? ed.coin,
     steam_user: row.steam_user,
     steam_pass: row.steam_pass,
@@ -1248,7 +1274,9 @@ document.getElementById("directAddCoinBtn").onclick = async () => {
 document.getElementById("adminSearchInput").addEventListener("input", () => { renderTopups(); renderBills(); });
 
 function checkHashRoute() {
-  if (location.hash.startsWith("#game/")) {
+  if (location.hash === "#topups") showView("topups", { updateHash: false });
+  else if (location.hash === "#bills") showView("bills", { updateHash: false });
+  else if (location.hash.startsWith("#game/")) {
     const decoded = decodeURIComponent(location.hash.slice(6));
     if (games.some(g => g.name === decoded)) openGamePage(decoded, false);
   }
