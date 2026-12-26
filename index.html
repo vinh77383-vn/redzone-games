@@ -108,7 +108,7 @@ section { padding: 40px 0; position: relative; z-index: 2; }
   border: 1px solid #3c5463;
   border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
   box-shadow: 0 0 0 1px #bae6fd1a inset, 0 12px 26px #0000004d;
-  transition: transform .2s ease, border-color .2s ease;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .25s ease;
 }
 .game.featured-top {
   border-color: #fcd34d;
@@ -130,6 +130,48 @@ section { padding: 40px 0; position: relative; z-index: 2; }
 }
 .game:hover { transform: translateY(-3px); border-color: #7dd3fc99; }
 
+/* Hiệu ứng tuyết đặc biệt khi rê chuột vào GTA VI (V.O.D.K) */
+.game.gta6-snow {
+  border-color: #7dd3fc;
+  box-shadow: 0 0 0 1px #bae6fd55 inset, 0 16px 38px #0284c733;
+}
+.game.gta6-snow .snow-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity .28s ease;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(186, 230, 253, .3), transparent 46%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, .15) 0px,
+      rgba(255, 255, 255, .15) 2px,
+      transparent 2px,
+      transparent 16px
+    );
+}
+.game.gta6-snow:hover {
+  border-color: #e0f2fe;
+  box-shadow: 0 0 26px rgba(125, 211, 252, .48), 0 0 0 1px #ffffff88 inset;
+}
+.game.gta6-snow:hover .snow-fx-layer {
+  opacity: 1;
+  animation: gta6Blizzard 1.6s linear infinite;
+}
+.game.gta6-snow .cover-wrap img {
+  transition: transform .35s ease, filter .35s ease;
+}
+.game.gta6-snow:hover .cover-wrap img {
+  transform: scale(1.05);
+  filter: saturate(1.15) contrast(1.05);
+}
+@keyframes gta6Blizzard {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 0 0, 96px 54px; }
+}
+
 .cover-wrap { position: relative; aspect-ratio: 460 / 215; overflow: hidden; background: #1c1c26; cursor: pointer; }
 .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .media-badges {
@@ -140,7 +182,7 @@ section { padding: 40px 0; position: relative; z-index: 2; }
 .badge.free { background: var(--amber); color: #1c1202; }
 .vh-badge { background: #000000d6; border: 1px solid #22c55e88; color: #86efac; font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 6px; line-height: 1.3; }
 
-.game-body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+.game-body { padding: 15px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 5; }
 .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tag { color: #ff9292; background: #421b22; padding: 4px 8px; border-radius: 5px; font-size: 10px; font-weight: 800; }
 .tag.hot { color: #fef08a; background: #713f12; border: 1px solid #eab30866; }
@@ -280,10 +322,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
           <h2>Kho game OFF giá mềm</h2>
           <p><strong>GTA VI (V.O.D.K)</strong> &amp; <strong>GTA V</strong> đang <strong>FREE</strong> • Mỗi game chỉ mua 1 lần trên mỗi tài khoản</p>
         </div>
-        <span class="count-pill" id="gameCount">49 game</span>
+        <span class="count-pill" id="gameCount">50 game</span>
       </div>
       <div class="tools">
-        <input id="search" type="search" placeholder="Tìm tên game (GTA VI, V.O.D.K, Wukong, Elden Ring...)">
+        <input id="search" type="search" placeholder="Tìm tên game (GTA VI, V.O.D.K, GTA IV, Wukong...)">
         <select id="category">
           <option value="all">Tất cả thể loại</option>
           <option value="hanh-dong">Hành động / Phiêu lưu</option>
@@ -601,7 +643,8 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const GTA6_VODK = {
   name: "Grand Theft Auto VI (V.O.D.K)",
   featured: true,
-  customCover: "https://media-rockstargames-com.akamaized.net/tina-modules/rockstargames/9a05988062a5086a2f62d5b2069f9f607d24d862.jpg",
+  gta6Snow: true,
+  customCover: "./gta6-cover.jpg",
   appId: "271590",
   category: "the-gioi-mo",
   tag: "HOT #1 • V.O.D.K",
@@ -618,6 +661,7 @@ const GTA6_VODK = {
 const games = [
   GTA6_VODK,
   { name: "Grand Theft Auto V", appId: "271590", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phiêu lưu", "Thế giới mở"], desc: "Cốt truyện 3 nhân vật kinh điển.", bio: "Khám phá Los Santos với chế độ cốt truyện chơi offline.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 0 },
+  { name: "Grand Theft Auto IV: The Complete Edition", appId: "12210", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Cốt truyện", "Thế giới mở", "Liberty City"], desc: "Bao gồm GTA IV cùng 2 bản mở rộng The Lost and Damned & The Ballad of Gay Tony.", bio: "Hành trình của Niko Bellic tại Liberty City u ám, kèm trọn bộ Episodes from Liberty City trên Steam.", dev: "Rockstar North / Rockstar Games", mode: "Chơi Offline", steamPrice: 459000, coin: 25 },
   { name: "Cyberpunk 2077", appId: "1091500", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Tương lai"], desc: "Nhập vai thế giới mở Night City.", bio: "Hóa thân thành lính đánh thuê V tại Night City.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 990000, coin: 45 },
   { name: "Red Dead Redemption 2", appId: "1174180", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Phiêu lưu", "Viễn Tây"], desc: "Phiêu lưu miền viễn Tây.", bio: "Đồng hành cùng băng đảng Van der Linde.", dev: "Rockstar Games", mode: "Chơi Offline", steamPrice: 1000000, coin: 40 },
   { name: "Elden Ring", appId: "1245620", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Soulslike", "Giả tưởng"], desc: "Soulslike tại Lands Between.", bio: "Khám phá thế giới giả tưởng rộng lớn.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 990000, coin: 50 },
@@ -882,7 +926,7 @@ document.getElementById("createTopupReqBtn").onclick = async () => {
   refreshCloudData();
 };
 
-// Games render & filter (GTA VI V.O.D.K luôn ưu tiên đứng đầu khi sắp xếp mặc định)
+// Games render & filter (GTA VI V.O.D.K luôn ưu tiên đứng đầu)
 function filteredGames() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   const cat = document.getElementById("category").value;
@@ -913,7 +957,8 @@ function renderGames() {
     const isFree = g.coin === 0;
     const discountPct = isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`;
     return `
-      <article class="game ${g.featured ? "featured-top" : ""}">
+      <article class="game ${g.featured ? "featured-top" : ""} ${g.gta6Snow ? "gta6-snow" : ""}">
+        ${g.gta6Snow ? `<div class="snow-fx-layer"></div>` : ""}
         <div class="cover-wrap" data-detail="${g.name}">
           <img src="${coverUrl(g)}" alt="${g.name}" loading="lazy" onerror="this.onerror=null;this.src='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appId}/header.jpg';">
           <div class="media-badges">
@@ -946,6 +991,18 @@ function renderGames() {
       </article>
     `;
   }).join("");
+
+  grid.querySelectorAll(".game.gta6-snow").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.removeProperty("--mx");
+      card.style.removeProperty("--my");
+    });
+  });
 
   grid.querySelectorAll("[data-detail]").forEach(el => {
     el.onclick = () => showGameDetail(el.dataset.detail);
