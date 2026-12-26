@@ -21,6 +21,9 @@ button, input, select { font-family: inherit; }
 #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; transition: opacity .25s; }
 #snowCanvas.off { opacity: 0; }
 
+/* Trình phát YouTube ẩn cho nhạc Noel */
+#ytMusicHost { position: fixed; width: 1px; height: 1px; left: -9999px; top: -9999px; opacity: 0; pointer-events: none; }
+
 /* Dây đèn Noel trên header */
 .xmas-lights {
   display: flex; justify-content: space-around; align-items: center;
@@ -89,21 +92,42 @@ section { padding: 40px 0; position: relative; z-index: 2; }
 .tools input, .tools select { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: white; padding: 10px 14px; outline: none; font-size: 14px; }
 .tools input { flex: 1; min-width: 220px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+/* Khung tuyết bao quanh từng card game */
 .game {
-  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+  position: relative;
+  background: linear-gradient(180deg, #192228 0%, var(--panel) 26%);
+  border: 1px solid #3c5463;
+  border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 0 0 1px #bae6fd1a inset, 0 12px 26px #0000004d;
   transition: transform .2s ease, border-color .2s ease;
 }
-.game:hover { transform: translateY(-3px); border-color: #4f6b5b; }
+.game::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; z-index: 5; pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 2px, #f8fafc 8px, transparent 9px),
+    radial-gradient(circle at 38px 0px, #e0f2fe 11px, transparent 12px),
+    radial-gradient(circle at 70px 3px, #ffffff 9px, transparent 10px),
+    linear-gradient(180deg, #f0f9ffdd, #bae6fd55 65%, transparent);
+  background-size: 84px 10px;
+  background-repeat: repeat-x;
+}
+.game::after {
+  content: "❄"; position: absolute; top: 6px; right: 10px; z-index: 6; pointer-events: none;
+  font-size: 12px; color: #e0f2fe; text-shadow: 0 0 8px #7dd3fc; opacity: .9;
+}
+.game:hover { transform: translateY(-3px); border-color: #7dd3fc99; }
+
 .cover-wrap { position: relative; aspect-ratio: 460 / 215; overflow: hidden; background: #1c1c26; cursor: pointer; }
 .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cover-wrap::after {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
-  background: repeating-linear-gradient(90deg, #f8fafc 0 12px, #e2e8f0 12px 18px, transparent 18px 24px);
-  opacity: .75; pointer-events: none;
+.media-badges {
+  position: absolute; bottom: 10px; left: 10px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
 }
-.badge { position: absolute; top: 10px; right: 10px; background: var(--green); color: #041b0c; font-weight: 900; font-size: 11px; padding: 4px 9px; border-radius: 6px; z-index: 2; }
+.badge { background: var(--green); color: #041b0c; font-weight: 900; font-size: 11px; padding: 3px 8px; border-radius: 6px; line-height: 1.3; }
 .badge.free { background: var(--amber); color: #1c1202; }
-.vh-badge { position: absolute; bottom: 10px; left: 10px; background: #000000c8; border: 1px solid #22c55e88; color: #86efac; font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 6px; z-index: 2; }
+.vh-badge { background: #000000d6; border: 1px solid #22c55e88; color: #86efac; font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 6px; line-height: 1.3; }
+
 .game-body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
 .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tag { color: #ff9292; background: #421b22; padding: 4px 8px; border-radius: 5px; font-size: 10px; font-weight: 800; }
@@ -135,7 +159,9 @@ th { color: var(--muted); font-size: 12px; text-transform: uppercase; background
 
 .contact-box { background: linear-gradient(135deg, #13261c, #1b1117 55%, #0f172a); border: 1px solid #2f4d3b; border-radius: 16px; padding: 26px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 .floating-fb { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--fb); color: white; font-weight: 800; font-size: 14px; padding: 13px 18px; border-radius: 999px; box-shadow: 0 10px 24px #00000066; }
-.snow-toggle { position: fixed; left: 20px; bottom: 20px; z-index: 80; background: #11241a; border: 1px solid #22c55e88; color: #dcfce7; font-weight: 700; font-size: 12px; padding: 10px 14px; border-radius: 999px; cursor: pointer; }
+.float-controls { position: fixed; left: 20px; bottom: 20px; z-index: 80; display: flex; gap: 8px; flex-wrap: wrap; }
+.float-pill { background: #11241a; border: 1px solid #22c55e88; color: #dcfce7; font-weight: 700; font-size: 12px; padding: 10px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 8px 20px #00000055; }
+.float-pill.music-on { background: #3b1218; border-color: #f04444; color: #fecaca; }
 
 .modal-bg { display: none; position: fixed; inset: 0; background: #000000cc; z-index: 100; place-items: center; padding: 16px; }
 .modal-bg.open { display: grid; }
@@ -162,11 +188,12 @@ th { color: var(--muted); font-size: 12px; text-transform: uppercase; background
 footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; margin-top: 20px; }
 .foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { nav { display: none; } .grid { grid-template-columns: 1fr; } .snow-toggle { bottom: 72px; } }
+@media (max-width: 600px) { nav { display: none; } .grid { grid-template-columns: 1fr; } .float-controls { bottom: 72px; } }
 </style>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
+<div id="ytMusicHost" aria-hidden="true"></div>
 
 <header>
   <div class="xmas-lights" aria-hidden="true">
@@ -329,7 +356,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   </section>
 </main>
 
-<button class="snow-toggle" type="button" id="snowToggleBtn">❄️ Tuyết: BẬT</button>
+<div class="float-controls">
+  <button class="float-pill" type="button" id="snowToggleBtn">❄️ Tuyết: BẬT</button>
+  <button class="float-pill" type="button" id="musicToggleBtn">🎵 Nhạc Noel: BẬT</button>
+</div>
 <a class="floating-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 Nhắn Facebook Shop</a>
 <div class="toast" id="toast"></div>
 
@@ -435,7 +465,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 </footer>
 
 <script>
-// Hiệu ứng tuyết rơi nhẹ (tôn trọng prefers-reduced-motion & nút bật/tắt)
+// Tuyết rơi nhẹ toàn trang (tôn trọng prefers-reduced-motion & nút bật/tắt)
 (() => {
   const canvas = document.getElementById("snowCanvas");
   const toggleBtn = document.getElementById("snowToggleBtn");
@@ -463,10 +493,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
     toggleBtn.textContent = enabled ? "❄️ Tuyết: BẬT" : "❄️ Tuyết: TẮT";
   }
 
-  toggleBtn.addEventListener("click", () => {
-    enabled = !enabled;
-    syncBtn();
-  });
+  toggleBtn.addEventListener("click", () => { enabled = !enabled; syncBtn(); });
 
   function tick() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -490,6 +517,73 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   resize();
   syncBtn();
   tick();
+})();
+
+// Nhạc Noel YouTube: yXQViqx6GMY (All I Want For Christmas Is You)
+(() => {
+  const VIDEO_ID = "yXQViqx6GMY";
+  const btn = document.getElementById("musicToggleBtn");
+  let player = null;
+  let playing = false;
+  let ready = false;
+
+  function syncBtn() {
+    btn.textContent = playing ? "🎵 Nhạc Noel: ĐANG PHÁT" : "🎵 Nhạc Noel: BẬT";
+    btn.classList.toggle("music-on", playing);
+  }
+
+  function startPlay() {
+    if (!ready || !player) return;
+    player.unMute?.();
+    player.setVolume?.(35);
+    player.playVideo?.();
+    playing = true;
+    syncBtn();
+  }
+
+  function stopPlay() {
+    playing = false;
+    syncBtn();
+    player?.pauseVideo?.();
+  }
+
+  btn.addEventListener("click", () => {
+    if (!ready) {
+      const iframe = document.querySelector("#ytMusicHost iframe");
+      if (iframe) {
+        const src = iframe.getAttribute("src") || "";
+        if (!src.includes("autoplay=1")) {
+          iframe.setAttribute("src", `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&loop=1&playlist=${VIDEO_ID}&enablejsapi=1`);
+        }
+      }
+      playing = true;
+      syncBtn();
+      return;
+    }
+    if (playing) stopPlay(); else startPlay();
+  });
+
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player("ytMusicHost", {
+      videoId: VIDEO_ID,
+      playerVars: { autoplay: 0, loop: 1, playlist: VIDEO_ID, playsinline: 1 },
+      events: {
+        onReady: () => {
+          ready = true;
+          if (playing) startPlay();
+        },
+        onStateChange: (ev) => {
+          if (ev.data === YT.PlayerState.PLAYING) { playing = true; syncBtn(); }
+          if (ev.data === YT.PlayerState.PAUSED || ev.data === YT.PlayerState.ENDED) { playing = false; syncBtn(); }
+        }
+      }
+    });
+  };
+
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+  syncBtn();
 })();
 </script>
 
@@ -520,7 +614,7 @@ const games = [
   { name: "God of War Ragnarök", appId: "2322010", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Thần thoại", "Hành động"], desc: "Kratos và Atreus.", bio: "Hành trình Bắc Âu kịch tính.", dev: "Santa Monica Studio", mode: "Chơi Offline", steamPrice: 1499000, coin: 65 },
   { name: "Ghost of Tsushima", appId: "2215430", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Thế giới mở"], desc: "Samurai đảo Tsushima.", bio: "Bảo vệ đảo Tsushima trước quân xâm lược.", dev: "Sucker Punch", mode: "Chơi Offline", steamPrice: 1499000, coin: 60 },
   { name: "Resident Evil 4", appId: "2050650", category: "kinh-di", tag: "KINH DỊ", hasVH: true, steamTags: ["Kinh dị", "Sinh tồn"], desc: "Bản làm lại kinh dị sinh tồn.", bio: "Đặc vụ Leon S. Kennedy.", dev: "CAPCOM", mode: "Chơi Offline", steamPrice: 929000, coin: 40 },
-  { name: "The Witcher 3: Wild Hunt", appId: "292030", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Phiêu lưu"], desc: "Săn quái vật cùng Geralt.", bio: "RPG cốt truyện sâu sắc.", dev: "CD PROJEKT RED", mode: "Chơi Offline", steamPrice: 390000, coin: 25 },
+  { name: "The Witcher 3: Wild Hunt", appId: "292030", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Nhập vai", "Phiêu lưu"], desc: "Săn quái vật cùng Geralt.", bio: "RPG cốt truyện sâu sắc.", dev: "CD PROJEKT RED", mode: 390000, coin: 25 },
   { name: "Hogwarts Legacy", appId: "990080", category: "the-gioi-mo", tag: "THẾ GIỚI MỞ", hasVH: true, steamTags: ["Phép thuật", "Phiêu lưu"], desc: "Phù thủy Hogwarts.", bio: "Học thần chú và khám phá lâu đài.", dev: "Avalanche Software", mode: "Chơi Offline", steamPrice: 1290000, coin: 45 },
   { name: "Baldur's Gate 3", appId: "1086940", category: "nhap-vai", tag: "NHẬP VAI", hasVH: true, steamTags: ["Chiến thuật", "Nhập vai"], desc: "Nhập vai chiến thuật D&D.", bio: "Mọi quyết định đều ảnh hưởng cốt truyện.", dev: "Larian Studios", mode: "Chơi Offline", steamPrice: 990000, coin: 55 },
   { name: "Sekiro: Shadows Die Twice", appId: "814380", category: "hanh-dong", tag: "HÀNH ĐỘNG", hasVH: true, steamTags: ["Samurai", "Khó"], desc: "Shinobi thời Chiến Quốc.", bio: "Phản đòn chuẩn xác từng nhịp kiếm.", dev: "FromSoftware", mode: "Chơi Offline", steamPrice: 1290000, coin: 35 },
@@ -775,12 +869,15 @@ function renderGames() {
   grid.innerHTML = list.map(g => {
     const owned = ownedBill(g.name);
     const isFree = g.coin === 0;
+    const discountPct = isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`;
     return `
       <article class="game">
         <div class="cover-wrap" data-detail="${g.name}">
           <img src="${coverUrl(g.appId)}" alt="${g.name}" loading="lazy">
-          <span class="badge ${isFree ? "free" : ""}">${isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`}</span>
-          ${g.hasVH ? `<span class="vh-badge">VIỆT HÓA</span>` : ""}
+          <div class="media-badges">
+            <span class="badge ${isFree ? "free" : ""}">${discountPct}</span>
+            ${g.hasVH ? `<span class="vh-badge">VIỆT HÓA</span>` : ""}
+          </div>
         </div>
         <div class="game-body">
           <div class="meta-row">
@@ -828,22 +925,24 @@ function showGameDetail(name) {
   const g = games.find(x => x.name === name);
   if (!g) return;
   const owned = ownedBill(g.name);
+  const isFree = g.coin === 0;
+  const discountPct = isFree ? "FREE" : `-${Math.round((1 - (g.coin * 1000) / g.steamPrice) * 100)}%`;
   document.getElementById("detailImg").src = coverUrl(g.appId);
-  document.getElementById("detailBadges").innerHTML = `<span class="tag">${g.tag}</span> ${g.hasVH ? `<span class="vh-badge" style="position:static;display:inline-block;">VIỆT HÓA</span>` : ""}`;
+  document.getElementById("detailBadges").innerHTML = `<span class="tag">${g.tag}</span> <span class="badge ${isFree ? "free" : ""}">${discountPct}</span> ${g.hasVH ? `<span class="vh-badge">VIỆT HÓA</span>` : ""}`;
   document.getElementById("detailTitle").textContent = g.name;
   document.getElementById("detailBio").textContent = g.bio;
   document.getElementById("detailSpecs").innerHTML = `
     <div class="row"><span>Nhà phát triển:</span><strong>${g.dev}</strong></div>
     <div class="row"><span>Chế độ:</span><strong>${g.mode}</strong></div>
     <div class="row"><span>Giá Steam tham khảo:</span><span>${moneyVND(g.steamPrice)}</span></div>
-    <div class="row"><span>Giá Shop:</span><strong style="color:#fcd34d;">${g.coin === 0 ? "FREE" : `${g.coin} Coin`}</strong></div>
+    <div class="row"><span>Giá Shop:</span><strong style="color:#fcd34d;">${isFree ? "FREE" : `${g.coin} Coin`}</strong></div>
   `;
   const buyBtn = document.getElementById("detailBuyBtn");
   if (owned) {
     buyBtn.textContent = "✓ Xem Bill đã mua";
     buyBtn.onclick = () => { closeModal("detailModal"); showBillByCode(owned.code); };
   } else {
-    buyBtn.textContent = g.coin === 0 ? "Nhận FREE" : `Mua (${g.coin} Coin)`;
+    buyBtn.textContent = isFree ? "Nhận FREE" : `Mua (${g.coin} Coin)`;
     buyBtn.onclick = () => { closeModal("detailModal"); openConfirmBuy(g.name); };
   }
   openModal("detailModal");
