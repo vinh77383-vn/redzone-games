@@ -428,6 +428,7 @@
         <button class="btn btn-green btn-lg" type="button" id="gpBuyBtn">Mua ngay</button>
         <button class="btn btn-outline btn-sm" type="button" id="gpViewBillBtn" style="display:none;">✓ Xem Bill đã sở hữu</button>
         <a class="btn btn-fb btn-sm" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 Nhắn Facebook hỗ trợ</a>
+        <a class="btn btn-outline btn-sm" id="gpZaloBtn" href="https://zalo.me/0789640063" target="_blank" rel="noopener">📱 Zalo 0789640063</a>
       </div>
     </div>
 
@@ -607,7 +608,7 @@
       <div class="contact-box">
         <div>
           <h3>🎅 Cần hỗ trợ mùa Noel? Nhắn Facebook shop!</h3>
-          <p>Gửi Mã CK hoặc Mã Bill nếu cần hỗ trợ nhanh.</p>
+          <p>Gửi Mã CK, Mã Bill hoặc ib <b>Zalo 0789640063</b> / Facebook để nhận game nhanh.</p>
         </div>
         <a class="btn btn-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 Nhắn Facebook Shop</a>
       </div>
@@ -923,19 +924,23 @@ const EXTRA_CATALOG = [
   ["EA SPORTS WRC", "1849250", "the-thao", 35, 990000, false],
   ["NBA 2K25", "2878980", "the-thao", 40, 1290000, false],
   ["WWE 2K24", "2315690", "the-thao", 35, 1190000, false],
-  ["Rocket League Offline Pack", "252950", "the-thao", 10, 290000, false],
-  ["SnowRunner", "1465360", "the-thao", 25, 590000, true]
+  ["Rocket League Offline Pack", "252950", "the-thao", 10, 290000, false, true],
+  ["SnowRunner", "1465360", "the-thao", 25, 590000, true, true]
 ];
 
 const games = [
   ...BASE_GAMES,
-  ...EXTRA_CATALOG.map(([name, appId, category, coin, steamPrice, hasVH], i) => ({
-    name, appId, category,
+  ...EXTRA_CATALOG.map(([name, appId, category, coin, steamPrice, hasVH, manualContact = false], i) => ({
+    name, appId, category, manualContact,
     tag: category === "kinh-di" ? "KINH DỊ" : category === "the-thao" ? "THỂ THAO" : category === "sinh-ton" ? "SINH TỒN" : category === "nhap-vai" ? "NHẬP VAI" : "HÀNH ĐỘNG",
     hasVH, steamTags: ["Steam Offline", hasVH ? "Việt hóa" : "English"],
-    desc: `${name} bản Steam Offline sẵn sàng tải và chơi.`,
-    bio: `${name} hỗ trợ chơi Offline ổn định, lưu save cục bộ.`,
-    dev: "Steam Partner Studio", mode: "Chơi Offline",
+    desc: manualContact
+      ? `${name} — Ib Zalo 0789640063 hoặc FB để nhận game.`
+      : `${name} bản Steam Offline sẵn sàng tải và chơi.`,
+    bio: manualContact
+      ? `${name} nhận game trực tiếp qua Zalo 0789640063 hoặc Facebook Shop để được cấp tài khoản/hỗ trợ nhanh.`
+      : `${name} hỗ trợ chơi Offline ổn định, lưu save cục bộ.`,
+    dev: "Steam Partner Studio", mode: manualContact ? "Ib Zalo / FB" : "Chơi Offline",
     steamPrice, coin, baseSold: 120 + ((i * 19) % 450)
   }))
 ];
@@ -1075,6 +1080,12 @@ function openGamePage(name) {
     if (edOwned) {
       btn.textContent = `✓ Đã sở hữu gói ${ed.badge} — Xem Bill`;
       btn.onclick = () => showBillModal(edOwned);
+    } else if (g.manualContact) {
+      btn.textContent = "📱 Ib Zalo 0789640063 / FB để nhận game";
+      btn.onclick = () => {
+        toast("Ib Zalo 0789640063 hoặc Facebook Shop để nhận game.");
+        window.open("https://zalo.me/0789640063", "_blank", "noopener");
+      };
     } else {
       btn.textContent = ed.coin === 0 ? "⚡ Nhận FREE ngay" : `🛒 Mua ${ed.badge} (${ed.coin} Coin)`;
       btn.onclick = () => openConfirmBuy(g.name, ed);
@@ -1209,12 +1220,14 @@ function renderGames() {
           <h3 data-detail="${g.name}">${g.name}</h3>
           <p>${g.desc}</p>
           <div class="off-price-box">
-            <span class="off-price-label">Giá OFF:</span>
-            <span class="off-price-value ${isFree ? "free" : ""}">${offText}</span>
+            <span class="off-price-label">${g.manualContact ? "Nhận game:" : "Giá OFF:"}</span>
+            <span class="off-price-value ${isFree ? "free" : ""}">${g.manualContact ? "Zalo 0789640063 / FB" : offText}</span>
           </div>
           <div class="price-row">
             <span class="sales-stat">Đã mua: <b>${g.baseSold.toLocaleString("vi-VN")}</b> ${owned ? `<span class="owned-pill">✓ Đã mua</span>` : ""}</span>
-            <button class="btn btn-sm btn-outline" type="button" data-detail="${g.name}">Chi tiết</button>
+            ${g.manualContact
+              ? `<a class="btn btn-sm btn-fb" href="https://zalo.me/0789640063" target="_blank" rel="noopener">Ib Zalo</a>`
+              : `<button class="btn btn-sm btn-outline" type="button" data-detail="${g.name}">Chi tiết</button>`}
           </div>
         </div>
       </article>
