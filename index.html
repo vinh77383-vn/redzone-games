@@ -639,13 +639,29 @@
     <div class="tabs">
       <button class="tab-btn active" type="button" id="tabLogin">Đăng nhập</button>
       <button class="tab-btn" type="button" id="tabRegister">Tạo tài khoản</button>
+      <button class="tab-btn" type="button" id="tabForgot">Quên mật khẩu</button>
     </div>
-    <div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@example.com"></div>
-    <div class="field" id="usernameField" style="display:none;"><label for="authUsername">Username hiển thị</label><input id="authUsername" type="text" placeholder="minh123"></div>
-    <div class="field"><label for="authPass">Mật khẩu</label><input id="authPass" type="password" placeholder="Tối thiểu 6 ký tự"></div>
-    <button class="btn" style="width:100%;" type="button" id="authSubmitBtn">Đăng nhập</button>
-    <div style="text-align:center;margin:12px 0;color:var(--muted);font-size:12px;">— HOẶC —</div>
-    <button class="btn btn-google" style="width:100%;" type="button" id="googleLoginBtn">Tiếp tục với Google</button>
+
+    <div id="authFormMain">
+      <div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@example.com"></div>
+      <div class="field" id="usernameField" style="display:none;"><label for="authUsername">Username hiển thị</label><input id="authUsername" type="text" placeholder="minh123"></div>
+      <div class="field" id="passwordField"><label for="authPass">Mật khẩu</label><input id="authPass" type="password" placeholder="Tối thiểu 6 ký tự"></div>
+      <button class="btn btn-green" style="width:100%;" type="button" id="authSubmitBtn">Đăng nhập</button>
+      <div style="text-align:center;margin:12px 0;color:var(--muted);font-size:12px;">— HOẶC —</div>
+      <button class="btn btn-google" style="width:100%;" type="button" id="googleLoginBtn">Tiếp tục với Google</button>
+    </div>
+
+    <div id="otpVerifyBox" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);">
+      <div class="eyebrow">XÁC THỰC MÃ OTP (6–8 SỐ)</div>
+      <p id="otpHint" style="color:var(--muted);font-size:12px;margin:6px 0 10px;">Nhập mã đã gửi về Gmail của bạn.</p>
+      <div class="field"><label for="otpCodeInput">Mã xác nhận OTP</label><input id="otpCodeInput" type="text" inputmode="numeric" maxlength="8" placeholder="VD: 123456"></div>
+      <div class="field" id="newPassField" style="display:none;"><label for="newPassInput">Mật khẩu mới</label><input id="newPassInput" type="password" placeholder="Tối thiểu 6 ký tự"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-green" style="flex:1;" type="button" id="verifyOtpBtn">✓ Xác nhận mã</button>
+        <button class="btn btn-outline" type="button" id="resendOtpBtn">Gửi lại mã</button>
+      </div>
+    </div>
+
     <div class="modal-actions"><button class="btn btn-outline btn-sm" type="button" data-close="authModal">Đóng</button></div>
   </div>
 </div>
@@ -1367,18 +1383,110 @@ document.getElementById("directAddCoinBtn").onclick = async () => {
 };
 document.getElementById("adminSearchInput").oninput = () => { renderTopups(); renderBills(); };
 
-document.getElementById("tabLogin").onclick = () => { authMode = "login"; document.getElementById("usernameField").style.display = "none"; document.getElementById("authSubmitBtn").textContent = "Đăng nhập"; };
-document.getElementById("tabRegister").onclick = () => { authMode = "register"; document.getElementById("usernameField").style.display = "block"; document.getElementById("authSubmitBtn").textContent = "Tạo tài khoản"; };
+let pendingOtpEmail = "", pendingOtpType = "signup";
+
+function setAuthTab(mode) {
+  authMode = mode;
+  document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+  document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+  document.getElementById("tabForgot").classList.toggle("active", mode === "forgot");
+
+  document.getElementById("usernameField").style.display = mode === "register" ? "block" : "none";
+  document.getElementById("passwordField").style.display = mode === "forgot" ? "none" : "block";
+  document.getElementById("newPassField").style.display = mode === "forgot" ? "block" : "none";
+  document.getElementById("otpVerifyBox").style.display = "none";
+
+  const submitBtn = document.getElementById("authSubmitBtn");
+  submitBtn.textContent = mode === "register"
+    ? "Tạo tài khoản & gửi mã OTP"
+    : (mode === "forgot" ? "Gửi mã OTP đặt lại mật khẩu" : "Đăng nhập");
+}
+
+document.getElementById("tabLogin").onclick = () => setAuthTab("login");
+document.getElementById("tabRegister").onclick = () => setAuthTab("register");
+document.getElementById("tabForgot").onclick = () => setAuthTab("forgot");
+
+async function sendOtpForCurrentMode(email, username) {
+  if (authMode === "register") {
+    const res = await sb.auth.signUp({
+      email,
+      password: document.getElementById("authPass").value.trim(),
+      options: {
+        data: { username },
+        emailRedirectTo: window.location.origin + window.location.pathname
+      }
+    });
+    if (res.error) return toast(res.error.message);
+    pendingOtpEmail = email;
+    pendingOtpType = "signup";
+    document.getElementById("otpHint").textContent = `Đã gửi mã xác nhận tới ${email}. Nhập mã OTP (hoặc bấm link trong Gmail).`;
+    document.getElementById("newPassField").style.display = "none";
+    document.getElementById("otpVerifyBox").style.display = "block";
+    toast("Đã gửi mã xác thực tới Gmail.");
+    return;
+  }
+
+  if (authMode === "forgot") {
+    const res = await sb.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    if (res.error) return toast(res.error.message);
+    pendingOtpEmail = email;
+    pendingOtpType = "recovery";
+    document.getElementById("otpHint").textContent = `Đã gửi mã OTP đặt lại mật khẩu tới ${email}.`;
+    document.getElementById("newPassField").style.display = "block";
+    document.getElementById("otpVerifyBox").style.display = "block";
+    toast("Đã gửi mã OTP đặt lại mật khẩu.");
+  }
+}
+
 document.getElementById("authSubmitBtn").onclick = async () => {
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPass").value.trim();
   const username = document.getElementById("authUsername").value.trim() || email.split("@")[0];
-  const res = authMode === "register"
-    ? await sb.auth.signUp({ email, password, options: { data: { username } } })
-    : await sb.auth.signInWithPassword({ email, password });
-  if (res.error) return toast(res.error.message);
+  if (!email) return toast("Vui lòng nhập Gmail.");
+
+  if (authMode === "login") {
+    if (!password) return toast("Vui lòng nhập mật khẩu.");
+    const res = await sb.auth.signInWithPassword({ email, password });
+    if (res.error) return toast(res.error.message);
+    closeModal("authModal");
+    toast("Đăng nhập thành công.");
+    return;
+  }
+
+  if (authMode === "register" && password.length < 6) return toast("Mật khẩu tối thiểu 6 ký tự.");
+  await sendOtpForCurrentMode(email, username);
+};
+
+document.getElementById("resendOtpBtn").onclick = async () => {
+  const email = pendingOtpEmail || document.getElementById("authEmail").value.trim();
+  const username = document.getElementById("authUsername").value.trim() || email.split("@")[0];
+  if (!email) return toast("Chưa có Gmail để gửi lại.");
+  await sendOtpForCurrentMode(email, username);
+};
+
+document.getElementById("verifyOtpBtn").onclick = async () => {
+  const token = document.getElementById("otpCodeInput").value.trim();
+  const email = pendingOtpEmail || document.getElementById("authEmail").value.trim();
+  if (!email || !token) return toast("Nhập đầy đủ Gmail và mã OTP.");
+
+  const verifyType = pendingOtpType === "recovery" ? "recovery" : "signup";
+  const vRes = await sb.auth.verifyOtp({ email, token, type: verifyType });
+  if (vRes.error) return toast("Mã OTP không hợp lệ: " + vRes.error.message);
+
+  if (pendingOtpType === "recovery") {
+    const newPass = document.getElementById("newPassInput").value.trim();
+    if (newPass.length < 6) return toast("Mật khẩu mới tối thiểu 6 ký tự.");
+    const uRes = await sb.auth.updateUser({ password: newPass });
+    if (uRes.error) return toast("Lỗi đổi mật khẩu: " + uRes.error.message);
+    closeModal("authModal");
+    toast("Đổi mật khẩu thành công.");
+    return;
+  }
+
   closeModal("authModal");
-  toast("Thành công.");
+  toast("Xác thực Gmail thành công.");
 };
 document.getElementById("googleLoginBtn").onclick = async () => { await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + window.location.pathname } }); };
 
