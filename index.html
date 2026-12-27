@@ -1124,19 +1124,33 @@ function openConfirmBuy(gameName, ed) {
       const fullGameName = `${gameName} [${ed.badge}]`;
 
       let stockRow = null;
-      const { data: stocks } = await sb
-        .from("steam_stock")
-        .select("game_name, steam_user, steam_pass, coin_price")
-        .eq("game_name", gameName)
-        .limit(1);
-      if (stocks && stocks.length) stockRow = stocks[0];
+      try {
+        const { data: stocks, error: stockErr } = await sb
+          .from("steam_stock")
+          .select("*")
+          .limit(500);
+        if (!stockErr && Array.isArray(stocks) && stocks.length) {
+          const norm = s => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+          const target = norm(gameName);
+          stockRow = stocks.find(r => norm(r.game_name ?? r.name ?? r.title) === target)
+            || stocks.find(r => {
+              const k = norm(r.game_name ?? r.name ?? r.title);
+              return k && (target.includes(k) || k.includes(target));
+            })
+            || null;
+        }
+      } catch (e) {
+        console.warn("steam_stock lookup fallback:", e);
+      }
+      const resolvedUser = stockRow?.steam_user || stockRow?.steam_acc || stockRow?.username || `RZ_OFF_${code.slice(-6)}`;
+      const resolvedPass = stockRow?.steam_pass || stockRow?.password || "Pass@2026";
 
       const rpcRes = await sb.rpc("buy_game_with_coin", {
         p_code: code,
         p_game_name: fullGameName,
         p_coin_spent: ed.coin,
-        p_steam_user: stockRow?.steam_user || `RZ_OFF_${code.slice(-6)}`,
-        p_steam_pass: stockRow?.steam_pass || "Pass@2026"
+        p_steam_user: resolvedUser,
+        p_steam_pass: resolvedPass
       });
 
       if (rpcRes.error) {
