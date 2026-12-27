@@ -952,7 +952,12 @@ const closeModal = id => document.getElementById(id).classList.remove("open");
 const fmtDate = iso => iso ? new Date(iso).toLocaleString("vi-VN") : "-";
 
 const getBillCoin = b => Number(b?.coin_spent ?? b?.coin ?? b?.price_coin ?? b?.amount ?? 0);
-const getBillAcc = b => b?.steam_acc || b?.steam_user || b?.steam_account || "Chờ cấp TK (nhắn Shop)";
+const getBillAcc = b => {
+  const u = b?.steam_acc || b?.steam_user || b?.steam_account;
+  const p = b?.steam_pass;
+  if (u && p) return `${u} / ${p}`;
+  return u || "Chờ cấp TK (nhắn Shop)";
+};
 const getTopupCoin = t => Number(t?.coin ?? t?.amount ?? t?.coin_amount ?? 0);
 
 document.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", () => closeModal(el.dataset.close)));
@@ -961,8 +966,11 @@ function toast(msg) {
   clearTimeout(toast._timer); toast._timer = setTimeout(() => t.classList.remove("show"), 2800);
 }
 
-function ownedBill(gameName) {
+function ownedBill(gameName, badge = "") {
   if (!sessionUser) return null;
+  if (badge) {
+    return bills.find(b => b.user_id === sessionUser.id && b.game_name === `${gameName} [${badge}]`) || null;
+  }
   return bills.find(b => b.user_id === sessionUser.id && (b.game_name === gameName || String(b.game_name || "").startsWith(gameName + " ["))) || null;
 }
 
@@ -1048,20 +1056,29 @@ function openGamePage(name) {
   const eds = getEditions(g);
   const edWrap = document.getElementById("gpEditions");
   const drawEds = () => {
-    edWrap.innerHTML = eds.map(ed => `
+    edWrap.innerHTML = eds.map(ed => {
+      const edOwned = ownedBill(g.name, ed.badge);
+      return `
       <button type="button" class="edition-card ${ed.key === selectedEditionKey ? "selected" : ""}" data-ed="${ed.key}">
-        <div class="edition-top"><span class="edition-name">${ed.title}</span><span class="edition-badge ${ed.badgeClass}">${ed.badge}</span></div>
+        <div class="edition-top"><span class="edition-name">${ed.title}</span><span class="edition-badge ${ed.badgeClass}">${edOwned ? "✓ ĐÃ SỞ HỮU" : ed.badge}</span></div>
         <div class="edition-desc">${ed.desc}</div>
         <div class="edition-price-row"><span class="edition-coin ${ed.coin === 0 ? "free" : ""}">${ed.coin === 0 ? "0 Coin (FREE)" : `${ed.coin} Coin`}</span><span class="edition-sub">${ed.sub}</span></div>
       </button>
-    `).join("");
+    `;
+    }).join("");
     edWrap.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { selectedEditionKey = b.dataset.ed; drawEds(); syncBuy(); });
   };
   const syncBuy = () => {
     const ed = eds.find(x => x.key === selectedEditionKey) || eds[0];
+    const edOwned = ownedBill(g.name, ed.badge);
     const btn = document.getElementById("gpBuyBtn");
-    btn.textContent = ed.coin === 0 ? "⚡ Nhận FREE ngay" : `🛒 Mua ${ed.badge} (${ed.coin} Coin)`;
-    btn.onclick = () => openConfirmBuy(g.name, ed);
+    if (edOwned) {
+      btn.textContent = `✓ Đã sở hữu gói ${ed.badge} — Xem Bill`;
+      btn.onclick = () => showBillModal(edOwned);
+    } else {
+      btn.textContent = ed.coin === 0 ? "⚡ Nhận FREE ngay" : `🛒 Mua ${ed.badge} (${ed.coin} Coin)`;
+      btn.onclick = () => openConfirmBuy(g.name, ed);
+    }
   };
   drawEds(); syncBuy();
 
@@ -1093,26 +1110,47 @@ function openConfirmBuy(gameName, ed) {
   `;
   document.querySelector("#confirmBuyActions [data-close]").onclick = () => closeModal("confirmBuyModal");
   document.getElementById("doBuyBtn").onclick = async () => {
-    const coin = Number(profile?.coin ?? 0);
-    if (coin < ed.coin) { closeModal("confirmBuyModal"); toast("Không đủ Coin."); return openTopupModal(gameName); }
-    const code = "RZ" + Math.floor(100000 + Math.random() * 900000);
-    const fullGameName = `${gameName} [${ed.badge}]`;
+    const btn = document.getElementById("doBuyBtn");
+    btn.disabled = true;
+    try {
+      const coin = Number(profile?.coin ?? 0);
+      if (coin < ed.coin) {
+        closeModal("confirmBuyModal");
+        toast("Không đủ Coin.");
+        return openTopupModal(gameName);
+      }
 
-    const rpcRes = await sb.rpc("buy_game_with_coin", {
-      p_code: code,
-      p_game_name: fullGameName,
-      p_coin_spent: ed.coin
-    });
+      const code = "RZ" + Math.floor(100000 + Math.random() * 900000);
+      const fullGameName = `${gameName} [${ed.badge}]`;
 
-    if (rpcRes.error) {
-      console.error("buy_game_with_coin error:", rpcRes.error);
-      return toast("Lỗi mua game: " + rpcRes.error.message);
+      let stockRow = null;
+      const { data: stocks } = await sb
+        .from("steam_stock")
+        .select("game_name, steam_user, steam_pass, coin_price")
+        .eq("game_name", gameName)
+        .limit(1);
+      if (stocks && stocks.length) stockRow = stocks[0];
+
+      const rpcRes = await sb.rpc("buy_game_with_coin", {
+        p_code: code,
+        p_game_name: fullGameName,
+        p_coin_spent: ed.coin,
+        p_steam_user: stockRow?.steam_user || `RZ_OFF_${code.slice(-6)}`,
+        p_steam_pass: stockRow?.steam_pass || "Pass@2026"
+      });
+
+      if (rpcRes.error) {
+        console.error("buy_game_with_coin error:", rpcRes.error);
+        return toast("Lỗi mua game: " + rpcRes.error.message);
+      }
+
+      closeModal("confirmBuyModal");
+      toast("Đã mua thành công • Bill " + code);
+      await refreshCloudData();
+      showView("bills");
+    } finally {
+      btn.disabled = false;
     }
-
-    closeModal("confirmBuyModal");
-    toast("Đã mua thành công • Bill " + code);
-    await refreshCloudData();
-    showView("bills");
   };
   openModal("confirmBuyModal");
 }
