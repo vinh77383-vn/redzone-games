@@ -924,23 +924,19 @@ const EXTRA_CATALOG = [
   ["EA SPORTS WRC", "1849250", "the-thao", 35, 990000, false],
   ["NBA 2K25", "2878980", "the-thao", 40, 1290000, false],
   ["WWE 2K24", "2315690", "the-thao", 35, 1190000, false],
-  ["Rocket League Offline Pack", "252950", "the-thao", 10, 290000, false, true],
-  ["SnowRunner", "1465360", "the-thao", 25, 590000, true, true]
+  ["Rocket League Offline Pack", "252950", "the-thao", 10, 290000, false],
+  ["SnowRunner", "1465360", "the-thao", 25, 590000, true]
 ];
 
 const games = [
   ...BASE_GAMES,
-  ...EXTRA_CATALOG.map(([name, appId, category, coin, steamPrice, hasVH, manualContact = false], i) => ({
-    name, appId, category, manualContact,
+  ...EXTRA_CATALOG.map(([name, appId, category, coin, steamPrice, hasVH], i) => ({
+    name, appId, category,
     tag: category === "kinh-di" ? "KINH DỊ" : category === "the-thao" ? "THỂ THAO" : category === "sinh-ton" ? "SINH TỒN" : category === "nhap-vai" ? "NHẬP VAI" : "HÀNH ĐỘNG",
     hasVH, steamTags: ["Steam Offline", hasVH ? "Việt hóa" : "English"],
-    desc: manualContact
-      ? `${name} — Ib Zalo 0789640063 hoặc FB để nhận game.`
-      : `${name} bản Steam Offline sẵn sàng tải và chơi.`,
-    bio: manualContact
-      ? `${name} nhận game trực tiếp qua Zalo 0789640063 hoặc Facebook Shop để được cấp tài khoản/hỗ trợ nhanh.`
-      : `${name} hỗ trợ chơi Offline ổn định, lưu save cục bộ.`,
-    dev: "Steam Partner Studio", mode: manualContact ? "Ib Zalo / FB" : "Chơi Offline",
+    desc: `${name} bản Steam Offline sẵn sàng tải và chơi.`,
+    bio: `${name} hỗ trợ chơi Offline ổn định, lưu save cục bộ.`,
+    dev: "Steam Partner Studio", mode: "Chơi Offline",
     steamPrice, coin, baseSold: 120 + ((i * 19) % 450)
   }))
 ];
@@ -985,9 +981,9 @@ function getEditions(g) {
   const steamCoin = Math.max(1, Math.round((g.steamPrice || 0) / BANK_INFO.vndPerCoin));
   const onlineCoin = Math.max(1, Math.floor(steamCoin * 0.9));
   return [
-    { key: "normal", badge: "NORMAL", badgeClass: "normal", title: "Game thường (TK không bảo hành)", desc: "Giá tiết kiệm nhất.", coin: normalCoin, sub: normalCoin === 0 ? "Miễn phí" : moneyVND(normalCoin * 1000) },
-    { key: "warranty", badge: "WARRANTY", badgeClass: "warranty", title: "Tài khoản game có bảo hành", desc: "Bảo hành đổi acc / hỗ trợ đăng nhập.", coin: warrantyCoin, sub: moneyVND(warrantyCoin * 1000) },
-    { key: "online", badge: "ONLINE -10%", badgeClass: "online", title: "Tài khoản Online", desc: "Rẻ hơn Steam ít nhất 10%.", coin: onlineCoin, sub: moneyVND(onlineCoin * 1000) }
+    { key: "normal", badge: "NORMAL", badgeClass: "normal", title: "Game thường (TK không bảo hành)", desc: "Mua tự động bằng Coin • Chơi Offline.", coin: normalCoin, sub: normalCoin === 0 ? "Miễn phí" : moneyVND(normalCoin * 1000), manualContact: false },
+    { key: "warranty", badge: "WARRANTY", badgeClass: "warranty", title: "Tài khoản game có bảo hành", desc: "Ib Zalo 0789640063 hoặc FB để nhận game.", coin: warrantyCoin, sub: "Ib Zalo / FB", manualContact: true },
+    { key: "online", badge: "ONLINE -10%", badgeClass: "online", title: "Tài khoản Online", desc: "Ib Zalo 0789640063 hoặc FB để nhận game.", coin: onlineCoin, sub: "Ib Zalo / FB", manualContact: true }
   ];
 }
 
@@ -1063,11 +1059,14 @@ function openGamePage(name) {
   const drawEds = () => {
     edWrap.innerHTML = eds.map(ed => {
       const edOwned = ownedBill(g.name, ed.badge);
+      const coinLabel = ed.manualContact
+        ? "Ib Zalo / FB"
+        : (ed.coin === 0 ? "0 Coin (FREE)" : `${ed.coin} Coin`);
       return `
       <button type="button" class="edition-card ${ed.key === selectedEditionKey ? "selected" : ""}" data-ed="${ed.key}">
         <div class="edition-top"><span class="edition-name">${ed.title}</span><span class="edition-badge ${ed.badgeClass}">${edOwned ? "✓ ĐÃ SỞ HỮU" : ed.badge}</span></div>
         <div class="edition-desc">${ed.desc}</div>
-        <div class="edition-price-row"><span class="edition-coin ${ed.coin === 0 ? "free" : ""}">${ed.coin === 0 ? "0 Coin (FREE)" : `${ed.coin} Coin`}</span><span class="edition-sub">${ed.sub}</span></div>
+        <div class="edition-price-row"><span class="edition-coin ${!ed.manualContact && ed.coin === 0 ? "free" : ""}">${coinLabel}</span><span class="edition-sub">${ed.sub}</span></div>
       </button>
     `;
     }).join("");
@@ -1080,10 +1079,10 @@ function openGamePage(name) {
     if (edOwned) {
       btn.textContent = `✓ Đã sở hữu gói ${ed.badge} — Xem Bill`;
       btn.onclick = () => showBillModal(edOwned);
-    } else if (g.manualContact) {
-      btn.textContent = "📱 Ib Zalo 0789640063 / FB để nhận game";
+    } else if (ed.manualContact) {
+      btn.textContent = `📱 Ib Zalo 0789640063 / FB nhận ${ed.badge}`;
       btn.onclick = () => {
-        toast("Ib Zalo 0789640063 hoặc Facebook Shop để nhận game.");
+        toast(`Gói ${ed.badge}: Ib Zalo 0789640063 hoặc Facebook Shop để nhận game.`);
         window.open("https://zalo.me/0789640063", "_blank", "noopener");
       };
     } else {
@@ -1220,14 +1219,12 @@ function renderGames() {
           <h3 data-detail="${g.name}">${g.name}</h3>
           <p>${g.desc}</p>
           <div class="off-price-box">
-            <span class="off-price-label">${g.manualContact ? "Nhận game:" : "Giá OFF:"}</span>
-            <span class="off-price-value ${isFree ? "free" : ""}">${g.manualContact ? "Zalo 0789640063 / FB" : offText}</span>
+            <span class="off-price-label">Giá OFF:</span>
+            <span class="off-price-value ${isFree ? "free" : ""}">${offText}</span>
           </div>
           <div class="price-row">
             <span class="sales-stat">Đã mua: <b>${g.baseSold.toLocaleString("vi-VN")}</b> ${owned ? `<span class="owned-pill">✓ Đã mua</span>` : ""}</span>
-            ${g.manualContact
-              ? `<a class="btn btn-sm btn-fb" href="https://zalo.me/0789640063" target="_blank" rel="noopener">Ib Zalo</a>`
-              : `<button class="btn btn-sm btn-outline" type="button" data-detail="${g.name}">Chi tiết</button>`}
+            <button class="btn btn-sm btn-outline" type="button" data-detail="${g.name}">Chi tiết</button>
           </div>
         </div>
       </article>
