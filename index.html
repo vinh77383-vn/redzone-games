@@ -306,10 +306,10 @@
     @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
     .media-switch { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .media-switch .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
-    .media-box { width: 100%; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: #020617; }
+    .media-box { position: relative; touch-action: pan-y; width: 100%; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: #020617; }
     .media-box img, .media-box iframe { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
     .thumb-strip {
-      display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px;
+      position: relative; display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px;
     }
     .thumb-item {
       position: relative; flex: 0 0 112px; aspect-ratio: 16/9; border-radius: 8px;
@@ -425,6 +425,41 @@
     .toast { position: fixed; top: 88px; right: 16px; z-index: 95; background: #0f172a; border: 1px solid #38bdf8; color: #e0f2fe; padding: 10px 14px; border-radius: 10px; opacity: 0; transform: translateY(-8px); transition: 0.2s; pointer-events: none; font-size: 13px; font-weight: 700; }
     .toast.show { opacity: 1; transform: translateY(0); }
     footer { border-top: 1px solid var(--line); padding: 18px 0; margin-top: 32px; color: var(--muted); font-size: 13px; }
+
+    .media-box img { cursor: zoom-in; }
+    .nav-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+      width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(2,6,23,0.65); color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
+    }
+    .nav-arrow.prev { left: 10px; }
+    .nav-arrow.next { right: 10px; }
+    .media-count {
+      position: absolute; right: 10px; bottom: 10px; z-index: 3; padding: 3px 9px; border-radius: 999px;
+      background: rgba(2,6,23,0.75); color: #fff; font-size: 12px; font-weight: 700;
+    }
+    .lightbox { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.94); }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100vw; max-height: 88vh; object-fit: contain; }
+    .lb-close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; z-index: 4; width: 44px; height: 44px; border: 0; border-radius: 999px; background: rgba(255,255,255,0.18); color: #fff; font-size: 26px; cursor: pointer; }
+    .qr { display: block; width: min(230px, 100%); margin: 0 auto 10px; border-radius: 10px; background: #fff; }
+    .float-gear { display: none; width: 46px; height: 46px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-size: 20px; cursor: pointer; }
+    .fb-short { display: none; }
+
+    @media (max-width: 720px) {
+      /* Gom 3 nút hiệu ứng vào nút bánh răng để không che nội dung */
+      .float-controls .float-pill { display: none; }
+      .float-controls.expanded .float-pill { display: inline-flex; }
+      .float-gear { display: block; }
+      .fb-long { display: none; }
+      .fb-short { display: inline; }
+      header { position: relative; top: 0; }
+      /* Bông tuyết trên nút không đè lên chữ */
+      .btn::before, .float-pill::before, .floating-fb::before, .dtab-btn::before { display: none; }
+      input, select, .lm-input { font-size: 16px; } /* iPhone không tự phóng to khi gõ */
+      .page-view { padding-bottom: 90px; }
+      th, td { white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
@@ -487,7 +522,7 @@
       </div>
 
       <div class="tools">
-        <input id="searchInput" type="search" placeholder="Tìm tên game (Onimusha, Wukong, Sekiro, Cyberpunk...)">
+        <input id="searchInput" type="search" placeholder="Tìm tên game (Onimusha, Wukong, Elden Ring, Cyberpunk...)">
         <select id="categoryFilter">
           <option value="all">Tất cả thể loại</option>
           <option value="hanh-dong">Hành động</option>
@@ -605,6 +640,11 @@
       <h3 style="margin:4px 0;">Cấu hình hệ thống (PC)</h3>
       <div id="detailSpecs" class="specs-grid"></div>
     </div>
+
+    <div style="margin-top:20px;">
+      <div class="eyebrow" style="margin-bottom:6px;">CÓ THỂ BẠN CŨNG THÍCH</div>
+      <div class="quick-strip" id="relatedStrip"></div>
+    </div>
   </div>
 </section>
 
@@ -669,6 +709,7 @@
     <h3 style="margin:0 0 8px;">Nạp tiền vào tài khoản (VNĐ)</h3>
     <input id="topupAmountInput" type="number" min="10000" step="10000" value="50000">
     <div class="receipt">
+      <div id="bankInfo"></div>
       <div class="receipt-row"><span>Nội dung CK</span><b id="topupCodePreview" style="color:#7dd3fc;">RZ000000</b></div>
       <div class="receipt-row"><span>Hỗ trợ Zalo</span><b>0789640063</b></div>
     </div>
@@ -690,12 +731,21 @@
   </div>
 </div>
 
-<div class="float-controls">
+<div class="lightbox" id="lightbox">
+  <button type="button" class="lb-close" id="closeLightbox" aria-label="Đóng">×</button>
+  <img id="lightboxImg" alt="" referrerpolicy="no-referrer">
+  <button type="button" class="nav-arrow prev" aria-label="Ảnh trước" onclick="stepGallery(-1)">‹</button>
+  <button type="button" class="nav-arrow next" aria-label="Ảnh sau" onclick="stepGallery(1)">›</button>
+  <span class="media-count" id="lightboxCount"></span>
+</div>
+
+<div class="float-controls" id="floatControls">
   <button class="float-pill" type="button" id="snowToggleBtn">❄ Tuyết rơi: BẬT</button>
   <button class="float-pill" type="button" id="skyModeBtn">🌓 Trời: Tự động</button>
   <button class="float-pill" type="button" id="musicToggleBtn">🎵 Nhạc Noel: TẮT</button>
+  <button class="float-gear" type="button" id="floatGear" aria-label="Mở cài đặt hiệu ứng">⚙️</button>
 </div>
-<a class="floating-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 Nhắn Facebook Shop</a>
+<a class="floating-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 <span class="fb-long">Nhắn Facebook Shop</span><span class="fb-short">Facebook</span></a>
 <div class="toast" id="toast"></div>
 
 <footer>
@@ -706,7 +756,20 @@
 </footer>
 
 <script>
-  const steamShot = (appId, n) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/ss_${n}.600x338.jpg`;
+  // ===== CẤU HÌNH SHOP: điền tài khoản nhận tiền để hiện mã QR khi khách nạp =====
+  const BANK = {
+    bankCode: "",      // mã ngân hàng theo VietQR, ví dụ: "MB", "VCB", "TCB"
+    accountNo: "",     // số tài khoản
+    accountName: ""    // tên chủ tài khoản, viết hoa không dấu
+  };
+
+  // Tên file ảnh Steam là mã riêng của từng ảnh, không phải ss_1, ss_2...
+  // Dấu "+" ở đầu mã: ảnh nằm trong thư mục con trùng tên mã.
+  const steamShot = (appId, code, size, ver) => {
+    const hash = code.replace("+", "");
+    const dir = code.startsWith("+") ? hash + "/" : "";
+    return `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/${dir}ss_${hash}.${size}.jpg?t=${ver}`;
+  };
   const steamHeader = (appId) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/header.jpg`;
 
   // 10 game — ưu tiên Việt Hoá lên đầu trang
@@ -723,8 +786,17 @@
       offlinePrice: 129000,
       onlinePrice: 349000,
       editions: ["Premium Deluxe Edition", "Standard Edition"],
-      youtubeId: "dQw4w9WgXcQ",
-      gallery: [steamHeader(2638890), steamShot(2638890, 1), steamShot(2638890, 2), steamShot(2638890, 3)],
+      youtubeId: "b2MGNB4Q5AA",
+      appId: 2638890,
+      shotVer: 1797296491,
+      shots: [
+        "+40e49fbd098140a69e897dcce736cba5eae8662f",
+        "+8be802aef40ce301104a3ff5d3c6462913d57807",
+        "+b8d1f33e7777aa1d1a0a2b9af5e84fb52e1f2e1c",
+        "+4ee71e56889c1dc82b55e013d6bbe7f2cd2d1027",
+        "+faa6433a23818f7684f5c4220708d60e4e71dc13",
+        "+884ef55e720a36debf01d36f742a6db07e12320f"
+      ],
       desc: "Siêu phẩm hành động chặt chém samurai từ Capcom (Việt Hoá). Đắm chìm trong Kyoto u tối với cơ chế phản đòn linh hồn.",
       specs: {
         min: { os: "Windows 11", cpu: "i5-8400 / Ryzen 3 3100", ram: "16 GB", gpu: "GTX 1660 / RX 5500 XT", dx: "DX12", storage: "50 GB SSD", note: "Yêu cầu SSD" },
@@ -744,7 +816,16 @@
       onlinePrice: 349000,
       editions: ["Digital Deluxe Edition", "Standard Edition"],
       youtubeId: "pnSsgRJmsCc",
-      gallery: [steamHeader(2358720), steamShot(2358720, 1), steamShot(2358720, 2), steamShot(2358720, 3)],
+      appId: 2358720,
+      shotVer: 1760601605,
+      shots: [
+        "86c4b7462bba219a0d0b89931a35812b9f188976",
+        "d9391ab31a4d15dddf7ba4949bfa44f5d9170580",
+        "524a39da392ee83dde091033562bc719d46b5838",
+        "968bbc9caceb7d798bd0c393e1e9b4c44ed6d835",
+        "415397426d4c939ebb8a93ac66831f28ee7199be",
+        "63477e8ce2c0582b81c6ed576377d78e692b5642"
+      ],
       desc: "Nhập vai Thiên Mệnh Nhân (Việt Hoá) trên hành trình Tây Du đồ họa Unreal Engine 5 đỉnh cao.",
       specs: {
         min: { os: "Windows 10/11", cpu: "i5-8400 / Ryzen 5 1600", ram: "16 GB", gpu: "GTX 1060 / RX 580", dx: "DX11", storage: "130 GB SSD", note: "Khuyến nghị SSD" },
@@ -764,7 +845,16 @@
       onlinePrice: 289000,
       editions: ["Game of the Year", "Standard Edition"],
       youtubeId: "E3Huy2cdih0",
-      gallery: [steamHeader(1245620), steamShot(1245620, 1), steamShot(1245620, 2), steamShot(1245620, 3)],
+      appId: 1245620,
+      shotVer: 1790290043,
+      shots: [
+        "943bf6fe62352757d9070c1d33e50b92fe8539f1",
+        "dcdac9e4b26ac0ee5248bfd2967d764fd00cdb42",
+        "3c41384a24d86dddd58a8f61db77f9dc0bfda8b5",
+        "e0316c76f8197405c1312d072b84331dd735d60b",
+        "ef61b771ee6b269b1f0cb484233e07a0bfb5f81b",
+        "b1b91299d7e4b94201ac840aa64de54d9f5cb7f3"
+      ],
       desc: "Tuyệt tác thế giới mở soulslike từ FromSoftware đã tích hợp bản Việt Hoá hoàn chỉnh.",
       specs: {
         min: { os: "Windows 10", cpu: "i5-8400 / Ryzen 3 3300X", ram: "12 GB", gpu: "GTX 1060 / RX 580", dx: "DX12", storage: "60 GB SSD", note: "Nên dùng SSD" },
@@ -784,7 +874,16 @@
       onlinePrice: 299000,
       editions: ["Ultimate Edition", "Standard Edition"],
       youtubeId: "8X2kIfS6fb8",
-      gallery: [steamHeader(1091500), steamShot(1091500, 1), steamShot(1091500, 2), steamShot(1091500, 3)],
+      appId: 1091500,
+      shotVer: 1794474878,
+      shots: [
+        "2f649b68d579bf87011487d29bc4ccbfdd97d34f",
+        "+900f9bda156599fcd235f08ffb64667f9baa1afe",
+        "+f678ed77c2fe7060ac9c64e32e1472e3ec3ab7dc",
+        "+0ed9487e305983d60646ba163a3d8970efb6b347",
+        "0e64170751e1ae20ff8fdb7001a8892fd48260e7",
+        "+f39ac45fd0d29c687b0c822b704f93a0764ce3e0"
+      ],
       desc: "Hóa thân thành V tại Night City với bản Việt Hoá cốt truyện & hội thoại đầy đủ.",
       specs: {
         min: { os: "Windows 10", cpu: "i7-6700 / Ryzen 5 1600", ram: "12 GB", gpu: "GTX 1060 / RX 580", dx: "DX12", storage: "70 GB SSD", note: "Yêu cầu SSD" },
@@ -804,7 +903,15 @@
       onlinePrice: 279000,
       editions: ["Ultimate Edition", "Standard Edition"],
       youtubeId: "gmA6MrX81z4",
-      gallery: [steamHeader(1174180), steamShot(1174180, 1), steamShot(1174180, 2), steamShot(1174180, 3)],
+      appId: 1174180,
+      shotVer: 1759502961,
+      shots: [
+        "66b553f4c209476d3e4ce25fa4714002cc914c4f",
+        "bac60bacbf5da8945103648c08d27d5e202444ca",
+        "668dafe477743f8b50b818d5bbfcec669e9ba93e",
+        "4ce07ae360b166f0f650e9a895a3b4b7bf15e34f",
+        "d1a8f5a69155c3186c65d1da90491fcfd43663d9"
+      ],
       desc: "Hành trình cao bồi miền Tây hoang dã chân thực, kèm Việt Hoá dễ cài đặt.",
       specs: {
         min: { os: "Windows 10", cpu: "i5-2500K / FX-6300", ram: "8 GB", gpu: "GTX 770 / R9 280", dx: "DX11", storage: "150 GB", note: "Khuyến nghị SSD" },
@@ -824,7 +931,16 @@
       onlinePrice: 299000,
       editions: ["Director's Cut", "Standard Edition"],
       youtubeId: "A5gVt028Hww",
-      gallery: [steamHeader(2215430), steamShot(2215430, 1), steamShot(2215430, 2), steamShot(2215430, 3)],
+      appId: 2215430,
+      shotVer: 1763409398,
+      shots: [
+        "51eb1a47a41271abb0aa781de576f704d95b601b",
+        "d60e16422fc1605181e0fedee3e2cfc1e02c750e",
+        "11409331d57966ef193d66ffcded569d02a4e034",
+        "bd593bab36968778b95ed4a1a12ec82d2350d351",
+        "63cc7ea967bf808c73129792d9ae8e3fdb2962bf",
+        "b94e296457324be29466facc1fd93a91b6189a9b"
+      ],
       desc: "Hóa thân thành Jin Sakai bảo vệ đảo Tsushima, có bản Việt Hoá.",
       specs: {
         min: { os: "Windows 10", cpu: "i3-7100 / Ryzen 3 1200", ram: "8 GB", gpu: "GTX 960 / RX 5500 XT", dx: "DX12", storage: "75 GB", note: "Nên dùng SSD" },
@@ -844,7 +960,16 @@
       onlinePrice: 259000,
       editions: ["Deluxe Edition", "Standard Edition"],
       youtubeId: "pyC_qiW_4ZY",
-      gallery: [steamHeader(2124490), steamShot(2124490, 1), steamShot(2124490, 2), steamShot(2124490, 3)],
+      appId: 2124490,
+      shotVer: 1744248682,
+      shots: [
+        "1fdda21610fa23d0ce20b5c44fab8aebd509c5cb",
+        "b20363454a190d737e5ff8e6410d66f0034bd807",
+        "7ba4f2993853179e3049a7f56d7b690b892f33bf",
+        "002b780c7a34d50f186456adcc87dc6012741f97",
+        "b400fbaacc414f558551594c046ec2a941260ad7",
+        "313dec3dcd7aa9063de8ed68a9cc61901365deef"
+      ],
       desc: "Kiệt tác kinh dị tâm lý trở lại với đồ họa Unreal Engine 5 và Việt Hoá.",
       specs: {
         min: { os: "Windows 10", cpu: "i7-6700K / Ryzen 5 3600", ram: "16 GB", gpu: "GTX 1070 Ti", dx: "DX12", storage: "50 GB SSD", note: "Yêu cầu SSD" },
@@ -864,7 +989,16 @@
       onlinePrice: 239000,
       editions: ["PC Edition", "Standard Edition"],
       youtubeId: "K0u_kAWLJOA",
-      gallery: [steamHeader(1593500), steamShot(1593500, 1), steamShot(1593500, 2), steamShot(1593500, 3)],
+      appId: 1593500,
+      shotVer: 1763059412,
+      shots: [
+        "6eccc970b5de2943546d93d319be1b5c0618f21b",
+        "f1bff24d3967a21d303d95e11ed892e3d9113057",
+        "3670ba72c7e3e9c3c3225547ef2c1053504e62b8",
+        "93a3ca63aa2cd8c675bbb6430324ee3f2d44b845",
+        "1bd99270dcbd4ff9fe9c94b0d9c8ffc50ebb42c7",
+        "0858b868ea51d53f73bd805ba7382f027dd33dca"
+      ],
       desc: "Kratos cùng Atreus bước vào thần thoại Bắc Âu, kèm Việt Hoá.",
       specs: {
         min: { os: "Windows 10", cpu: "i5-2500k / Ryzen 3 1200", ram: "8 GB", gpu: "GTX 960", dx: "DX11", storage: "70 GB", note: "Khuyến nghị SSD" },
@@ -884,7 +1018,15 @@
       onlinePrice: 249000,
       editions: ["Deluxe Edition", "Standard Edition"],
       youtubeId: "1O6Qstncpnc",
-      gallery: [steamHeader(990080), steamShot(990080, 1), steamShot(990080, 2), steamShot(990080, 3)],
+      appId: 990080,
+      shotVer: 1790708992,
+      shots: [
+        "725bf58485beb4aa37a3a69c1e2baa69bf3e4653",
+        "df93b5e8a183f7232d68be94ae78920a90de1443",
+        "94058497bf0f8fabdde17ee8d59bece609a60663",
+        "8e08976236d29b1897769257ac3c64e9264792a5",
+        "d4930d675af053dc1e61a876a34fc003e85e261f"
+      ],
       desc: "Khám phá lâu đài Hogwarts thế kỷ 19 với bản Việt Hoá.",
       specs: {
         min: { os: "Windows 10", cpu: "i5-6600 / Ryzen 5 1400", ram: "16 GB", gpu: "GTX 960", dx: "DX12", storage: "85 GB SSD", note: "Yêu cầu SSD" },
@@ -904,7 +1046,16 @@
       onlinePrice: 99000,
       editions: ["Standard Edition", "Complete Pack"],
       youtubeId: "ot7uXNQskhs",
-      gallery: [steamHeader(413150), steamShot(413150, 1), steamShot(413150, 2), steamShot(413150, 3)],
+      appId: 413150,
+      shotVer: 1786554168,
+      shots: [
+        "b887651a93b0525739049eb4194f633de2df75be",
+        "9ac899fe2cda15d48b0549bba77ef8c4a090a71c",
+        "4fa0866709ede3753fdf2745349b528d5e8c4054",
+        "d836f0a5b0447fb6a2bdb0a6ac5f954949d3c41e",
+        "10628b4a811c0a925a1433d4323f78c7017dbbe4",
+        "6422d297347258086b389e3d5d9c0e0c698312e4"
+      ],
       desc: "Game nông trại thư giãn nhẹ nhàng, máy yếu chạy mượt.",
       specs: {
         min: { os: "Windows Vista+", cpu: "2 GHz", ram: "2 GB", gpu: "256 MB VRAM", dx: "DX10", storage: "500 MB", note: "Máy yếu chạy tốt" },
@@ -913,9 +1064,15 @@
     }
   ];
 
+  GAMES.forEach(g => {
+    g.gallery = [steamHeader(g.appId), ...g.shots.map(c => steamShot(g.appId, c, "600x338", g.shotVer))];
+    g.galleryFull = [steamHeader(g.appId), ...g.shots.map(c => steamShot(g.appId, c, "1920x1080", g.shotVer))];
+  });
+
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+
   function formatVnd(n) {
-    if (!n || Number(n) <= 0) return "FREE";
-    return Number(n).toLocaleString("vi-VN") + "đ";
+    return Number(n || 0).toLocaleString("vi-VN") + "đ";
   }
 
   function makeFallbackCover(title) {
@@ -971,7 +1128,9 @@
     document.getElementById("adminPanel").classList.toggle("show", !!state.user?.isAdmin);
   }
 
-  function showPage(id) {
+  function showPage(id, fromHistory = false) {
+    if (!fromHistory) history.pushState({ page: id }, "", id === "storePage" ? "#" : "#" + id.replace("Page", ""));
+    if (id !== "detailPage") document.getElementById("detailMediaBox").innerHTML = ""; // tắt trailer khi rời trang
     document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
     document.getElementById(id).classList.add("active");
     document.querySelectorAll("nav a[data-route]").forEach(a => a.classList.toggle("nav-active", a.dataset.route + "Page" === id));
@@ -982,7 +1141,11 @@
   document.querySelectorAll("[data-route]").forEach(el => el.addEventListener("click", () => showPage(el.dataset.route + "Page")));
   document.getElementById("brandHomeLink").onclick = () => showPage("storePage");
   document.getElementById("backToStoreBtn").onclick = () => showPage("storePage");
-  document.getElementById("navSupportLink").onclick = () => showPage("storePage");
+  document.getElementById("navSupportLink").onclick = (e) => {
+    e.preventDefault();
+    showPage("storePage");
+    setTimeout(() => document.getElementById("contactSection").scrollIntoView({ behavior: "smooth" }), 60);
+  };
 
   function renderSpotlight() {
     const g = GAMES[0];
@@ -1002,7 +1165,11 @@
   }
 
   function renderQuickStrip() {
-    document.getElementById("quickStrip").innerHTML = GAMES.map(g => `
+    document.getElementById("quickStrip").innerHTML = GAMES.map(slideHtml).join("");
+  }
+
+  function slideHtml(g) {
+    return `
       <div class="quick-slide" onclick="openGame('${g.id}')">
         <img src="${g.gallery[1] || g.gallery[0]}" alt="${g.title}" loading="lazy" referrerpolicy="no-referrer"
              onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />
@@ -1011,7 +1178,7 @@
           <div class="s">⚡ Sẵn sàng • ${formatVnd(g.offlinePrice)}</div>
         </div>
       </div>
-    `).join("");
+    `;
   }
 
   function renderCatalog() {
@@ -1033,6 +1200,10 @@
     else list.sort((a, b) => (b.hasVietnamese ? 1 : 0) - (a.hasVietnamese ? 1 : 0));
 
     document.getElementById("gameCount").textContent = `${list.length} game`;
+    if (!list.length) {
+      document.getElementById("gameGrid").innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">Không tìm thấy game phù hợp. Thử từ khoá hoặc bộ lọc khác nhé.</div>`;
+      return;
+    }
     document.getElementById("gameGrid").innerHTML = list.map(g => `
       <div class="game" onclick="openGame('${g.id}')">
         <div class="cover-wrap">
@@ -1066,7 +1237,7 @@
   });
   document.getElementById("heroSpotBtn").onclick = () => openGame(GAMES[0].id);
 
-  window.openGame = (id) => {
+  window.openGame = (id, fromHistory = false) => {
     const g = GAMES.find(x => x.id === id);
     if (!g) return;
     state.currentGame = g;
@@ -1089,7 +1260,9 @@
     renderDetailMedia();
     renderDetailSpecs(g.specs);
     renderDetailOptions();
-    showPage("detailPage");
+    renderRelated();
+    if (!fromHistory) history.pushState({ game: id }, "", "#game=" + id);
+    showPage("detailPage", true);
   };
 
   function renderDetailMedia() {
@@ -1098,9 +1271,12 @@
     if (state.mediaMode === "trailer" && g.youtubeId) {
       box.innerHTML = `<iframe src="https://www.youtube.com/embed/${g.youtubeId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
     } else {
-      const imgSrc = g.gallery[state.galleryIdx] || g.gallery[0];
-      box.innerHTML = `<img src="${imgSrc}" alt="${g.title}" referrerpolicy="no-referrer"
-        onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />`;
+      const i = state.galleryIdx;
+      box.innerHTML = `<img src="${g.galleryFull[i]}" alt="${g.title} - ảnh ${i + 1}" referrerpolicy="no-referrer" onclick="openLightbox()" />
+        <button type="button" class="nav-arrow prev" aria-label="Ảnh trước" onclick="stepGallery(-1)">‹</button>
+        <button type="button" class="nav-arrow next" aria-label="Ảnh sau" onclick="stepGallery(1)">›</button>
+        <span class="media-count">${i + 1} / ${g.gallery.length}</span>`;
+      setImgFallback(box.querySelector("img"), g, i);
     }
 
     document.getElementById("detailThumbStrip").innerHTML = g.gallery.map((src, i) => `
@@ -1112,14 +1288,73 @@
       </div>
     `).join("") + `
       <div class="thumb-item ${state.mediaMode === 'trailer' ? 'active' : ''}" onclick="pickTrailer()">
-        <img src="${g.gallery[0]}" alt="Trailer" referrerpolicy="no-referrer" />
+        <img src="https://i.ytimg.com/vi/${g.youtubeId}/mqdefault.jpg" alt="Trailer" referrerpolicy="no-referrer"
+             onerror="this.onerror=null;this.src='${g.gallery[0]}'" />
         <div class="thumb-tag">▶ TRAILER</div>
       </div>
     `;
 
+    const strip = document.getElementById("detailThumbStrip");
+    const act = strip.querySelector(".thumb-item.active");
+    if (act) strip.scrollLeft = act.offsetLeft - (strip.clientWidth - act.offsetWidth) / 2;
+
     document.getElementById("tabGalleryBtn").classList.toggle("active", state.mediaMode === "gallery");
     document.getElementById("tabTrailerBtn").classList.toggle("active", state.mediaMode === "trailer");
   }
+  // Ảnh lớn lỗi -> thử ảnh nhỏ -> cuối cùng mới dùng ảnh nền REDZONE
+  function setImgFallback(img, g, i) {
+    img.onerror = () => {
+      img.onerror = () => { img.onerror = null; img.src = makeFallbackCover(g.title); };
+      img.src = g.gallery[i];
+    };
+  }
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  function renderLightbox() {
+    const g = state.currentGame, i = state.galleryIdx;
+    setImgFallback(lightboxImg, g, i);
+    lightboxImg.src = g.galleryFull[i];
+    lightboxImg.alt = `${g.title} - ảnh ${i + 1}`;
+    document.getElementById("lightboxCount").textContent = `${i + 1} / ${g.gallery.length}`;
+  }
+  window.openLightbox = () => { renderLightbox(); lightbox.classList.add("open"); };
+  const closeLightbox = () => lightbox.classList.remove("open");
+  window.stepGallery = (d) => {
+    const n = state.currentGame.gallery.length;
+    state.mediaMode = "gallery";
+    state.galleryIdx = (state.galleryIdx + d + n) % n;
+    renderDetailMedia();
+    if (lightbox.classList.contains("open")) renderLightbox();
+  };
+  function addSwipe(el) {
+    let x = 0, y = 0;
+    el.addEventListener("touchstart", e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+      if (state.mediaMode === "gallery" && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepGallery(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  addSwipe(document.getElementById("detailMediaBox"));
+  addSwipe(lightbox);
+  document.getElementById("closeLightbox").onclick = closeLightbox;
+  lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      closeLightbox();
+      document.querySelectorAll(".modal-bg.open").forEach(m => m.classList.remove("open"));
+    }
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "ArrowLeft") stepGallery(-1);
+    if (e.key === "ArrowRight") stepGallery(1);
+  });
+
+  function renderRelated() {
+    const cur = state.currentGame;
+    const others = GAMES.filter(g => g.id !== cur.id);
+    const list = [...others.filter(g => g.category === cur.category), ...others.filter(g => g.category !== cur.category)].slice(0, 6);
+    document.getElementById("relatedStrip").innerHTML = list.map(slideHtml).join("");
+  }
+
   window.pickGallery = (i) => { state.mediaMode = "gallery"; state.galleryIdx = i; renderDetailMedia(); };
   window.pickTrailer = () => { state.mediaMode = "trailer"; renderDetailMedia(); };
   document.getElementById("tabGalleryBtn").onclick = () => { state.mediaMode = "gallery"; renderDetailMedia(); };
@@ -1248,7 +1483,7 @@
       title: g.title,
       accountType: state.accountType,
       edition: state.edition,
-      steamInfo: state.accountType === "Tài khoản Offline" ? "rz_off_" + Math.floor(100 + Math.random() * 900) : "Đổi Gmail qua Zalo 0789640063",
+      steamInfo: state.accountType === "Tài khoản Offline" ? "Nhắn Zalo 0789640063 kèm Mã Bill để nhận TK" : "Đổi Gmail qua Zalo 0789640063",
       price,
       time: new Date().toLocaleString("vi-VN")
     });
@@ -1258,9 +1493,26 @@
     showPage("billsPage");
   };
 
+  function renderBankInfo() {
+    const box = document.getElementById("bankInfo");
+    if (!BANK.bankCode || !BANK.accountNo) {
+      box.innerHTML = `<div class="receipt-row"><span>Số tài khoản</span><b style="text-align:right;">Nhắn Zalo shop để nhận</b></div>`;
+      return;
+    }
+    const amount = Number(document.getElementById("topupAmountInput").value || 0);
+    const code = document.getElementById("topupCodePreview").textContent;
+    const qr = `https://img.vietqr.io/image/${BANK.bankCode}-${BANK.accountNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(code)}&accountName=${encodeURIComponent(BANK.accountName)}`;
+    box.innerHTML = `<img class="qr" src="${qr}" alt="Mã QR chuyển khoản" onerror="this.remove()">
+      <div class="receipt-row"><span>Ngân hàng</span><b>${esc(BANK.bankCode)}</b></div>
+      <div class="receipt-row"><span>Số tài khoản</span><b>${esc(BANK.accountNo)}</b></div>
+      <div class="receipt-row"><span>Chủ tài khoản</span><b>${esc(BANK.accountName)}</b></div>`;
+  }
+  document.getElementById("topupAmountInput").addEventListener("change", renderBankInfo);
+
   function openTopupModal() {
     if (!state.user) return openLoginModal(false);
     document.getElementById("topupCodePreview").textContent = "RZ" + Math.floor(100000 + Math.random() * 900000);
+    renderBankInfo();
     topupModal.classList.add("open");
   }
   document.getElementById("openTopupBtn").onclick = openTopupModal;
@@ -1299,7 +1551,7 @@
     }
     tbody.innerHTML = list.map(t => `
       <tr>
-        <td><b>${t.code}</b></td><td>${t.user}</td>
+        <td><b>${t.code}</b></td><td>${esc(t.user)}</td>
         <td style="color:#4ade80;font-weight:800;">${formatVnd(t.amount)}</td>
         <td class="${t.status === 'Thành công' ? 'status-ok' : 'status-wait'}">${t.status}</td>
         <td>${t.time}</td>
@@ -1373,8 +1625,21 @@
     } else { audio.pause(); musicBtn.textContent = "🎵 Nhạc Noel: TẮT"; musicBtn.classList.remove("music-on"); }
   };
 
+  document.querySelectorAll(".modal-bg").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); }));
+  document.getElementById("floatGear").onclick = () => document.getElementById("floatControls").classList.toggle("expanded");
+
+  // Nút Back của điện thoại/trình duyệt + link chia sẻ thẳng tới từng game
+  function routeFromUrl() {
+    const h = location.hash.slice(1);
+    if (h.startsWith("game=") && GAMES.some(g => g.id === h.slice(5))) return openGame(h.slice(5), true);
+    if (h === "topups" || h === "bills") return showPage(h + "Page", true);
+    if (h === "catalogSection" || h === "contactSection") return; // link cuộn trong trang
+    showPage("storePage", true);
+  }
+  window.addEventListener("popstate", () => { closeLightbox(); routeFromUrl(); });
+
   window.addEventListener("resize", resizeSnow);
-  resizeSnow(); drawSnow(); syncHeader(); renderSpotlight(); renderQuickStrip(); renderCatalog();
+  resizeSnow(); drawSnow(); syncHeader(); renderSpotlight(); renderQuickStrip(); renderCatalog(); routeFromUrl();
 </script>
 </body>
 </html>
