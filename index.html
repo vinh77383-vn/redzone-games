@@ -460,6 +460,25 @@
       .page-view { padding-bottom: 90px; }
       th, td { white-space: nowrap; }
     }
+  
+    .catbar{display:flex;gap:8px;overflow-x:auto;padding:12px 0 0}
+    .catbar button{flex:none;background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+    .banner{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0}
+    .banner div{flex:0 0 min(640px,100%);scroll-snap-align:start;position:relative;aspect-ratio:2/1;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--panel)}
+    .banner img{width:100%;height:100%;object-fit:cover}
+    .banner b{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;background:linear-gradient(transparent,#000c)}
+    .sec{margin:22px 0 10px;font-size:20px;border-left:4px solid var(--red);padding-left:10px}
+    .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+    @media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}.price-box-inline{display:none}.tools{grid-template-columns:1fr 1fr}}
+  
+    .benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;font-size:12px}
+    .benefits b{display:block;font-size:14px}
+    .buybar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4vw calc(10px + env(safe-area-inset-bottom));background:rgba(7,12,20,.97);border-top:1px solid var(--line)}
+    .buybar b{display:block;color:#fde047;font-size:20px}
+    #detailPage{padding-bottom:110px}
+    .zalo{display:none;position:fixed;right:14px;bottom:96px;z-index:61;width:54px;height:54px;border-radius:50%;background:#0b6fe8;color:#fff;place-items:center;font-weight:900;text-decoration:none}
+    body:has(#detailPage.active) .zalo{display:grid}
+    body:has(#detailPage.active) .floating-fb,body:has(#detailPage.active) .float-controls{display:none}
   </style>
 </head>
 <body>
@@ -492,31 +511,16 @@
 
 <main id="storePage" class="page-view active">
   <div class="wrap">
-    <section class="hero">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">⚡ SẴN SÀNG • GIAO NGAY 24/7 • 10 GAME VIỆT HÓA ĐẦU TRANG</div>
-          <h1><span class="brand-red">REDZONE</span> <span class="brand-white">GAMES</span><br>Chơi mượt — Giá mềm.</h1>
-          <p>Kho 10 tựa game Việt Hóa ưu tiên đầu trang: có <b>ảnh lướt xem trước</b>, <b>Trailer YouTube</b>, <b>2 bản tài khoản (Tài khoản Offline / Online Đổi Gmail)</b> và cấu hình riêng từng game.</p>
-          <div class="hero-actions">
-            <button class="btn btn-green" type="button" id="heroSpotBtn">⚡ Xem Onimusha Việt Hoá</button>
-            <a class="btn btn-outline" href="#catalogSection">Xem 10 game →</a>
-          </div>
-        </div>
-        <div class="card spotlight-card" id="spotlightCard"></div>
-      </div>
-
-      <div style="margin-top:16px;">
-        <div class="eyebrow" style="margin-bottom:6px;">ẢNH LƯỚT GAME NỔI BẬT</div>
-        <div class="quick-strip" id="quickStrip"></div>
-      </div>
-    </section>
+    <div class="catbar" id="catBar"></div>
+    <div class="banner" id="banner"></div>
+    <h2 class="sec">GAME HOT</h2><div class="grid" id="hotGrid"></div>
+    <div id="spotlightCard" hidden></div><div id="quickStrip" hidden></div><button id="heroSpotBtn" hidden></button>
 
     <section id="catalogSection" style="margin-top:16px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
         <div>
           <div class="eyebrow">GAME CATALOG</div>
-          <h2 style="margin:4px 0 0;">Kho 10 game (Việt Hoá trước)</h2>
+          <h2 class="sec">TẤT CẢ GAME</h2>
         </div>
         <span class="count-pill" id="gameCount">10 game</span>
       </div>
@@ -546,6 +550,11 @@
       <div class="grid" id="gameGrid"></div>
     </section>
 
+    <div class="perks">
+      <div class="card"><b>⚡ Giao tài khoản</b><br>Nhắn Zalo kèm Mã Bill</div>
+      <div class="card"><b>🇻🇳 Game Việt Hoá</b><br>Có nhãn trên từng game</div>
+      <div class="card"><b>💬 Hỗ trợ</b><br>Zalo 0789640063</div>
+    </div>
     <section id="contactSection">
       <div class="card contact-box">
         <div>
@@ -577,9 +586,14 @@
         <div class="media-box" id="detailMediaBox"></div>
         <div class="thumb-strip" id="detailThumbStrip"></div>
 
+        <div class="card benefits" style="margin-top:12px">
+          <div>⚡<b>Nhận tài khoản</b>Qua Zalo, kèm Mã Bill</div>
+          <div>🌐<b>Việt Hoá</b>Với game có nhãn</div>
+          <div>🎧<b>Hỗ trợ</b>Hướng dẫn cài đặt</div>
+          <div>🎮<b>2 loại tài khoản</b>Offline / Online</div>
+        </div>
         <div class="stat-tiles">
-          <div class="stat-tile"><div class="top" style="color:#facc15;">★ 4.8</div><div class="sub">Đánh giá</div></div>
-          <div class="stat-tile"><div class="top" id="detailSold">188</div><div class="sub">Đã bán</div></div>
+          <div class="stat-tile" hidden><div id="detailSold"></div></div>
           <div class="stat-tile"><div class="top ready-txt">⚡ Sẵn sàng</div><div class="sub">Giao ngay 24/7</div></div>
         </div>
 
@@ -629,9 +643,7 @@
           <div class="guide-step"><div class="num">Bước 4</div>Bản Online (Đổi Gmail): nhắn Zalo 0789640063 để đổi Gmail chính chủ.</div>
         </div>
       </div>
-      <div id="dtab-reviews" class="dtab-pane">
-        <div class="review-item"><b>Minh Quân</b> ⭐⭐⭐⭐⭐<br>Giao nhanh, hướng dẫn tận tình, chơi mượt ổn định.</div>
-        <div class="review-item"><b>Hoàng Anh</b> ⭐⭐⭐⭐⭐<br>Bản Việt Hoá dễ cài, cấu hình ghi đúng thực tế.</div>
+      <div id="dtab-reviews" class="dtab-pane">Chưa có đánh giá.
       </div>
     </div>
 
@@ -646,6 +658,7 @@
       <div class="quick-strip" id="relatedStrip"></div>
     </div>
   </div>
+<div class="buybar"><div>Giá<b id="barPrice">0đ</b></div><button class="btn btn-lg" style="width:auto" type="button" id="barBuy">⚡ ĐĂNG NHẬP &amp; MUA</button></div>
 </section>
 
 <section id="topupsPage" class="page-view">
@@ -746,6 +759,7 @@
   <button class="float-gear" type="button" id="floatGear" aria-label="Mở cài đặt hiệu ứng">⚙️</button>
 </div>
 <a class="floating-fb" href="https://www.facebook.com/phamhongson2k8" target="_blank" rel="noopener">💬 <span class="fb-long">Nhắn Facebook Shop</span><span class="fb-short">Facebook</span></a>
+<a class="zalo" href="https://zalo.me/0789640063" target="_blank" rel="noopener">Zalo</a>
 <div class="toast" id="toast"></div>
 
 <footer>
@@ -1122,6 +1136,7 @@
   }
 
   function syncHeader() {
+    if (state.user) state.user.isAdmin = false;
     document.getElementById("userBalance").textContent = formatVnd(state.balance);
     document.getElementById("authBtn").textContent = state.user ? `${state.user.name} (Đăng xuất)` : "Đăng nhập";
     document.getElementById("adminBadge").style.display = state.user?.isAdmin ? "inline-flex" : "none";
@@ -1204,7 +1219,11 @@
       document.getElementById("gameGrid").innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">Không tìm thấy game phù hợp. Thử từ khoá hoặc bộ lọc khác nhé.</div>`;
       return;
     }
-    document.getElementById("gameGrid").innerHTML = list.map(g => `
+    document.getElementById("gameGrid").innerHTML = list.map(cardHtml).join("");
+  }
+
+  function cardHtml(g) {
+    return `
       <div class="game" onclick="openGame('${g.id}')">
         <div class="cover-wrap">
           <div class="media-badges">
@@ -1216,7 +1235,7 @@
         </div>
         <div class="game-body">
           <h3>${g.title}</h3>
-          <div class="ready-line"><span>⚡ Sẵn sàng</span><span class="ready-sub">Đã bán ${g.sold}</span></div>
+          <div class="ready-line"><span>⚡ Sẵn sàng</span></div>
           <div class="price-row-card">
             <span class="price-main">${formatVnd(g.offlinePrice)}</span>
             <span class="price-old">${formatVnd(g.oldPrice)}</span>
@@ -1228,7 +1247,22 @@
           </div>
         </div>
       </div>
-    `).join("");
+    `;
+  }
+
+  function renderHome() {
+    document.getElementById("hotGrid").innerHTML = GAMES.filter(g => g.hot).slice(0, 4).map(cardHtml).join("");
+    document.getElementById("banner").innerHTML = GAMES.slice(0, 4).map(g =>
+      `<div onclick="openGame('${g.id}')"><img src="${steamHeader(g.appId)}" alt="${g.title}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=makeFallbackCover(this.alt)"><b>${g.title}</b></div>`).join("");
+    const sel = document.getElementById("categoryFilter");
+    const bar = document.getElementById("catBar");
+    bar.innerHTML = [...sel.options].map(o => `<button type="button" data-cat="${o.value}">${o.text}</button>`).join("");
+    bar.onclick = e => {
+      if (!e.target.dataset.cat) return;
+      sel.value = e.target.dataset.cat;
+      renderCatalog();
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+    };
   }
 
   ["searchInput", "categoryFilter", "vhFilter", "sortFilter"].forEach(id => {
@@ -1430,7 +1464,8 @@
   }
 
   function completeLogin(name, email) {
-    state.user = { name, email, isAdmin: email === "admin@redzone.vn" };
+    state.user = { name, email, isAdmin: false };
+    // Quyền admin phải do máy chủ cấp (làm khi nối Supabase)
     saveState();
     loginModal.classList.remove("open");
     toast(`Xin chào ${name}!`);
@@ -1639,7 +1674,19 @@
   window.addEventListener("popstate", () => { closeLightbox(); routeFromUrl(); });
 
   window.addEventListener("resize", resizeSnow);
-  resizeSnow(); drawSnow(); syncHeader(); renderSpotlight(); renderQuickStrip(); renderCatalog(); routeFromUrl();
+  resizeSnow(); drawSnow(); syncHeader(); renderSpotlight(); renderQuickStrip(); renderCatalog(); renderHome(); routeFromUrl();
+</script>
+<script>
+  (() => {
+    const sum = document.getElementById("sumPrice"), bar = document.getElementById("barPrice"), btn = document.getElementById("barBuy");
+    const sync = () => {
+      bar.textContent = sum.textContent;
+      btn.textContent = document.getElementById("authBtn").textContent.includes("xuất") || localStorage.getItem("rz_user")?.startsWith("{") ? "⚡ MUA NGAY" : "⚡ ĐĂNG NHẬP & MUA";
+    };
+    new MutationObserver(sync).observe(sum, { childList: true, characterData: true, subtree: true });
+    btn.onclick = () => document.getElementById("buyNowBtn").click();
+    sync();
+  })();
 </script>
 </body>
 </html>
