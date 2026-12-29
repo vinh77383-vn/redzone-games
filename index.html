@@ -1,3 +1,8 @@
+Đã cập nhật đầy đủ code REDZONE GAMES theo đúng mẫu ảnh bạn gửi:
+ * 10 game (giữ đúng số lượng 10 game, ưu tiên game Việt Hóa lên đầu trang).
+ * Dải ảnh lướt ngang (gallery/carousel) ở cả thẻ game lẫn trang chi tiết (gồm ảnh bìa, ảnh lướt thêm của từng game và nút ▶ Trailer).
+ * Nhãn ⚡ Sẵn sàng • Giao ngay 24/7 trên thẻ game và trang chi tiết.
+ * 2 bản tài khoản rõ ràng: Tài khoản Offline và Online (Đổi Gmail), kèm chọn phiên bản (Standard / Deluxe / Việt Hóa).
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -16,7 +21,6 @@
       --green-2: #22c55e;
       --amber: #f59e0b;
       --red: #ff3b3b;
-      --blue: #2563eb;
       --radius: 14px;
     }
 
@@ -35,9 +39,7 @@
     }
 
     body.sky-night {
-      background:
-        radial-gradient(circle at 20% 0%, rgba(30, 58, 138, 0.25), transparent 45%),
-        #04070d;
+      background: radial-gradient(circle at 20% 0%, rgba(30, 58, 138, 0.25), transparent 45%), #04070d;
     }
     body.sky-dawn {
       background:
@@ -117,21 +119,13 @@
     }
     .brand-red {
       color: #ff3b3b;
-      text-shadow:
-        0 0 8px rgba(255, 59, 59, 0.95),
-        0 0 18px rgba(239, 68, 68, 0.78),
-        0 0 32px rgba(220, 38, 38, 0.52);
+      text-shadow: 0 0 8px rgba(255, 59, 59, 0.95), 0 0 18px rgba(239, 68, 68, 0.78);
       animation: redGlowPulse 2.3s ease-in-out infinite alternate;
     }
-    .brand-white {
-      color: #ffffff;
-      text-shadow:
-        0 0 8px rgba(255, 255, 255, 0.85),
-        0 0 20px rgba(226, 232, 240, 0.45);
-    }
+    .brand-white { color: #ffffff; text-shadow: 0 0 8px rgba(255, 255, 255, 0.85); }
     @keyframes redGlowPulse {
       from { text-shadow: 0 0 6px rgba(255, 59, 59, 0.75), 0 0 14px rgba(239, 68, 68, 0.55); }
-      to { text-shadow: 0 0 12px rgba(255, 77, 77, 1), 0 0 26px rgba(239, 68, 68, 0.88), 0 0 40px rgba(220, 38, 38, 0.65); }
+      to { text-shadow: 0 0 12px rgba(255, 77, 77, 1), 0 0 26px rgba(239, 68, 68, 0.88); }
     }
 
     main, section, footer, .float-controls, .floating-fb, .modal-bg, .toast {
@@ -233,8 +227,8 @@
       background: #1e293b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.22);
     }
     .badge.hot { background: #991b1b; border-color: #fca5a5; }
-    .badge.vh { background: #0369a1; border-color: #7dd3fc; box-shadow: 0 0 10px rgba(56,189,248,0.45); }
-    .badge.off { background: #14532d; border-color: #4ade80; }
+    .badge.vh { background: #0369a1; border-color: #7dd3fc; }
+    .badge.ready { background: #14532d; border-color: #4ade80; color: #dcfce7; }
 
     .card {
       background: rgba(14, 22, 36, 0.92);
@@ -244,7 +238,7 @@
       padding: 18px;
     }
 
-    .hero { padding: 30px 0 18px; }
+    .hero { padding: 28px 0 16px; }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 0.9fr; gap: 22px; align-items: center; }
     @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
     .hero h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.14; margin: 10px 0 12px; }
@@ -254,6 +248,29 @@
     .spotlight-media { aspect-ratio: 16/9; background: #0f172a; overflow: hidden; cursor: pointer; }
     .spotlight-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .spotlight-body { padding: 16px; }
+
+    /* Dải ảnh lướt ngang đầu trang */
+    .quick-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px 12px;
+      scrollbar-width: thin;
+    }
+    .quick-slide {
+      flex: 0 0 215px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(14, 22, 36, 0.9);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .quick-slide:hover { transform: translateY(-2px); border-color: #38bdf8; }
+    .quick-slide img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .quick-slide .meta { padding: 8px 10px; font-size: 12px; }
+    .quick-slide .t { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .quick-slide .s { color: #4ade80; font-size: 11px; font-weight: 700; margin-top: 2px; }
 
     .tools { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 10px; margin: 14px 0 18px; }
     @media (max-width: 820px) { .tools { grid-template-columns: 1fr 1fr; } }
@@ -274,9 +291,14 @@
     }
     .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .media-badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 6px; z-index: 4; flex-wrap: wrap; }
-    .game-body { padding: 13px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .game-body { padding: 13px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
     .game-body h3 { margin: 0; font-size: 15px; line-height: 1.35; }
-    .game-body p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .ready-line { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #4ade80; font-weight: 800; }
+    .ready-sub { color: var(--muted); font-weight: 600; font-size: 11px; }
+    .price-row-card { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .price-main { font-size: 16px; font-weight: 900; color: #38bdf8; }
+    .price-old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+    .price-off { font-size: 11px; font-weight: 800; background: #e11d48; color: #fff; padding: 2px 6px; border-radius: 6px; }
     .price-box-inline {
       margin-top: auto; display: flex; justify-content: space-between; align-items: center;
       padding: 8px 10px; border-radius: 9px; background: rgba(2, 6, 23, 0.85);
@@ -284,12 +306,35 @@
     }
     .price-val { font-weight: 900; color: #fde047; }
 
+    /* Chi tiết game + ảnh lướt */
     .detail-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 22px; margin-bottom: 20px; }
     @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
-    .media-switch { display: flex; gap: 8px; margin-bottom: 10px; }
+    .media-switch { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .media-switch .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
     .media-box { width: 100%; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: #020617; }
     .media-box img, .media-box iframe { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
+    .thumb-strip {
+      display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px;
+    }
+    .thumb-item {
+      position: relative; flex: 0 0 112px; aspect-ratio: 16/9; border-radius: 8px;
+      overflow: hidden; border: 2px solid transparent; cursor: pointer; background: #020617;
+    }
+    .thumb-item.active { border-color: #38bdf8; }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-tag {
+      position: absolute; inset: auto 4px 4px 4px; background: rgba(2,6,23,0.82);
+      color: #fff; font-size: 10px; font-weight: 800; text-align: center; border-radius: 4px; padding: 1px 0;
+    }
+
+    .stat-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .stat-tile {
+      background: rgba(2, 6, 23, 0.72); border: 1px solid var(--line); border-radius: 10px;
+      padding: 9px 10px; text-align: center;
+    }
+    .stat-tile .top { font-size: 13px; font-weight: 900; color: #f8fafc; }
+    .stat-tile .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .stat-tile .ready-txt { color: #4ade80; }
 
     .opt-group { margin-bottom: 14px; }
     .opt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
@@ -338,8 +383,7 @@
     .modal-bg.open { display: flex; }
     .login-modal {
       width: min(440px, 95vw); border-radius: 22px; overflow: hidden;
-      background: #ffffff; color: #0f172a;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      background: #ffffff; color: #0f172a; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
     }
     .lm-header {
       position: relative; padding: 20px 22px;
@@ -421,29 +465,34 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">🎅 10 SIÊU PHẨM STEAM • THANH TOÁN VNĐ TRỰC TIẾP</div>
+          <div class="eyebrow">⚡ SẴN SÀNG • GIAO NGAY 24/7 • 10 GAME VIỆT HÓA ĐẦU TRANG</div>
           <h1><span class="brand-red">REDZONE</span> <span class="brand-white">GAMES</span><br>Chơi mượt — Giá mềm.</h1>
-          <p>Kho 10 tựa game hot nhất hiện tại: có <b>Trailer YouTube</b>, <b>2 phiên bản (Steam / Việt Hóa)</b>, <b>2 gói tài khoản (Offline / Online đổi Gmail)</b> và <b>cấu hình Tối thiểu / Đề nghị</b> riêng biệt theo từng game.</p>
+          <p>Kho 10 tựa game Việt Hóa ưu tiên đầu trang: có <b>ảnh lướt xem trước</b>, <b>Trailer YouTube</b>, <b>2 bản tài khoản (Tài khoản Offline / Online Đổi Gmail)</b> và cấu hình riêng từng game.</p>
           <div class="hero-actions">
-            <button class="btn btn-green" type="button" id="heroSpotBtn">⚡ Xem Onimusha nổi bật</button>
+            <button class="btn btn-green" type="button" id="heroSpotBtn">⚡ Xem Onimusha Việt Hoá</button>
             <a class="btn btn-outline" href="#catalogSection">Xem 10 game →</a>
           </div>
         </div>
         <div class="card spotlight-card" id="spotlightCard"></div>
       </div>
+
+      <div style="margin-top:16px;">
+        <div class="eyebrow" style="margin-bottom:6px;">ẢNH LƯỚT GAME NỔI BẬT</div>
+        <div class="quick-strip" id="quickStrip"></div>
+      </div>
     </section>
 
-    <section id="catalogSection" style="margin-top:20px;">
+    <section id="catalogSection" style="margin-top:16px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
         <div>
           <div class="eyebrow">GAME CATALOG</div>
-          <h2 style="margin:4px 0 0;">Kho 10 game Steam</h2>
+          <h2 style="margin:4px 0 0;">Kho 10 game (Việt Hoá trước)</h2>
         </div>
         <span class="count-pill" id="gameCount">10 game</span>
       </div>
 
       <div class="tools">
-        <input id="searchInput" type="search" placeholder="Tìm tên game (Onimusha, Wukong, Elden Ring, Cyberpunk...)">
+        <input id="searchInput" type="search" placeholder="Tìm tên game (Onimusha, Wukong, Sekiro, Cyberpunk...)">
         <select id="categoryFilter">
           <option value="all">Tất cả thể loại</option>
           <option value="hanh-dong">Hành động</option>
@@ -454,11 +503,11 @@
         </select>
         <select id="vhFilter">
           <option value="all">Ngôn ngữ: Tất cả</option>
-          <option value="vi">Có Việt hóa</option>
+          <option value="vi">Việt Hoá</option>
           <option value="en">Bản gốc Steam</option>
         </select>
         <select id="sortFilter">
-          <option value="default">Sắp xếp: Mặc định</option>
+          <option value="default">Sắp xếp: Việt Hoá trước</option>
           <option value="asc">Giá thấp → cao</option>
           <option value="desc">Giá cao → thấp</option>
         </select>
@@ -492,30 +541,38 @@
     <div class="detail-grid">
       <div class="card">
         <div class="media-switch">
-          <button class="btn active" type="button" id="tabCoverBtn">Ảnh bìa</button>
+          <button class="btn active" type="button" id="tabGalleryBtn">Ảnh lướt</button>
           <button class="btn" type="button" id="tabTrailerBtn">▶ Trailer YouTube</button>
         </div>
         <div class="media-box" id="detailMediaBox"></div>
-        <div id="detailBadges" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;"></div>
-        <h1 id="detailTitle" style="margin:8px 0 8px;font-size:26px;"></h1>
+        <div class="thumb-strip" id="detailThumbStrip"></div>
+
+        <div class="stat-tiles">
+          <div class="stat-tile"><div class="top" style="color:#facc15;">★ 4.8</div><div class="sub">Đánh giá</div></div>
+          <div class="stat-tile"><div class="top" id="detailSold">188</div><div class="sub">Đã bán</div></div>
+          <div class="stat-tile"><div class="top ready-txt">⚡ Sẵn sàng</div><div class="sub">Giao ngay 24/7</div></div>
+        </div>
+
+        <div id="detailBadges" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"></div>
+        <h1 id="detailTitle" style="margin:8px 0 8px;font-size:25px;"></h1>
         <p id="detailDesc" style="margin:0;color:#cbd5e1;line-height:1.6;font-size:14px;"></p>
       </div>
 
       <div class="card" style="height:fit-content;">
         <div class="opt-group">
-          <div class="eyebrow">1. CHỌN PHIÊN BẢN</div>
-          <div class="opt-row" id="editionRow"></div>
+          <div class="eyebrow">1. CHỌN 2 BẢN TÀI KHOẢN</div>
+          <div class="opt-row" id="accountRow"></div>
         </div>
 
         <div class="opt-group">
-          <div class="eyebrow">2. CHỌN LOẠI TÀI KHOẢN (2 GÓI)</div>
-          <div class="opt-row" id="accountRow"></div>
+          <div class="eyebrow">2. CHỌN PHIÊN BẢN</div>
+          <div class="opt-row" id="editionRow"></div>
         </div>
 
         <div class="receipt" style="margin:14px 0;">
           <div class="receipt-row"><span>Game</span><b id="sumTitle" style="text-align:right;">-</b></div>
+          <div class="receipt-row"><span>Bản tài khoản</span><b id="sumAccount">-</b></div>
           <div class="receipt-row"><span>Phiên bản</span><b id="sumEdition">-</b></div>
-          <div class="receipt-row"><span>Loại tài khoản</span><b id="sumAccount">-</b></div>
           <div class="receipt-row total"><span>Thanh toán</span><span id="sumPrice">0đ</span></div>
         </div>
 
@@ -538,21 +595,20 @@
         <div class="guide-steps">
           <div class="guide-step"><div class="num">Bước 1</div>Đăng nhập tài khoản Steam shop cấp sau khi thanh toán.</div>
           <div class="guide-step"><div class="num">Bước 2</div>Tải game về máy (nên cài trên ổ SSD để load nhanh).</div>
-          <div class="guide-step"><div class="num">Bước 3</div>Với gói Offline: bật Steam Offline Mode trước khi vào game.</div>
-          <div class="guide-step"><div class="num">Bước 4</div>Với gói Online: nhắn Zalo 0789640063 để đổi Gmail chính chủ.</div>
+          <div class="guide-step"><div class="num">Bước 3</div>Bản Tài khoản Offline: bật Steam Offline Mode trước khi vào game.</div>
+          <div class="guide-step"><div class="num">Bước 4</div>Bản Online (Đổi Gmail): nhắn Zalo 0789640063 để đổi Gmail chính chủ.</div>
         </div>
       </div>
       <div id="dtab-reviews" class="dtab-pane">
         <div class="review-item"><b>Minh Quân</b> ⭐⭐⭐⭐⭐<br>Giao nhanh, hướng dẫn tận tình, chơi mượt ổn định.</div>
-        <div class="review-item"><b>Hoàng Anh</b> ⭐⭐⭐⭐⭐<br>Bản Việt hóa dễ cài, cấu hình ghi đúng thực tế.</div>
+        <div class="review-item"><b>Hoàng Anh</b> ⭐⭐⭐⭐⭐<br>Bản Việt Hoá dễ cài, cấu hình ghi đúng thực tế.</div>
       </div>
     </div>
 
     <div class="card">
       <div class="eyebrow">SYSTEM REQUIREMENTS</div>
       <h3 style="margin:4px 0;">Cấu hình hệ thống (PC)</h3>
-      <div style="font-size:12px;color:var(--muted);">Tự động hiển thị theo mức cấu hình mạnh / vừa / nhẹ của từng game.</div>
-      <div class="specs-grid" id="detailSpecs"></div>
+      <div id="detailSpecs" class="specs-grid"></div>
     </div>
   </div>
 </section>
@@ -573,9 +629,7 @@
     </div>
     <div class="card table-wrap">
       <table>
-        <thead>
-          <tr><th>Mã CK</th><th>Tài khoản</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th><th>Sao chép</th></tr>
-        </thead>
+        <thead><tr><th>Mã CK</th><th>Tài khoản</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th><th>Sao chép</th></tr></thead>
         <tbody id="topupTbody"></tbody>
       </table>
     </div>
@@ -590,9 +644,7 @@
     </div>
     <div class="card table-wrap">
       <table>
-        <thead>
-          <tr><th>Mã Bill</th><th>Game & Gói</th><th>Phiên bản</th><th>TK Steam</th><th>Thanh toán</th><th>Thời gian</th><th>Sao chép</th></tr>
-        </thead>
+        <thead><tr><th>Mã Bill</th><th>Game & Bản TK</th><th>Phiên bản</th><th>TK Steam</th><th>Thanh toán</th><th>Thời gian</th><th>Sao chép</th></tr></thead>
         <tbody id="billTbody"></tbody>
       </table>
     </div>
@@ -602,22 +654,14 @@
 <div class="modal-bg" id="loginModal">
   <div class="login-modal">
     <div class="lm-header">
-      <div class="brand" style="font-size:20px;">
-        <span class="brand-red">REDZONE</span> <span class="brand-white">GAMES</span>
-      </div>
+      <div class="brand" style="font-size:20px;"><span class="brand-red">REDZONE</span> <span class="brand-white">GAMES</span></div>
       <button class="lm-close" type="button" id="closeLoginModal">×</button>
     </div>
     <div class="lm-body">
       <h2>Đăng nhập</h2>
-      <p id="loginModalDesc">Đăng nhập để mua game bạn đã chọn. Key / tài khoản giao tự động ngay sau khi thanh toán.</p>
-
-      <button class="lm-provider lm-google" type="button" id="googleLoginBtn">
-        <span>G &nbsp; Tiếp tục với Google</span><span>→</span>
-      </button>
-      <button class="lm-provider lm-discord" type="button" id="discordLoginBtn">
-        <span>🎮 &nbsp; Tiếp tục với Discord</span><span>→</span>
-      </button>
-
+      <p id="loginModalDesc">Đăng nhập để mua game bạn đã chọn.</p>
+      <button class="lm-provider lm-google" type="button" id="googleLoginBtn"><span>G &nbsp; Tiếp tục với Google</span><span>→</span></button>
+      <button class="lm-provider lm-discord" type="button" id="discordLoginBtn"><span>🎮 &nbsp; Tiếp tục với Discord</span><span>→</span></button>
       <div class="lm-divider">hoặc đăng nhập nhanh bằng Email</div>
       <input class="lm-input" id="emailInput" type="email" placeholder="Nhập email của bạn (vd: you@gmail.com)">
       <button class="btn btn-green" style="width:100%;" type="button" id="emailLoginBtn">Đăng nhập / Tạo tài khoản</button>
@@ -628,8 +672,7 @@
 <div class="modal-bg" id="topupModal">
   <div class="dark-modal">
     <h3 style="margin:0 0 8px;">Nạp tiền vào tài khoản (VNĐ)</h3>
-    <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Nhập số tiền cần nạp và chuyển khoản đúng nội dung để được cộng tiền.</p>
-    <input id="topupAmountInput" type="number" min="10000" step="10000" value="50000" placeholder="Số tiền (VNĐ)">
+    <input id="topupAmountInput" type="number" min="10000" step="10000" value="50000">
     <div class="receipt">
       <div class="receipt-row"><span>Nội dung CK</span><b id="topupCodePreview" style="color:#7dd3fc;">RZ000000</b></div>
       <div class="receipt-row"><span>Hỗ trợ Zalo</span><b>0789640063</b></div>
@@ -663,170 +706,214 @@
 <footer>
   <div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
     <span>© 2026 <strong class="brand-red">REDZONE</strong> <strong class="brand-white">GAMES</strong></span>
-    <span>Zalo: 0789640063 • Hỗ trợ Steam Offline & Online</span>
+    <span>Zalo: 0789640063 • Hỗ trợ Tài khoản Offline & Online (Đổi Gmail)</span>
   </div>
 </footer>
 
 <script>
+  const steamShot = (appId, n) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/ss_${n}.600x338.jpg`;
+  const steamHeader = (appId) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/header.jpg`;
+
+  // 10 game — ưu tiên Việt Hoá lên đầu trang
   const GAMES = [
     {
       id: "onimusha-wots",
-      title: "Onimusha: Way of the Sword Premium Deluxe Edition",
+      title: "Onimusha: Way of the Sword (Việt Hoá)",
       category: "hanh-dong",
       hot: true,
       hasVietnamese: true,
-      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/2638890/header.jpg",
+      sold: 86,
+      oldPrice: 1890000,
+      discount: "-93%",
+      offlinePrice: 129000,
+      onlinePrice: 349000,
+      editions: ["Premium Deluxe Edition", "Standard Edition"],
       youtubeId: "dQw4w9WgXcQ",
-      desc: "Siêu phẩm hành động chặt chém samurai từ Capcom. Đắm chìm trong Kyoto u tối với cơ chế phản đòn linh hồn đặc trưng.",
-      offlinePrice: 59000,
-      onlinePrice: 299000,
+      gallery: [steamHeader(2638890), steamShot(2638890, 1), steamShot(2638890, 2), steamShot(2638890, 3)],
+      desc: "Siêu phẩm hành động chặt chém samurai từ Capcom (Việt Hoá). Đắm chìm trong Kyoto u tối với cơ chế phản đòn linh hồn.",
       specs: {
-        min: { os: "Windows 11", cpu: "Intel Core i5-8400 / AMD Ryzen 3 3100", ram: "16 GB RAM", gpu: "GeForce GTX 1660 (6GB) / Radeon RX 5500 XT (8GB)", dx: "Phiên bản 12", storage: "50 GB chỗ trống khả dụng", note: "Yêu cầu ổ cứng SSD" },
-        rec: { os: "Windows 11 (64-bit)", cpu: "Intel Core i5-12400F / AMD Ryzen 5 5600", ram: "16 GB RAM", gpu: "GeForce RTX 3060 (12GB) / Radeon RX 6700 XT", dx: "Phiên bản 12", storage: "50 GB chỗ trống khả dụng", note: "Nên dùng NVMe SSD" }
+        min: { os: "Windows 11", cpu: "i5-8400 / Ryzen 3 3100", ram: "16 GB", gpu: "GTX 1660 / RX 5500 XT", dx: "DX12", storage: "50 GB SSD", note: "Yêu cầu SSD" },
+        rec: { os: "Windows 11", cpu: "i5-12400F / Ryzen 5 5600", ram: "16 GB", gpu: "RTX 3060 / RX 6700 XT", dx: "DX12", storage: "50 GB NVMe", note: "Khuyến nghị 60 FPS+" }
       }
     },
     {
       id: "black-myth-wukong",
-      title: "Black Myth: Wukong",
+      title: "Black Myth: Wukong (Việt Hoá)",
       category: "nhap-vai",
       hot: true,
       hasVietnamese: true,
-      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
-      youtubeId: "pnSsgRJmsCc",
-      desc: "Nhập vai Thiên Mệnh Nhân trên hành trình Tây Du đầy thử thách với đồ họa Unreal Engine 5 đỉnh cao.",
+      sold: 312,
+      oldPrice: 1390000,
+      discount: "-96%",
       offlinePrice: 49000,
       onlinePrice: 349000,
+      editions: ["Digital Deluxe Edition", "Standard Edition"],
+      youtubeId: "pnSsgRJmsCc",
+      gallery: [steamHeader(2358720), steamShot(2358720, 1), steamShot(2358720, 2), steamShot(2358720, 3)],
+      desc: "Nhập vai Thiên Mệnh Nhân (Việt Hoá) trên hành trình Tây Du đồ họa Unreal Engine 5 đỉnh cao.",
       specs: {
-        min: { os: "Windows 10/11 (64-bit)", cpu: "Intel Core i5-8400 / AMD Ryzen 5 1600", ram: "16 GB RAM", gpu: "GTX 1060 6GB / RX 580 8GB", dx: "Phiên bản 11", storage: "130 GB chỗ trống khả dụng", note: "Khuyến nghị SSD" },
-        rec: { os: "Windows 10/11 (64-bit)", cpu: "Intel Core i7-9700 / AMD Ryzen 5 5500", ram: "16 GB RAM", gpu: "RTX 2060 / RX 5700 XT", dx: "Phiên bản 12", storage: "130 GB chỗ trống khả dụng", note: "Bắt buộc SSD để load mượt" }
+        min: { os: "Windows 10/11", cpu: "i5-8400 / Ryzen 5 1600", ram: "16 GB", gpu: "GTX 1060 / RX 580", dx: "DX11", storage: "130 GB SSD", note: "Khuyến nghị SSD" },
+        rec: { os: "Windows 10/11", cpu: "i7-9700 / Ryzen 5 5500", ram: "16 GB", gpu: "RTX 2060 / RX 5700 XT", dx: "DX12", storage: "130 GB SSD", note: "Bắt buộc SSD" }
       }
     },
     {
       id: "elden-ring",
-      title: "ELDEN RING",
+      title: "ELDEN RING (Việt Hoá)",
       category: "nhap-vai",
       hot: true,
       hasVietnamese: true,
-      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
-      youtubeId: "E3Huy2cdih0",
-      desc: "Tuyệt tác thế giới mở soulslike từ FromSoftware với hàng trăm vũ khí, phép thuật và boss huyền thoại.",
+      sold: 274,
+      oldPrice: 1290000,
+      discount: "-97%",
       offlinePrice: 39000,
       onlinePrice: 289000,
+      editions: ["Game of the Year", "Standard Edition"],
+      youtubeId: "E3Huy2cdih0",
+      gallery: [steamHeader(1245620), steamShot(1245620, 1), steamShot(1245620, 2), steamShot(1245620, 3)],
+      desc: "Tuyệt tác thế giới mở soulslike từ FromSoftware đã tích hợp bản Việt Hoá hoàn chỉnh.",
       specs: {
-        min: { os: "Windows 10", cpu: "Intel Core i5-8400 / AMD Ryzen 3 3300X", ram: "12 GB RAM", gpu: "GTX 1060 3GB / RX 580 4GB", dx: "Phiên bản 12", storage: "60 GB chỗ trống khả dụng", note: "Khuyến nghị SSD" },
-        rec: { os: "Windows 10/11", cpu: "Intel Core i7-8700K / AMD Ryzen 5 3600X", ram: "16 GB RAM", gpu: "GTX 1070 8GB / RX Vega 56 8GB", dx: "Phiên bản 12", storage: "60 GB chỗ trống khả dụng", note: "Nên dùng SSD" }
+        min: { os: "Windows 10", cpu: "i5-8400 / Ryzen 3 3300X", ram: "12 GB", gpu: "GTX 1060 / RX 580", dx: "DX12", storage: "60 GB SSD", note: "Nên dùng SSD" },
+        rec: { os: "Windows 10/11", cpu: "i7-8700K / Ryzen 5 3600X", ram: "16 GB", gpu: "GTX 1070 / Vega 56", dx: "DX12", storage: "60 GB SSD", note: "Mượt 60 FPS" }
       }
     },
     {
       id: "cyberpunk-2077",
-      title: "Cyberpunk 2077",
+      title: "Cyberpunk 2077 (Việt Hoá)",
       category: "the-gioi-mo",
       hot: true,
       hasVietnamese: true,
-      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
-      youtubeId: "8X2kIfS6fb8",
-      desc: "Hóa thân thành V tại Night City rực rỡ ánh đèn neon, cốt truyện điện ảnh và lối chơi tự do.",
+      sold: 195,
+      oldPrice: 1190000,
+      discount: "-96%",
       offlinePrice: 45000,
       onlinePrice: 299000,
+      editions: ["Ultimate Edition", "Standard Edition"],
+      youtubeId: "8X2kIfS6fb8",
+      gallery: [steamHeader(1091500), steamShot(1091500, 1), steamShot(1091500, 2), steamShot(1091500, 3)],
+      desc: "Hóa thân thành V tại Night City với bản Việt Hoá cốt truyện & hội thoại đầy đủ.",
       specs: {
-        min: { os: "Windows 10 (64-bit)", cpu: "Intel Core i7-6700 / AMD Ryzen 5 1600", ram: "12 GB RAM", gpu: "GTX 1060 6GB / RX 580 8GB", dx: "Phiên bản 12", storage: "70 GB chỗ trống khả dụng", note: "Yêu cầu SSD" },
-        rec: { os: "Windows 10/11 (64-bit)", cpu: "Intel Core i7-12700 / AMD Ryzen 7 7800X3D", ram: "16 GB RAM", gpu: "RTX 2060 Super / RX 5700 XT", dx: "Phiên bản 12", storage: "70 GB chỗ trống khả dụng", note: "Khuyến nghị NVMe SSD" }
+        min: { os: "Windows 10", cpu: "i7-6700 / Ryzen 5 1600", ram: "12 GB", gpu: "GTX 1060 / RX 580", dx: "DX12", storage: "70 GB SSD", note: "Yêu cầu SSD" },
+        rec: { os: "Windows 10/11", cpu: "i7-12700 / Ryzen 7 7800X3D", ram: "16 GB", gpu: "RTX 2060 Super", dx: "DX12", storage: "70 GB NVMe", note: "Hỗ trợ DLSS" }
       }
     },
     {
       id: "red-dead-redemption-2",
-      title: "Red Dead Redemption 2",
+      title: "Red Dead Redemption 2 (Việt Hoá)",
       category: "the-gioi-mo",
       hot: true,
       hasVietnamese: true,
-      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-      youtubeId: "gmA6MrX81z4",
-      desc: "Hành trình cao bồi miền Tây hoang dã chân thực bậc nhất lịch sử game thế giới mở.",
+      sold: 410,
+      oldPrice: 1350000,
+      discount: "-97%",
       offlinePrice: 45000,
       onlinePrice: 279000,
+      editions: ["Ultimate Edition", "Standard Edition"],
+      youtubeId: "gmA6MrX81z4",
+      gallery: [steamHeader(1174180), steamShot(1174180, 1), steamShot(1174180, 2), steamShot(1174180, 3)],
+      desc: "Hành trình cao bồi miền Tây hoang dã chân thực, kèm Việt Hoá dễ cài đặt.",
       specs: {
-        min: { os: "Windows 10 (64-bit)", cpu: "Intel Core i5-2500K / AMD FX-6300", ram: "8 GB RAM", gpu: "GTX 770 2GB / Radeon R9 280 3GB", dx: "Phiên bản 11", storage: "150 GB chỗ trống khả dụng", note: "Khuyến nghị SSD" },
-        rec: { os: "Windows 10/11 (64-bit)", cpu: "Intel Core i7-4770K / AMD Ryzen 5 1500X", ram: "12 GB RAM", gpu: "GTX 1060 6GB / RX 480 4GB", dx: "Phiên bản 12", storage: "150 GB chỗ trống khả dụng", note: "Nên dùng SSD" }
-      }
-    },
-    {
-      id: "silent-hill-2",
-      title: "SILENT HILL 2",
-      category: "kinh-di",
-      hot: false,
-      hasVietnamese: true,
-      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/2124490/header.jpg",
-      youtubeId: "pyC_qiW_4ZY",
-      desc: "Kiệt tác kinh dị tâm lý trở lại với đồ họa Unreal Engine 5 u ám và âm thanh rợn người.",
-      offlinePrice: 45000,
-      onlinePrice: 259000,
-      specs: {
-        min: { os: "Windows 10 (64-bit)", cpu: "Intel Core i7-6700K / AMD Ryzen 5 3600", ram: "16 GB RAM", gpu: "GTX 1070 Ti / RX 5700", dx: "Phiên bản 12", storage: "50 GB chỗ trống khả dụng", note: "Yêu cầu SSD" },
-        rec: { os: "Windows 11 (64-bit)", cpu: "Intel Core i7-8700K / AMD Ryzen 5 5600X", ram: "16 GB RAM", gpu: "RTX 2080 / RX 6800XT", dx: "Phiên bản 12", storage: "50 GB chỗ trống khả dụng", note: "Khuyến nghị SSD" }
-      }
-    },
-    {
-      id: "god-of-war",
-      title: "God of War",
-      category: "hanh-dong",
-      hot: false,
-      hasVietnamese: true,
-      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg",
-      youtubeId: "K0u_kAWLJOA",
-      desc: "Kratos cùng con trai Atreus bước vào thế giới thần thoại Bắc Âu đầy cảm xúc và trận chiến mãn nhãn.",
-      offlinePrice: 35000,
-      onlinePrice: 239000,
-      specs: {
-        min: { os: "Windows 10 (64-bit)", cpu: "Intel i5-2500k / AMD Ryzen 3 1200", ram: "8 GB RAM", gpu: "GTX 960 4GB / R9 290X 4GB", dx: "Phiên bản 11", storage: "70 GB chỗ trống khả dụng", note: "Khuyến nghị SSD" },
-        rec: { os: "Windows 10/11 (64-bit)", cpu: "Intel i5-6600k / AMD Ryzen 5 2400 G", ram: "8 GB RAM", gpu: "GTX 1060 6GB / RX 570 4GB", dx: "Phiên bản 11", storage: "70 GB chỗ trống khả dụng", note: "Nên dùng SSD" }
+        min: { os: "Windows 10", cpu: "i5-2500K / FX-6300", ram: "8 GB", gpu: "GTX 770 / R9 280", dx: "DX11", storage: "150 GB", note: "Khuyến nghị SSD" },
+        rec: { os: "Windows 10/11", cpu: "i7-4770K / Ryzen 5 1500X", ram: "12 GB", gpu: "GTX 1060 / RX 480", dx: "DX12", storage: "150 GB SSD", note: "Ổn định" }
       }
     },
     {
       id: "ghost-of-tsushima",
-      title: "Ghost of Tsushima DIRECTOR'S CUT",
+      title: "Ghost of Tsushima DIRECTOR'S CUT (Việt Hoá)",
       category: "hanh-dong",
       hot: true,
       hasVietnamese: true,
-      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/header.jpg",
-      youtubeId: "A5gVt028Hww",
-      desc: "Hóa thân thành Jin Sakai bảo vệ đảo Tsushima bằng kiếm thuật Samurai và kỹ năng ám sát Ghost.",
+      sold: 228,
+      oldPrice: 1290000,
+      discount: "-96%",
       offlinePrice: 49000,
       onlinePrice: 299000,
+      editions: ["Director's Cut", "Standard Edition"],
+      youtubeId: "A5gVt028Hww",
+      gallery: [steamHeader(2215430), steamShot(2215430, 1), steamShot(2215430, 2), steamShot(2215430, 3)],
+      desc: "Hóa thân thành Jin Sakai bảo vệ đảo Tsushima, có bản Việt Hoá.",
       specs: {
-        min: { os: "Windows 10 (64-bit)", cpu: "Intel Core i3-7100 / AMD Ryzen 3 1200", ram: "8 GB RAM", gpu: "GTX 960 / RX 5500 XT", dx: "Phiên bản 12", storage: "75 GB chỗ trống khả dụng", note: "Khuyến nghị SSD" },
-        rec: { os: "Windows 10/11 (64-bit)", cpu: "Intel Core i5-8600 / AMD Ryzen 5 3600", ram: "16 GB RAM", gpu: "RTX 2060 / RX 5600 XT", dx: "Phiên bản 12", storage: "75 GB chỗ trống khả dụng", note: "Yêu cầu SSD" }
+        min: { os: "Windows 10", cpu: "i3-7100 / Ryzen 3 1200", ram: "8 GB", gpu: "GTX 960 / RX 5500 XT", dx: "DX12", storage: "75 GB", note: "Nên dùng SSD" },
+        rec: { os: "Windows 10/11", cpu: "i5-8600 / Ryzen 5 3600", ram: "16 GB", gpu: "RTX 2060 / RX 5600 XT", dx: "DX12", storage: "75 GB SSD", note: "Yêu cầu SSD" }
+      }
+    },
+    {
+      id: "silent-hill-2",
+      title: "SILENT HILL 2 (Việt Hoá)",
+      category: "kinh-di",
+      hot: false,
+      hasVietnamese: true,
+      sold: 134,
+      oldPrice: 1250000,
+      discount: "-96%",
+      offlinePrice: 45000,
+      onlinePrice: 259000,
+      editions: ["Deluxe Edition", "Standard Edition"],
+      youtubeId: "pyC_qiW_4ZY",
+      gallery: [steamHeader(2124490), steamShot(2124490, 1), steamShot(2124490, 2), steamShot(2124490, 3)],
+      desc: "Kiệt tác kinh dị tâm lý trở lại với đồ họa Unreal Engine 5 và Việt Hoá.",
+      specs: {
+        min: { os: "Windows 10", cpu: "i7-6700K / Ryzen 5 3600", ram: "16 GB", gpu: "GTX 1070 Ti", dx: "DX12", storage: "50 GB SSD", note: "Yêu cầu SSD" },
+        rec: { os: "Windows 11", cpu: "i7-8700K / Ryzen 5 5600X", ram: "16 GB", gpu: "RTX 2080", dx: "DX12", storage: "50 GB SSD", note: "Nên dùng tai nghe" }
+      }
+    },
+    {
+      id: "god-of-war",
+      title: "God of War (Việt Hoá)",
+      category: "hanh-dong",
+      hot: false,
+      hasVietnamese: true,
+      sold: 360,
+      oldPrice: 1090000,
+      discount: "-97%",
+      offlinePrice: 35000,
+      onlinePrice: 239000,
+      editions: ["PC Edition", "Standard Edition"],
+      youtubeId: "K0u_kAWLJOA",
+      gallery: [steamHeader(1593500), steamShot(1593500, 1), steamShot(1593500, 2), steamShot(1593500, 3)],
+      desc: "Kratos cùng Atreus bước vào thần thoại Bắc Âu, kèm Việt Hoá.",
+      specs: {
+        min: { os: "Windows 10", cpu: "i5-2500k / Ryzen 3 1200", ram: "8 GB", gpu: "GTX 960", dx: "DX11", storage: "70 GB", note: "Khuyến nghị SSD" },
+        rec: { os: "Windows 10/11", cpu: "i5-6600k / Ryzen 5 2400G", ram: "8 GB", gpu: "GTX 1060", dx: "DX11", storage: "70 GB SSD", note: "Mượt" }
       }
     },
     {
       id: "hogwarts-legacy",
-      title: "Hogwarts Legacy",
+      title: "Hogwarts Legacy (Việt Hoá)",
       category: "nhap-vai",
       hot: false,
       hasVietnamese: true,
-      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/header.jpg",
-      youtubeId: "1O6Qstncpnc",
-      desc: "Khám phá lâu đài Hogwarts thế kỷ 19, học phép thuật và tự viết nên câu chuyện phù thủy của bạn.",
+      sold: 172,
+      oldPrice: 1290000,
+      discount: "-97%",
       offlinePrice: 39000,
       onlinePrice: 249000,
+      editions: ["Deluxe Edition", "Standard Edition"],
+      youtubeId: "1O6Qstncpnc",
+      gallery: [steamHeader(990080), steamShot(990080, 1), steamShot(990080, 2), steamShot(990080, 3)],
+      desc: "Khám phá lâu đài Hogwarts thế kỷ 19 với bản Việt Hoá.",
       specs: {
-        min: { os: "Windows 10 (64-bit)", cpu: "Intel Core i5-6600 / AMD Ryzen 5 1400", ram: "16 GB RAM", gpu: "GTX 960 4GB / RX 470 4GB", dx: "Phiên bản 12", storage: "85 GB chỗ trống khả dụng", note: "Yêu cầu SSD" },
-        rec: { os: "Windows 10/11 (64-bit)", cpu: "Intel Core i7-8700 / AMD Ryzen 5 3600", ram: "16 GB RAM", gpu: "GTX 1080 Ti / RX 5700 XT", dx: "Phiên bản 12", storage: "85 GB chỗ trống khả dụng", note: "Khuyến nghị SSD" }
+        min: { os: "Windows 10", cpu: "i5-6600 / Ryzen 5 1400", ram: "16 GB", gpu: "GTX 960", dx: "DX12", storage: "85 GB SSD", note: "Yêu cầu SSD" },
+        rec: { os: "Windows 10/11", cpu: "i7-8700 / Ryzen 5 3600", ram: "16 GB", gpu: "GTX 1080 Ti", dx: "DX12", storage: "85 GB SSD", note: "Khuyến nghị SSD" }
       }
     },
     {
       id: "stardew-valley",
-      title: "Stardew Valley",
+      title: "Stardew Valley (Việt Hoá)",
       category: "thu-gian",
       hot: false,
       hasVietnamese: true,
-      cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg",
-      youtubeId: "ot7uXNQskhs",
-      desc: "Game nông trại thư giãn nhẹ nhàng, phù hợp từ laptop văn phòng đến PC gaming.",
+      sold: 520,
+      oldPrice: 165000,
+      discount: "-88%",
       offlinePrice: 19000,
       onlinePrice: 99000,
+      editions: ["Standard Edition", "Complete Pack"],
+      youtubeId: "ot7uXNQskhs",
+      gallery: [steamHeader(413150), steamShot(413150, 1), steamShot(413150, 2), steamShot(413150, 3)],
+      desc: "Game nông trại thư giãn nhẹ nhàng, máy yếu chạy mượt.",
       specs: {
-        min: { os: "Windows Vista hoặc mới hơn", cpu: "2 GHz", ram: "2 GB RAM", gpu: "256 MB VRAM, Shader Model 3.0+", dx: "Phiên bản 10", storage: "500 MB chỗ trống khả dụng", note: "Chạy mượt trên máy yếu" },
-        rec: { os: "Windows 10/11", cpu: "Intel Core i3 trở lên", ram: "4 GB RAM", gpu: "Onboard / rời cơ bản", dx: "Phiên bản 11", storage: "1 GB chỗ trống khả dụng", note: "Không yêu cầu SSD" }
+        min: { os: "Windows Vista+", cpu: "2 GHz", ram: "2 GB", gpu: "256 MB VRAM", dx: "DX10", storage: "500 MB", note: "Máy yếu chạy tốt" },
+        rec: { os: "Windows 10/11", cpu: "Intel i3+", ram: "4 GB", gpu: "Onboard / rời", dx: "DX11", storage: "1 GB", note: "Không cần SSD" }
       }
     }
   ];
@@ -839,16 +926,12 @@
   function makeFallbackCover(title) {
     const safe = String(title || "REDZONE GAMES").replace(/[<>&"']/g, "").slice(0, 28);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#0f172a"/>
-          <stop offset="55%" stop-color="#1e293b"/>
-          <stop offset="100%" stop-color="#450a0a"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/><stop offset="55%" stop-color="#1e293b"/><stop offset="100%" stop-color="#450a0a"/>
+      </linearGradient></defs>
       <rect width="640" height="360" fill="url(#g)"/>
       <text x="50%" y="45%" fill="#ff3b3b" font-family="Arial,sans-serif" font-size="22" font-weight="900" text-anchor="middle">REDZONE GAMES</text>
-      <text x="50%" y="59%" fill="#f8fafc" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">${safe}</text>
+      <text x="50%" y="59%" fill="#f8fafc" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle">${safe}</text>
     </svg>`;
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
@@ -871,9 +954,10 @@
     topups: JSON.parse(localStorage.getItem("rz_topups") || "[]"),
     bills: JSON.parse(localStorage.getItem("rz_bills") || "[]"),
     currentGame: GAMES[0],
-    edition: "Bản Việt Hóa",
-    accountType: "Offline",
-    mediaMode: "cover",
+    accountType: "Tài khoản Offline",
+    edition: GAMES[0].editions[0],
+    mediaMode: "gallery",
+    galleryIdx: 0,
     pendingBuy: false
   };
 
@@ -900,9 +984,7 @@
     if (id === "billsPage") renderBills();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-  document.querySelectorAll("[data-route]").forEach(el => {
-    el.addEventListener("click", () => showPage(el.dataset.route + "Page"));
-  });
+  document.querySelectorAll("[data-route]").forEach(el => el.addEventListener("click", () => showPage(el.dataset.route + "Page")));
   document.getElementById("brandHomeLink").onclick = () => showPage("storePage");
   document.getElementById("backToStoreBtn").onclick = () => showPage("storePage");
   document.getElementById("navSupportLink").onclick = () => showPage("storePage");
@@ -911,17 +993,30 @@
     const g = GAMES[0];
     document.getElementById("spotlightCard").innerHTML = `
       <div class="spotlight-media" onclick="openGame('${g.id}')">
-        <img src="${g.cover}" alt="${g.title}" referrerpolicy="no-referrer"
+        <img src="${g.gallery[0]}" alt="${g.title}" referrerpolicy="no-referrer"
              onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />
       </div>
       <div class="spotlight-body">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <h3 style="margin:0;font-size:17px;">${g.title}</h3>
-          <span class="badge vh">VIỆT HÓA</span>
+          <span class="badge ready">⚡ Sẵn sàng</span>
         </div>
-        <p style="font-size:13px;color:#cbd5e1;margin:8px 0 12px;">Offline: <b>${formatVnd(g.offlinePrice)}</b> • Online đổi Gmail: <b>${formatVnd(g.onlinePrice)}</b></p>
-        <button class="btn btn-green btn-sm" type="button" onclick="openGame('${g.id}')">Xem Trailer & Chọn gói →</button>
+        <p style="font-size:13px;color:#cbd5e1;margin:8px 0 12px;">Offline: <b>${formatVnd(g.offlinePrice)}</b> • Online (Đổi Gmail): <b>${formatVnd(g.onlinePrice)}</b></p>
+        <button class="btn btn-green btn-sm" type="button" onclick="openGame('${g.id}')">Xem ảnh lướt & Chọn bản →</button>
       </div>`;
+  }
+
+  function renderQuickStrip() {
+    document.getElementById("quickStrip").innerHTML = GAMES.map(g => `
+      <div class="quick-slide" onclick="openGame('${g.id}')">
+        <img src="${g.gallery[1] || g.gallery[0]}" alt="${g.title}" loading="lazy" referrerpolicy="no-referrer"
+             onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />
+        <div class="meta">
+          <div class="t">${g.title}</div>
+          <div class="s">⚡ Sẵn sàng • ${formatVnd(g.offlinePrice)}</div>
+        </div>
+      </div>
+    `).join("");
   }
 
   function renderCatalog() {
@@ -937,27 +1032,33 @@
       if (vh === "en" && g.hasVietnamese) return false;
       return true;
     });
+
     if (sort === "asc") list.sort((a, b) => a.offlinePrice - b.offlinePrice);
-    if (sort === "desc") list.sort((a, b) => b.offlinePrice - a.offlinePrice);
+    else if (sort === "desc") list.sort((a, b) => b.offlinePrice - a.offlinePrice);
+    else list.sort((a, b) => (b.hasVietnamese ? 1 : 0) - (a.hasVietnamese ? 1 : 0));
 
     document.getElementById("gameCount").textContent = `${list.length} game`;
     document.getElementById("gameGrid").innerHTML = list.map(g => `
       <div class="game" onclick="openGame('${g.id}')">
         <div class="cover-wrap">
           <div class="media-badges">
+            ${g.hasVietnamese ? '<span class="badge vh">VIỆT HOÁ</span>' : ''}
             ${g.hot ? '<span class="badge hot">HOT</span>' : ''}
-            ${g.hasVietnamese ? '<span class="badge vh">VIỆT HÓA</span>' : ''}
-            <span class="badge off">2 GÓI</span>
           </div>
-          <img src="${g.cover}" alt="${g.title}" loading="lazy" referrerpolicy="no-referrer"
+          <img src="${g.gallery[0]}" alt="${g.title}" loading="lazy" referrerpolicy="no-referrer"
                onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />
         </div>
         <div class="game-body">
           <h3>${g.title}</h3>
-          <p>${g.desc}</p>
+          <div class="ready-line"><span>⚡ Sẵn sàng</span><span class="ready-sub">Đã bán ${g.sold}</span></div>
+          <div class="price-row-card">
+            <span class="price-main">${formatVnd(g.offlinePrice)}</span>
+            <span class="price-old">${formatVnd(g.oldPrice)}</span>
+            <span class="price-off">${g.discount}</span>
+          </div>
           <div class="price-box-inline">
-            <span style="color:#cbd5e1;font-weight:700;">Offline từ</span>
-            <span class="price-val">${formatVnd(g.offlinePrice)}</span>
+            <span style="color:#cbd5e1;font-weight:700;">Online đổi Gmail</span>
+            <span class="price-val">${formatVnd(g.onlinePrice)}</span>
           </div>
         </div>
       </div>
@@ -974,17 +1075,20 @@
     const g = GAMES.find(x => x.id === id);
     if (!g) return;
     state.currentGame = g;
-    state.edition = g.hasVietnamese ? "Bản Việt Hóa" : "Bản Gốc Steam";
-    state.accountType = "Offline";
-    state.mediaMode = "cover";
+    state.accountType = "Tài khoản Offline";
+    state.edition = g.editions[0];
+    state.mediaMode = "gallery";
+    state.galleryIdx = 0;
 
     document.getElementById("detailBreadcrumb").textContent = g.title;
     document.getElementById("detailTitle").textContent = g.title;
     document.getElementById("detailDesc").textContent = g.desc;
+    document.getElementById("detailSold").textContent = String(g.sold);
     document.getElementById("dtab-desc").innerHTML = `<p style="margin:0;">${g.desc}</p>`;
     document.getElementById("detailBadges").innerHTML = `
+      <span class="badge ready">⚡ Sẵn sàng • Giao ngay 24/7</span>
+      ${g.hasVietnamese ? '<span class="badge vh">VIỆT HOÁ</span>' : ''}
       ${g.hot ? '<span class="badge hot">HOT</span>' : ''}
-      ${g.hasVietnamese ? '<span class="badge vh">VIỆT HÓA</span>' : ''}
     `;
 
     renderDetailMedia();
@@ -999,13 +1103,31 @@
     if (state.mediaMode === "trailer" && g.youtubeId) {
       box.innerHTML = `<iframe src="https://www.youtube.com/embed/${g.youtubeId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
     } else {
-      box.innerHTML = `<img src="${g.cover}" alt="${g.title}" referrerpolicy="no-referrer"
+      const imgSrc = g.gallery[state.galleryIdx] || g.gallery[0];
+      box.innerHTML = `<img src="${imgSrc}" alt="${g.title}" referrerpolicy="no-referrer"
         onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />`;
     }
-    document.getElementById("tabCoverBtn").classList.toggle("active", state.mediaMode === "cover");
+
+    document.getElementById("detailThumbStrip").innerHTML = g.gallery.map((src, i) => `
+      <div class="thumb-item ${state.mediaMode === 'gallery' && state.galleryIdx === i ? 'active' : ''}"
+           onclick="pickGallery(${i})">
+        <img src="${src}" alt="Ảnh ${i + 1}" referrerpolicy="no-referrer"
+             onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />
+        <div class="thumb-tag">Ảnh ${i + 1}</div>
+      </div>
+    `).join("") + `
+      <div class="thumb-item ${state.mediaMode === 'trailer' ? 'active' : ''}" onclick="pickTrailer()">
+        <img src="${g.gallery[0]}" alt="Trailer" referrerpolicy="no-referrer" />
+        <div class="thumb-tag">▶ TRAILER</div>
+      </div>
+    `;
+
+    document.getElementById("tabGalleryBtn").classList.toggle("active", state.mediaMode === "gallery");
     document.getElementById("tabTrailerBtn").classList.toggle("active", state.mediaMode === "trailer");
   }
-  document.getElementById("tabCoverBtn").onclick = () => { state.mediaMode = "cover"; renderDetailMedia(); };
+  window.pickGallery = (i) => { state.mediaMode = "gallery"; state.galleryIdx = i; renderDetailMedia(); };
+  window.pickTrailer = () => { state.mediaMode = "trailer"; renderDetailMedia(); };
+  document.getElementById("tabGalleryBtn").onclick = () => { state.mediaMode = "gallery"; renderDetailMedia(); };
   document.getElementById("tabTrailerBtn").onclick = () => { state.mediaMode = "trailer"; renderDetailMedia(); };
 
   document.querySelectorAll(".dtab-btn").forEach(btn => {
@@ -1020,12 +1142,12 @@
   function renderDetailSpecs(specs) {
     const rowHtml = (s) => `
       <div class="spec-row"><span class="k">HĐH</span><span class="v">${s.os}</span></div>
-      <div class="spec-row"><span class="k">BỘ XỬ LÝ</span><span class="v">${s.cpu}</span></div>
-      <div class="spec-row"><span class="k">BỘ NHỚ</span><span class="v">${s.ram}</span></div>
-      <div class="spec-row"><span class="k">ĐỒ HỌA</span><span class="v">${s.gpu}</span></div>
-      <div class="spec-row"><span class="k">DIRECTX</span><span class="v">${s.dx}</span></div>
-      <div class="spec-row"><span class="k">LƯU TRỮ</span><span class="v">${s.storage}</span></div>
-      <div class="spec-row"><span class="k">GHI CHÚ THÊM</span><span class="v">${s.note}</span></div>
+      <div class="spec-row"><span class="k">CPU</span><span class="v">${s.cpu}</span></div>
+      <div class="spec-row"><span class="k">RAM</span><span class="v">${s.ram}</span></div>
+      <div class="spec-row"><span class="k">GPU</span><span class="v">${s.gpu}</span></div>
+      <div class="spec-row"><span class="k">DirectX</span><span class="v">${s.dx}</span></div>
+      <div class="spec-row"><span class="k">Lưu trữ</span><span class="v">${s.storage}</span></div>
+      <div class="spec-row"><span class="k">Ghi chú</span><span class="v">${s.note}</span></div>
     `;
     document.getElementById("detailSpecs").innerHTML = `
       <div class="spec-box"><h4>Tối thiểu</h4>${rowHtml(specs.min)}</div>
@@ -1035,35 +1157,34 @@
 
   function renderDetailOptions() {
     const g = state.currentGame;
-    const editions = g.hasVietnamese ? ["Bản Gốc Steam", "Bản Việt Hóa"] : ["Bản Gốc Steam"];
-    document.getElementById("editionRow").innerHTML = editions.map(ed => `
-      <button type="button" class="opt-card ${state.edition === ed ? 'selected' : ''}" onclick="selectEdition('${ed}')">
-        <div class="name">${ed}</div>
-        <div class="sub">${ed.includes('Việt') ? 'Kèm hướng dẫn Việt hóa' : 'Nguyên bản Steam'}</div>
-      </button>
-    `).join("");
-
     document.getElementById("accountRow").innerHTML = `
-      <button type="button" class="opt-card ${state.accountType === 'Offline' ? 'selected' : ''}" onclick="selectAccount('Offline')">
+      <button type="button" class="opt-card ${state.accountType === 'Tài khoản Offline' ? 'selected' : ''}" onclick="selectAccount('Tài khoản Offline')">
         <div class="name">Tài khoản Offline</div>
         <div class="sub">Chơi offline ổn định</div>
         <div class="price">${formatVnd(g.offlinePrice)}</div>
       </button>
       <button type="button" class="opt-card ${state.accountType === 'Online (Đổi Gmail)' ? 'selected' : ''}" onclick="selectAccount('Online (Đổi Gmail)')">
-        <div class="name">Tài khoản Online</div>
-        <div class="sub">Đổi Gmail chính chủ</div>
+        <div class="name">Online (Đổi Gmail)</div>
+        <div class="sub">Chính chủ, đổi Gmail</div>
         <div class="price">${formatVnd(g.onlinePrice)}</div>
       </button>
     `;
 
-    const price = state.accountType === "Offline" ? g.offlinePrice : g.onlinePrice;
+    document.getElementById("editionRow").innerHTML = g.editions.map(ed => `
+      <button type="button" class="opt-card ${state.edition === ed ? 'selected' : ''}" onclick="selectEdition('${ed.replace(/'/g, "\\'")}')">
+        <div class="name">${ed}</div>
+        <div class="sub">⚡ Sẵn sàng</div>
+      </button>
+    `).join("");
+
+    const price = state.accountType === "Tài khoản Offline" ? g.offlinePrice : g.onlinePrice;
     document.getElementById("sumTitle").textContent = g.title;
-    document.getElementById("sumEdition").textContent = state.edition;
     document.getElementById("sumAccount").textContent = state.accountType;
+    document.getElementById("sumEdition").textContent = state.edition;
     document.getElementById("sumPrice").textContent = formatVnd(price);
   }
-  window.selectEdition = (ed) => { state.edition = ed; renderDetailOptions(); };
   window.selectAccount = (acc) => { state.accountType = acc; renderDetailOptions(); };
+  window.selectEdition = (ed) => { state.edition = ed; renderDetailOptions(); };
 
   const loginModal = document.getElementById("loginModal");
   const buyModal = document.getElementById("buyModal");
@@ -1073,7 +1194,7 @@
     state.pendingBuy = forBuy;
     const g = state.currentGame;
     document.getElementById("loginModalDesc").innerHTML = forBuy
-      ? `Đăng nhập để mua <b>${g.title}</b> (${state.edition} • ${state.accountType}). Key / tài khoản giao tự động ngay sau khi thanh toán.`
+      ? `Đăng nhập để mua <b>${g.title}</b> (${state.accountType} • ${state.edition}).`
       : `Đăng nhập vào <b>REDZONE GAMES</b> để quản lý số dư VNĐ và lịch sử mua hàng.`;
     loginModal.classList.add("open");
   }
@@ -1083,10 +1204,7 @@
     saveState();
     loginModal.classList.remove("open");
     toast(`Xin chào ${name}!`);
-    if (state.pendingBuy) {
-      state.pendingBuy = false;
-      openBuyModal();
-    }
+    if (state.pendingBuy) { state.pendingBuy = false; openBuyModal(); }
   }
 
   document.getElementById("authBtn").onclick = () => {
@@ -1104,12 +1222,12 @@
 
   function openBuyModal() {
     const g = state.currentGame;
-    const price = state.accountType === "Offline" ? g.offlinePrice : g.onlinePrice;
+    const price = state.accountType === "Tài khoản Offline" ? g.offlinePrice : g.onlinePrice;
     document.getElementById("buyReceipt").innerHTML = `
       <div class="receipt-row"><span>Game</span><b>${g.title}</b></div>
+      <div class="receipt-row"><span>Bản TK</span><b>${state.accountType}</b></div>
       <div class="receipt-row"><span>Phiên bản</span><b>${state.edition}</b></div>
-      <div class="receipt-row"><span>Gói TK</span><b>${state.accountType}</b></div>
-      <div class="receipt-row"><span>Số dư hiện tại</span><b>${formatVnd(state.balance)}</b></div>
+      <div class="receipt-row"><span>Số dư</span><b>${formatVnd(state.balance)}</b></div>
       <div class="receipt-row total"><span>Tổng thanh toán</span><span>${formatVnd(price)}</span></div>
     `;
     buyModal.classList.add("open");
@@ -1121,7 +1239,7 @@
   document.getElementById("closeBuyModal").onclick = () => buyModal.classList.remove("open");
   document.getElementById("confirmBuyBtn").onclick = () => {
     const g = state.currentGame;
-    const price = state.accountType === "Offline" ? g.offlinePrice : g.onlinePrice;
+    const price = state.accountType === "Tài khoản Offline" ? g.offlinePrice : g.onlinePrice;
     if (state.balance < price) {
       buyModal.classList.remove("open");
       toast("Số dư chưa đủ, vui lòng nạp thêm tiền!");
@@ -1133,9 +1251,9 @@
     state.bills.unshift({
       code,
       title: g.title,
-      edition: state.edition,
       accountType: state.accountType,
-      steamInfo: state.accountType === "Offline" ? "rz_off_" + Math.floor(100 + Math.random() * 900) : "Đổi Gmail qua Zalo 0789640063",
+      edition: state.edition,
+      steamInfo: state.accountType === "Tài khoản Offline" ? "rz_off_" + Math.floor(100 + Math.random() * 900) : "Đổi Gmail qua Zalo 0789640063",
       price,
       time: new Date().toLocaleString("vi-VN")
     });
@@ -1186,8 +1304,7 @@
     }
     tbody.innerHTML = list.map(t => `
       <tr>
-        <td><b>${t.code}</b></td>
-        <td>${t.user}</td>
+        <td><b>${t.code}</b></td><td>${t.user}</td>
         <td style="color:#4ade80;font-weight:800;">${formatVnd(t.amount)}</td>
         <td class="${t.status === 'Thành công' ? 'status-ok' : 'status-wait'}">${t.status}</td>
         <td>${t.time}</td>
@@ -1206,8 +1323,7 @@
       <tr>
         <td><b>${b.code}</b></td>
         <td>${b.title}<br><small style="color:var(--muted);">${b.accountType}</small></td>
-        <td>${b.edition}</td>
-        <td><code>${b.steamInfo}</code></td>
+        <td>${b.edition}</td><td><code>${b.steamInfo}</code></td>
         <td style="color:#fde047;font-weight:800;">${formatVnd(b.price)}</td>
         <td>${b.time}</td>
         <td><button class="btn btn-outline btn-sm" onclick="copyText('${b.code}')">Copy</button></td>
@@ -1217,16 +1333,12 @@
 
   const canvas = document.getElementById("snowSceneCanvas");
   const ctx = canvas.getContext("2d");
-  let snowOn = true;
-  let flakes = [];
+  let snowOn = true, flakes = [];
   function resizeSnow() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
     flakes = Array.from({ length: 75 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: 1 + Math.random() * 2.5,
-      s: 0.4 + Math.random() * 1.15
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+      r: 1 + Math.random() * 2.5, s: 0.4 + Math.random() * 1.15
     }));
   }
   function drawSnow() {
@@ -1234,18 +1346,14 @@
     if (snowOn) {
       ctx.fillStyle = "rgba(255,255,255,0.75)";
       for (const f of flakes) {
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-        f.y += f.s;
-        if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        f.y += f.s; if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
       }
     }
     requestAnimationFrame(drawSnow);
   }
   document.getElementById("snowToggleBtn").onclick = (e) => {
-    snowOn = !snowOn;
-    canvas.classList.toggle("off", !snowOn);
+    snowOn = !snowOn; canvas.classList.toggle("off", !snowOn);
     e.currentTarget.textContent = snowOn ? "❄ Tuyết rơi: BẬT" : "❄ Tuyết rơi: TẮT";
   };
 
@@ -1265,26 +1373,13 @@
   const musicBtn = document.getElementById("musicToggleBtn");
   musicBtn.onclick = async () => {
     if (audio.paused) {
-      try {
-        await audio.play();
-        musicBtn.textContent = "🎵 Nhạc Noel: ĐANG PHÁT";
-        musicBtn.classList.add("music-on");
-      } catch {
-        toast("Không tìm thấy file ./xmas.mp3.m4a cùng thư mục.");
-      }
-    } else {
-      audio.pause();
-      musicBtn.textContent = "🎵 Nhạc Noel: TẮT";
-      musicBtn.classList.remove("music-on");
-    }
+      try { await audio.play(); musicBtn.textContent = "🎵 Nhạc Noel: ĐANG PHÁT"; musicBtn.classList.add("music-on"); }
+      catch { toast("Không tìm thấy file ./xmas.mp3.m4a cùng thư mục."); }
+    } else { audio.pause(); musicBtn.textContent = "🎵 Nhạc Noel: TẮT"; musicBtn.classList.remove("music-on"); }
   };
 
   window.addEventListener("resize", resizeSnow);
-  resizeSnow();
-  drawSnow();
-  syncHeader();
-  renderSpotlight();
-  renderCatalog();
+  resizeSnow(); drawSnow(); syncHeader(); renderSpotlight(); renderQuickStrip(); renderCatalog();
 </script>
 </body>
 </html>
