@@ -233,18 +233,10 @@
       padding: 18px;
     }
 
-    .hero { padding: 28px 0 16px; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.9fr; gap: 22px; align-items: center; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
-    .hero h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.14; margin: 10px 0 12px; }
-    .hero p { color: #cbd5e1; line-height: 1.6; }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-    .spotlight-card { overflow: hidden; padding: 0; }
     .spotlight-media { aspect-ratio: 16/9; background: #0f172a; overflow: hidden; cursor: pointer; }
     .spotlight-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .spotlight-body { padding: 16px; }
 
-    /* Dải ảnh lướt ngang đầu trang */
     .quick-strip {
       display: flex;
       gap: 10px;
@@ -289,7 +281,6 @@
     .game-body { padding: 13px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
     .game-body h3 { margin: 0; font-size: 15px; line-height: 1.35; }
     .ready-line { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #4ade80; font-weight: 800; }
-    .ready-sub { color: var(--muted); font-weight: 600; font-size: 11px; }
     .price-row-card { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .price-main { font-size: 16px; font-weight: 900; color: #38bdf8; }
     .price-old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
@@ -301,7 +292,6 @@
     }
     .price-val { font-weight: 900; color: #fde047; }
 
-    /* Chi tiết game + ảnh lướt */
     .detail-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 22px; margin-bottom: 20px; }
     @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
     .media-switch { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -350,7 +340,6 @@
     .guide-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .guide-step { background: rgba(2, 6, 23, 0.65); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
     .guide-step .num { font-weight: 900; color: #38bdf8; margin-bottom: 4px; }
-    .review-item { background: rgba(2, 6, 23, 0.6); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
 
     .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
     @media (max-width: 720px) { .specs-grid { grid-template-columns: 1fr; } }
@@ -447,20 +436,18 @@
     .fb-short { display: none; }
 
     @media (max-width: 720px) {
-      /* Gom 3 nút hiệu ứng vào nút bánh răng để không che nội dung */
       .float-controls .float-pill { display: none; }
       .float-controls.expanded .float-pill { display: inline-flex; }
       .float-gear { display: block; }
       .fb-long { display: none; }
       .fb-short { display: inline; }
       header { position: relative; top: 0; }
-      /* Bông tuyết trên nút không đè lên chữ */
       .btn::before, .float-pill::before, .floating-fb::before, .dtab-btn::before { display: none; }
-      input, select, .lm-input { font-size: 16px; } /* iPhone không tự phóng to khi gõ */
+      input, select, .lm-input { font-size: 16px; }
       .page-view { padding-bottom: 90px; }
       th, td { white-space: nowrap; }
     }
-  
+
     .catbar{display:flex;gap:8px;overflow-x:auto;padding:12px 0 0}
     .catbar button{flex:none;background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
     .banner{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0}
@@ -469,11 +456,24 @@
     .banner b{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;background:linear-gradient(transparent,#000c)}
     .sec{margin:22px 0 10px;font-size:20px;border-left:4px solid var(--red);padding-left:10px}
     .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
-    @media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}.price-box-inline{display:none}.tools{grid-template-columns:1fr 1fr}}
-  
+    @media(max-width:600px){
+      .grid{grid-template-columns:1fr;gap:12px}
+      .game-body h3{font-size:14px}
+      .price-main{font-size:14px}
+      .price-box-inline{display:none}
+      .tools{grid-template-columns:1fr 1fr}
+    }
+
     .benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;font-size:12px}
     .benefits b{display:block;font-size:14px}
-    .buybar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4vw calc(10px + env(safe-area-inset-bottom));background:rgba(7,12,20,.97);border-top:1px solid var(--line)}
+    .buybar{
+      display:none;
+      position:fixed;left:0;right:0;bottom:0;z-index:60;
+      justify-content:space-between;align-items:center;gap:12px;
+      padding:10px 4vw calc(10px + env(safe-area-inset-bottom));
+      background:rgba(7,12,20,.97);border-top:1px solid var(--line)
+    }
+    body:has(#detailPage.active) .buybar{display:flex}
     .buybar b{display:block;color:#fde047;font-size:20px}
     #detailPage{padding-bottom:110px}
     .zalo{display:none;position:fixed;right:14px;bottom:96px;z-index:61;width:54px;height:54px;border-radius:50%;background:#0b6fe8;color:#fff;place-items:center;font-weight:900;text-decoration:none}
@@ -643,8 +643,7 @@
           <div class="guide-step"><div class="num">Bước 4</div>Bản Online (Đổi Gmail): nhắn Zalo 0789640063 để đổi Gmail chính chủ.</div>
         </div>
       </div>
-      <div id="dtab-reviews" class="dtab-pane">Chưa có đánh giá.
-      </div>
+      <div id="dtab-reviews" class="dtab-pane">Chưa có đánh giá.</div>
     </div>
 
     <div class="card">
@@ -658,7 +657,10 @@
       <div class="quick-strip" id="relatedStrip"></div>
     </div>
   </div>
-<div class="buybar"><div>Giá<b id="barPrice">0đ</b></div><button class="btn btn-lg" style="width:auto" type="button" id="barBuy">⚡ ĐĂNG NHẬP &amp; MUA</button></div>
+  <div class="buybar">
+    <div>Giá<b id="barPrice">0đ</b></div>
+    <button class="btn btn-lg" style="width:auto" type="button" id="barBuy">⚡ ĐĂNG NHẬP &amp; MUA</button>
+  </div>
 </section>
 
 <section id="topupsPage" class="page-view">
@@ -672,7 +674,7 @@
       <div class="admin-bar">
         <input id="adminSearchInput" type="text" placeholder="Tìm theo Mã CK hoặc tài khoản..." style="max-width:260px;">
         <input id="approveCodeInput" type="text" placeholder="Nhập Mã CK (vd: RZ123456)" style="max-width:220px;">
-        <button class="btn btn-green" type="button" id="approveByCodeBtn">✓ Duyệt & Cộng tiền</button>
+        <button class="btn btn-green" type="button" id="approveByCodeBtn">✓ Duyệt &amp; Cộng tiền</button>
       </div>
     </div>
     <div class="card table-wrap">
@@ -692,7 +694,7 @@
     </div>
     <div class="card table-wrap">
       <table>
-        <thead><tr><th>Mã Bill</th><th>Game & Bản TK</th><th>Phiên bản</th><th>TK Steam</th><th>Thanh toán</th><th>Thời gian</th><th>Sao chép</th></tr></thead>
+        <thead><tr><th>Mã Bill</th><th>Game &amp; Bản TK</th><th>Phiên bản</th><th>TK Steam</th><th>Thanh toán</th><th>Thời gian</th><th>Sao chép</th></tr></thead>
         <tbody id="billTbody"></tbody>
       </table>
     </div>
@@ -765,20 +767,20 @@
 <footer>
   <div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
     <span>© 2026 <strong class="brand-red">REDZONE</strong> <strong class="brand-white">GAMES</strong></span>
-    <span>Zalo: 0789640063 • Hỗ trợ Tài khoản Offline & Online (Đổi Gmail)</span>
+    <span>Zalo: 0789640063 • Hỗ trợ Tài khoản Offline &amp; Online (Đổi Gmail)</span>
   </div>
 </footer>
 
 <script>
-  // ===== CẤU HÌNH SHOP: điền tài khoản nhận tiền để hiện mã QR khi khách nạp =====
   const BANK = {
-    bankCode: "",      // mã ngân hàng theo VietQR, ví dụ: "MB", "VCB", "TCB"
-    accountNo: "",     // số tài khoản
-    accountName: ""    // tên chủ tài khoản, viết hoa không dấu
+    bankCode: "MB",
+    accountNo: "0789640063",
+    accountName: "REDZONE GAMES"
   };
 
-  // Tên file ảnh Steam là mã riêng của từng ảnh, không phải ss_1, ss_2...
-  // Dấu "+" ở đầu mã: ảnh nằm trong thư mục con trùng tên mã.
+  // Tạm thời mở quyền Admin theo email để test duyệt nạp tiền (khi nối Supabase hãy chuyển sang role từ server)
+  const ADMIN_EMAILS = ["admin@redzone.vn"];
+
   const steamShot = (appId, code, size, ver) => {
     const hash = code.replace("+", "");
     const dir = code.startsWith("+") ? hash + "/" : "";
@@ -786,7 +788,6 @@
   };
   const steamHeader = (appId) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/header.jpg`;
 
-  // 10 game — ưu tiên Việt Hoá lên đầu trang
   const GAMES = [
     {
       id: "onimusha-wots",
@@ -1084,6 +1085,7 @@
   });
 
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const escJsAttr = (v) => esc(v).replace(/'/g, "&#39;");
 
   function formatVnd(n) {
     return Number(n || 0).toLocaleString("vi-VN") + "đ";
@@ -1133,19 +1135,32 @@
     localStorage.setItem("rz_topups", JSON.stringify(state.topups));
     localStorage.setItem("rz_bills", JSON.stringify(state.bills));
     syncHeader();
+    syncBuybar();
+  }
+
+  function syncBuybar() {
+    const sum = document.getElementById("sumPrice");
+    const bar = document.getElementById("barPrice");
+    const btn = document.getElementById("barBuy");
+    if (!sum || !bar || !btn) return;
+    bar.textContent = sum.textContent;
+    btn.textContent = state.user ? "⚡ MUA NGAY" : "⚡ ĐĂNG NHẬP & MUA";
   }
 
   function syncHeader() {
-    if (state.user) state.user.isAdmin = false;
+    if (state.user) {
+      state.user.isAdmin = ADMIN_EMAILS.includes(String(state.user.email || "").trim().toLowerCase());
+    }
     document.getElementById("userBalance").textContent = formatVnd(state.balance);
     document.getElementById("authBtn").textContent = state.user ? `${state.user.name} (Đăng xuất)` : "Đăng nhập";
     document.getElementById("adminBadge").style.display = state.user?.isAdmin ? "inline-flex" : "none";
     document.getElementById("adminPanel").classList.toggle("show", !!state.user?.isAdmin);
+    syncBuybar();
   }
 
   function showPage(id, fromHistory = false) {
     if (!fromHistory) history.pushState({ page: id }, "", id === "storePage" ? "#" : "#" + id.replace("Page", ""));
-    if (id !== "detailPage") document.getElementById("detailMediaBox").innerHTML = ""; // tắt trailer khi rời trang
+    if (id !== "detailPage") document.getElementById("detailMediaBox").innerHTML = "";
     document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
     document.getElementById(id).classList.add("active");
     document.querySelectorAll("nav a[data-route]").forEach(a => a.classList.toggle("nav-active", a.dataset.route + "Page" === id));
@@ -1165,17 +1180,17 @@
   function renderSpotlight() {
     const g = GAMES[0];
     document.getElementById("spotlightCard").innerHTML = `
-      <div class="spotlight-media" onclick="openGame('${g.id}')">
-        <img src="${g.gallery[0]}" alt="${g.title}" referrerpolicy="no-referrer"
-             onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />
+      <div class="spotlight-media" onclick="openGame('${escJsAttr(g.id)}')">
+        <img src="${esc(g.gallery[0])}" alt="${esc(g.title)}" referrerpolicy="no-referrer"
+             onerror="this.onerror=null;this.src=makeFallbackCover('${escJsAttr(g.title)}')" />
       </div>
       <div class="spotlight-body">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h3 style="margin:0;font-size:17px;">${g.title}</h3>
+          <h3 style="margin:0;font-size:17px;">${esc(g.title)}</h3>
           <span class="badge ready">⚡ Sẵn sàng</span>
         </div>
         <p style="font-size:13px;color:#cbd5e1;margin:8px 0 12px;">Offline: <b>${formatVnd(g.offlinePrice)}</b> • Online (Đổi Gmail): <b>${formatVnd(g.onlinePrice)}</b></p>
-        <button class="btn btn-green btn-sm" type="button" onclick="openGame('${g.id}')">Xem ảnh lướt & Chọn bản →</button>
+        <button class="btn btn-green btn-sm" type="button" onclick="openGame('${escJsAttr(g.id)}')">Xem ảnh lướt &amp; Chọn bản →</button>
       </div>`;
   }
 
@@ -1185,11 +1200,11 @@
 
   function slideHtml(g) {
     return `
-      <div class="quick-slide" onclick="openGame('${g.id}')">
-        <img src="${g.gallery[1] || g.gallery[0]}" alt="${g.title}" loading="lazy" referrerpolicy="no-referrer"
-             onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />
+      <div class="quick-slide" onclick="openGame('${escJsAttr(g.id)}')">
+        <img src="${esc(g.gallery[1] || g.gallery[0])}" alt="${esc(g.title)}" loading="lazy" referrerpolicy="no-referrer"
+             onerror="this.onerror=null;this.src=makeFallbackCover('${escJsAttr(g.title)}')" />
         <div class="meta">
-          <div class="t">${g.title}</div>
+          <div class="t">${esc(g.title)}</div>
           <div class="s">⚡ Sẵn sàng • ${formatVnd(g.offlinePrice)}</div>
         </div>
       </div>
@@ -1224,22 +1239,22 @@
 
   function cardHtml(g) {
     return `
-      <div class="game" onclick="openGame('${g.id}')">
+      <div class="game" onclick="openGame('${escJsAttr(g.id)}')">
         <div class="cover-wrap">
           <div class="media-badges">
             ${g.hasVietnamese ? '<span class="badge vh">VIỆT HOÁ</span>' : ''}
             ${g.hot ? '<span class="badge hot">HOT</span>' : ''}
           </div>
-          <img src="${g.gallery[0]}" alt="${g.title}" loading="lazy" referrerpolicy="no-referrer"
-               onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />
+          <img src="${esc(g.gallery[0])}" alt="${esc(g.title)}" loading="lazy" referrerpolicy="no-referrer"
+               onerror="this.onerror=null;this.src=makeFallbackCover('${escJsAttr(g.title)}')" />
         </div>
         <div class="game-body">
-          <h3>${g.title}</h3>
+          <h3>${esc(g.title)}</h3>
           <div class="ready-line"><span>⚡ Sẵn sàng</span></div>
           <div class="price-row-card">
             <span class="price-main">${formatVnd(g.offlinePrice)}</span>
             <span class="price-old">${formatVnd(g.oldPrice)}</span>
-            <span class="price-off">${g.discount}</span>
+            <span class="price-off">${esc(g.discount)}</span>
           </div>
           <div class="price-box-inline">
             <span style="color:#cbd5e1;font-weight:700;">Online đổi Gmail</span>
@@ -1253,10 +1268,10 @@
   function renderHome() {
     document.getElementById("hotGrid").innerHTML = GAMES.filter(g => g.hot).slice(0, 4).map(cardHtml).join("");
     document.getElementById("banner").innerHTML = GAMES.slice(0, 4).map(g =>
-      `<div onclick="openGame('${g.id}')"><img src="${steamHeader(g.appId)}" alt="${g.title}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=makeFallbackCover(this.alt)"><b>${g.title}</b></div>`).join("");
+      `<div onclick="openGame('${escJsAttr(g.id)}')"><img src="${esc(steamHeader(g.appId))}" alt="${esc(g.title)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=makeFallbackCover('${escJsAttr(g.title)}')"><b>${esc(g.title)}</b></div>`).join("");
     const sel = document.getElementById("categoryFilter");
     const bar = document.getElementById("catBar");
-    bar.innerHTML = [...sel.options].map(o => `<button type="button" data-cat="${o.value}">${o.text}</button>`).join("");
+    bar.innerHTML = [...sel.options].map(o => `<button type="button" data-cat="${esc(o.value)}">${esc(o.text)}</button>`).join("");
     bar.onclick = e => {
       if (!e.target.dataset.cat) return;
       sel.value = e.target.dataset.cat;
@@ -1284,7 +1299,7 @@
     document.getElementById("detailTitle").textContent = g.title;
     document.getElementById("detailDesc").textContent = g.desc;
     document.getElementById("detailSold").textContent = String(g.sold);
-    document.getElementById("dtab-desc").innerHTML = `<p style="margin:0;">${g.desc}</p>`;
+    document.getElementById("dtab-desc").innerHTML = `<p style="margin:0;">${esc(g.desc)}</p>`;
     document.getElementById("detailBadges").innerHTML = `
       <span class="badge ready">⚡ Sẵn sàng • Giao ngay 24/7</span>
       ${g.hasVietnamese ? '<span class="badge vh">VIỆT HOÁ</span>' : ''}
@@ -1303,10 +1318,10 @@
     const g = state.currentGame;
     const box = document.getElementById("detailMediaBox");
     if (state.mediaMode === "trailer" && g.youtubeId) {
-      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${g.youtubeId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${esc(g.youtubeId)}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
     } else {
       const i = state.galleryIdx;
-      box.innerHTML = `<img src="${g.galleryFull[i]}" alt="${g.title} - ảnh ${i + 1}" referrerpolicy="no-referrer" onclick="openLightbox()" />
+      box.innerHTML = `<img src="${esc(g.galleryFull[i])}" alt="${esc(g.title)} - ảnh ${i + 1}" referrerpolicy="no-referrer" onclick="openLightbox()" />
         <button type="button" class="nav-arrow prev" aria-label="Ảnh trước" onclick="stepGallery(-1)">‹</button>
         <button type="button" class="nav-arrow next" aria-label="Ảnh sau" onclick="stepGallery(1)">›</button>
         <span class="media-count">${i + 1} / ${g.gallery.length}</span>`;
@@ -1316,14 +1331,14 @@
     document.getElementById("detailThumbStrip").innerHTML = g.gallery.map((src, i) => `
       <div class="thumb-item ${state.mediaMode === 'gallery' && state.galleryIdx === i ? 'active' : ''}"
            onclick="pickGallery(${i})">
-        <img src="${src}" alt="Ảnh ${i + 1}" referrerpolicy="no-referrer"
-             onerror="this.onerror=null;this.src=makeFallbackCover('${g.title.replace(/'/g, "\\'")}')" />
+        <img src="${esc(src)}" alt="Ảnh ${i + 1}" referrerpolicy="no-referrer"
+             onerror="this.onerror=null;this.src=makeFallbackCover('${escJsAttr(g.title)}')" />
         <div class="thumb-tag">Ảnh ${i + 1}</div>
       </div>
     `).join("") + `
       <div class="thumb-item ${state.mediaMode === 'trailer' ? 'active' : ''}" onclick="pickTrailer()">
-        <img src="https://i.ytimg.com/vi/${g.youtubeId}/mqdefault.jpg" alt="Trailer" referrerpolicy="no-referrer"
-             onerror="this.onerror=null;this.src='${g.gallery[0]}'" />
+        <img src="https://i.ytimg.com/vi/${esc(g.youtubeId)}/mqdefault.jpg" alt="Trailer" referrerpolicy="no-referrer"
+             onerror="this.onerror=null;this.src='${escJsAttr(g.gallery[0])}'" />
         <div class="thumb-tag">▶ TRAILER</div>
       </div>
     `;
@@ -1335,7 +1350,7 @@
     document.getElementById("tabGalleryBtn").classList.toggle("active", state.mediaMode === "gallery");
     document.getElementById("tabTrailerBtn").classList.toggle("active", state.mediaMode === "trailer");
   }
-  // Ảnh lớn lỗi -> thử ảnh nhỏ -> cuối cùng mới dùng ảnh nền REDZONE
+
   function setImgFallback(img, g, i) {
     img.onerror = () => {
       img.onerror = () => { img.onerror = null; img.src = makeFallbackCover(g.title); };
@@ -1405,13 +1420,13 @@
 
   function renderDetailSpecs(specs) {
     const rowHtml = (s) => `
-      <div class="spec-row"><span class="k">HĐH</span><span class="v">${s.os}</span></div>
-      <div class="spec-row"><span class="k">CPU</span><span class="v">${s.cpu}</span></div>
-      <div class="spec-row"><span class="k">RAM</span><span class="v">${s.ram}</span></div>
-      <div class="spec-row"><span class="k">GPU</span><span class="v">${s.gpu}</span></div>
-      <div class="spec-row"><span class="k">DirectX</span><span class="v">${s.dx}</span></div>
-      <div class="spec-row"><span class="k">Lưu trữ</span><span class="v">${s.storage}</span></div>
-      <div class="spec-row"><span class="k">Ghi chú</span><span class="v">${s.note}</span></div>
+      <div class="spec-row"><span class="k">HĐH</span><span class="v">${esc(s.os)}</span></div>
+      <div class="spec-row"><span class="k">CPU</span><span class="v">${esc(s.cpu)}</span></div>
+      <div class="spec-row"><span class="k">RAM</span><span class="v">${esc(s.ram)}</span></div>
+      <div class="spec-row"><span class="k">GPU</span><span class="v">${esc(s.gpu)}</span></div>
+      <div class="spec-row"><span class="k">DirectX</span><span class="v">${esc(s.dx)}</span></div>
+      <div class="spec-row"><span class="k">Lưu trữ</span><span class="v">${esc(s.storage)}</span></div>
+      <div class="spec-row"><span class="k">Ghi chú</span><span class="v">${esc(s.note)}</span></div>
     `;
     document.getElementById("detailSpecs").innerHTML = `
       <div class="spec-box"><h4>Tối thiểu</h4>${rowHtml(specs.min)}</div>
@@ -1435,8 +1450,8 @@
     `;
 
     document.getElementById("editionRow").innerHTML = g.editions.map(ed => `
-      <button type="button" class="opt-card ${state.edition === ed ? 'selected' : ''}" onclick="selectEdition('${ed.replace(/'/g, "\\'")}')">
-        <div class="name">${ed}</div>
+      <button type="button" class="opt-card ${state.edition === ed ? 'selected' : ''}" onclick="selectEdition('${escJsAttr(ed)}')">
+        <div class="name">${esc(ed)}</div>
         <div class="sub">⚡ Sẵn sàng</div>
       </button>
     `).join("");
@@ -1446,6 +1461,7 @@
     document.getElementById("sumAccount").textContent = state.accountType;
     document.getElementById("sumEdition").textContent = state.edition;
     document.getElementById("sumPrice").textContent = formatVnd(price);
+    syncBuybar();
   }
   window.selectAccount = (acc) => { state.accountType = acc; renderDetailOptions(); };
   window.selectEdition = (ed) => { state.edition = ed; renderDetailOptions(); };
@@ -1458,14 +1474,18 @@
     state.pendingBuy = forBuy;
     const g = state.currentGame;
     document.getElementById("loginModalDesc").innerHTML = forBuy
-      ? `Đăng nhập để mua <b>${g.title}</b> (${state.accountType} • ${state.edition}).`
+      ? `Đăng nhập để mua <b>${esc(g.title)}</b> (${esc(state.accountType)} • ${esc(state.edition)}).`
       : `Đăng nhập vào <b>REDZONE GAMES</b> để quản lý số dư VNĐ và lịch sử mua hàng.`;
     loginModal.classList.add("open");
   }
 
   function completeLogin(name, email) {
-    state.user = { name, email, isAdmin: false };
-    // Quyền admin phải do máy chủ cấp (làm khi nối Supabase)
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    state.user = {
+      name,
+      email: cleanEmail,
+      isAdmin: ADMIN_EMAILS.includes(cleanEmail)
+    };
     saveState();
     loginModal.classList.remove("open");
     toast(`Xin chào ${name}!`);
@@ -1489,9 +1509,9 @@
     const g = state.currentGame;
     const price = state.accountType === "Tài khoản Offline" ? g.offlinePrice : g.onlinePrice;
     document.getElementById("buyReceipt").innerHTML = `
-      <div class="receipt-row"><span>Game</span><b>${g.title}</b></div>
-      <div class="receipt-row"><span>Bản TK</span><b>${state.accountType}</b></div>
-      <div class="receipt-row"><span>Phiên bản</span><b>${state.edition}</b></div>
+      <div class="receipt-row"><span>Game</span><b>${esc(g.title)}</b></div>
+      <div class="receipt-row"><span>Bản TK</span><b>${esc(state.accountType)}</b></div>
+      <div class="receipt-row"><span>Phiên bản</span><b>${esc(state.edition)}</b></div>
       <div class="receipt-row"><span>Số dư</span><b>${formatVnd(state.balance)}</b></div>
       <div class="receipt-row total"><span>Tổng thanh toán</span><span>${formatVnd(price)}</span></div>
     `;
@@ -1501,6 +1521,7 @@
     if (!state.user) return openLoginModal(true);
     openBuyModal();
   };
+  document.getElementById("barBuy").onclick = () => document.getElementById("buyNowBtn").click();
   document.getElementById("closeBuyModal").onclick = () => buyModal.classList.remove("open");
   document.getElementById("confirmBuyBtn").onclick = () => {
     const g = state.currentGame;
@@ -1537,7 +1558,7 @@
     const amount = Number(document.getElementById("topupAmountInput").value || 0);
     const code = document.getElementById("topupCodePreview").textContent;
     const qr = `https://img.vietqr.io/image/${BANK.bankCode}-${BANK.accountNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(code)}&accountName=${encodeURIComponent(BANK.accountName)}`;
-    box.innerHTML = `<img class="qr" src="${qr}" alt="Mã QR chuyển khoản" onerror="this.remove()">
+    box.innerHTML = `<img class="qr" src="${esc(qr)}" alt="Mã QR chuyển khoản" onerror="this.remove()">
       <div class="receipt-row"><span>Ngân hàng</span><b>${esc(BANK.bankCode)}</b></div>
       <div class="receipt-row"><span>Số tài khoản</span><b>${esc(BANK.accountNo)}</b></div>
       <div class="receipt-row"><span>Chủ tài khoản</span><b>${esc(BANK.accountName)}</b></div>`;
@@ -1586,11 +1607,11 @@
     }
     tbody.innerHTML = list.map(t => `
       <tr>
-        <td><b>${t.code}</b></td><td>${esc(t.user)}</td>
+        <td><b>${esc(t.code)}</b></td><td>${esc(t.user)}</td>
         <td style="color:#4ade80;font-weight:800;">${formatVnd(t.amount)}</td>
-        <td class="${t.status === 'Thành công' ? 'status-ok' : 'status-wait'}">${t.status}</td>
-        <td>${t.time}</td>
-        <td><button class="btn btn-outline btn-sm" onclick="copyText('${t.code}')">Copy</button></td>
+        <td class="${t.status === 'Thành công' ? 'status-ok' : 'status-wait'}">${esc(t.status)}</td>
+        <td>${esc(t.time)}</td>
+        <td><button class="btn btn-outline btn-sm" onclick="copyText('${escJsAttr(t.code)}')">Copy</button></td>
       </tr>
     `).join("");
   }
@@ -1603,12 +1624,12 @@
     }
     tbody.innerHTML = state.bills.map(b => `
       <tr>
-        <td><b>${b.code}</b></td>
-        <td>${b.title}<br><small style="color:var(--muted);">${b.accountType}</small></td>
-        <td>${b.edition}</td><td><code>${b.steamInfo}</code></td>
+        <td><b>${esc(b.code)}</b></td>
+        <td>${esc(b.title)}<br><small style="color:var(--muted);">${esc(b.accountType)}</small></td>
+        <td>${esc(b.edition)}</td><td><code>${esc(b.steamInfo)}</code></td>
         <td style="color:#fde047;font-weight:800;">${formatVnd(b.price)}</td>
-        <td>${b.time}</td>
-        <td><button class="btn btn-outline btn-sm" onclick="copyText('${b.code}')">Copy</button></td>
+        <td>${esc(b.time)}</td>
+        <td><button class="btn btn-outline btn-sm" onclick="copyText('${escJsAttr(b.code)}')">Copy</button></td>
       </tr>
     `).join("");
   }
@@ -1663,30 +1684,17 @@
   document.querySelectorAll(".modal-bg").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); }));
   document.getElementById("floatGear").onclick = () => document.getElementById("floatControls").classList.toggle("expanded");
 
-  // Nút Back của điện thoại/trình duyệt + link chia sẻ thẳng tới từng game
   function routeFromUrl() {
     const h = location.hash.slice(1);
     if (h.startsWith("game=") && GAMES.some(g => g.id === h.slice(5))) return openGame(h.slice(5), true);
     if (h === "topups" || h === "bills") return showPage(h + "Page", true);
-    if (h === "catalogSection" || h === "contactSection") return; // link cuộn trong trang
+    if (h === "catalogSection" || h === "contactSection") return;
     showPage("storePage", true);
   }
   window.addEventListener("popstate", () => { closeLightbox(); routeFromUrl(); });
 
   window.addEventListener("resize", resizeSnow);
   resizeSnow(); drawSnow(); syncHeader(); renderSpotlight(); renderQuickStrip(); renderCatalog(); renderHome(); routeFromUrl();
-</script>
-<script>
-  (() => {
-    const sum = document.getElementById("sumPrice"), bar = document.getElementById("barPrice"), btn = document.getElementById("barBuy");
-    const sync = () => {
-      bar.textContent = sum.textContent;
-      btn.textContent = document.getElementById("authBtn").textContent.includes("xuất") || localStorage.getItem("rz_user")?.startsWith("{") ? "⚡ MUA NGAY" : "⚡ ĐĂNG NHẬP & MUA";
-    };
-    new MutationObserver(sync).observe(sum, { childList: true, characterData: true, subtree: true });
-    btn.onclick = () => document.getElementById("buyNowBtn").click();
-    sync();
-  })();
 </script>
 </body>
 </html>
